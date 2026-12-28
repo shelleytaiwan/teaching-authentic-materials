@@ -76,7 +76,7 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);background:var
 .flow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px;font-size:14.5px;color:var(--muted)}
 .flow span{border:1px solid var(--line);background:var(--card);padding:4px 10px}
 .flow i{font-style:normal;align-self:center}
-.typebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.typebar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .typebar button{text-align:left;padding:14px 16px;line-height:1.6}
 .typebar b{font-family:"Noto Serif TC","Noto Serif SC",serif;font-size:22px;display:block}
 .typebar small{color:var(--muted);font-size:14.5px}
@@ -136,11 +136,12 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
         <button type="button" data-v="正在學" class="on" data-s="正在学这一级">正在學這一級</button>
         <button type="button" data-v="已學完" data-s="已学完这一级">已學完這一級</button>
       </div>
-      <p class="hint" data-s="照听说教学法控制范围：老师说的话不高于学生已掌握的等级（正在学就以低一级为准），学生要说的只到已学加本课目标；听力再保守一点。">照聽說教學法控制範圍：老師說的話不高於學生已掌握的等級（正在學就以低一級為準），學生要說的只到已學加本課目標；聽力再保守一點。</p>
-      <label class="lab" data-s="这一课写成会话，还是短文？（必选，不一定每次都是对话）">這一課寫成會話，還是短文？（必選，不一定每次都是對話）</label>
+      <p class="hint" data-s="照听说教学法控制范围：老师说的话不高于学生已掌握的等级（正在学就以低一级为准），学生要说的只到已学加本课目标；听力再保守一点。"></p>
+      <label class="lab" data-s="课文形式">課文形式</label>
       <div class="typebar" id="typebar">
-        <button type="button" data-v="會話"><b data-s="会话">會話</b><small data-s="两个人对话，两个完全不同的声音">兩個人對話，兩個完全不同的聲音</small></button>
-        <button type="button" data-v="短文"><b data-s="短文">短文</b><small data-s="一个人旁白朗读，适合新闻、介绍、故事">一個人旁白朗讀，適合新聞、介紹、故事</small></button>
+        <button type="button" data-v="會話"><b data-s="会话">會話</b></button>
+        <button type="button" data-v="短文"><b data-s="短文">短文</b></button>
+        <button type="button" data-v="長文"><b data-s="长文">長文</b></button>
       </div>
       <label class="lab" for="focus" data-s="老师指定（可不填）">老師指定（可不填）</label>
       <input type="text" id="focus" placeholder="想練的重點詞或語法點，例如：把字句、優惠、結帳。不填就讓 AI 從語料裡挑" data-sph="想练的重点词或语法点，例如：把字句、优惠、结账。不填就让 AI 从语料里挑">
@@ -159,13 +160,13 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
           <button type="button" class="spk" id="prev2" data-s="▶ 备用试听（机器声）">▶ 備用試聽（機器聲）</button>
         </div>
       </div>
-      <p class="hint" data-s="真人声走步骤五的 Gemini 生成。这一页的浏览器机器朗读只是备用，尤其男生声不好听，不建议上课用。">真人聲走步驟五的 Gemini 生成。這一頁的瀏覽器機器朗讀只是備用，尤其男生聲不好聽，不建議上課用。</p>
+      <p class="hint" data-s="真人声走步骤五的 Gemini 生成。这一页的浏览器机器朗读只是备用，尤其男生声不好听，不建议上课用。">真人聲走步驟五 Gemini。</p>
     </div>
   </section>
 
   <section class="noprint">
     <h2 data-s="步骤三、生成提示词，贴到 Gemini 写课">步驟三、生成提示詞，貼到 Gemini 寫課</h2>
-    <p class="step-note" data-s="按下去，提示词自动复制好，Gemini 同时打开，贴上送出就好。完全免费，不用 API">按下去，提示詞自動複製好，Gemini 同時打開，貼上送出就好。完全免費，不用 API</p>
+    <p class="step-note" data-s="按下去，提示词自动复制好，Gemini 同时打开，贴上送出就好。完全免费，不用 API">按下去複製提示詞，貼到 Gemini。</p>
     <div class="box">
       <div class="bar center">
         <button type="button" class="big" id="go-gemini" data-s="复制提示词，开 Gemini">複製提示詞，開 Gemini</button>
@@ -336,7 +337,7 @@ function applyScriptUI(){
   fillVoices();updateTypeUI();
 }
 function updateTypeUI(){
-  var short=state.type==="短文";
+  var short=state.type==="短文"||state.type==="長文";
   $("role2box").style.display=short?"none":"";
   $("role1lab").textContent=conv(short?"旁白":"角色 1");
   $("voicelab").textContent=conv(short?"配音聲線和情感：單旁白（寫進提示詞和配音稿）":"配音聲線和情感（寫進提示詞和配音稿）");
@@ -412,8 +413,9 @@ function buildPrompt(){
   lines.push("【本課規格】");
   lines.push("1. 全課用"+(tc?"繁體字、台灣的說法（例如：捷運、便當、夜市）":"簡體字、大陸的說法（例如：地铁、盒饭、夜市）")+"。生詞給拼音和日文意思"+(tc?"，繁體再加注音":"")+"。");
   lines.push("2. "+L.body+"；"+L.vocab+"；"+L.grammar+"。");
-  var short=state.type==="短文";
-  if(!state.type)lines.push("3. （請先在工具頁步驟二選「會話」或「短文」，再複製提示詞。）");
+  var short=state.type==="短文"||state.type==="長文";
+  if(!state.type)lines.push("3. （先選課文形式。）");
+  else if(state.type==="長文")lines.push("3. 正文寫成長文：一個人旁白朗讀，分段，篇幅加長，適合高級班。內容要真實，不要編造原文沒有的價錢、日期和人名；原文沒寫的就不要寫。");
   else if(short)lines.push("3. 正文寫成短文：一個人旁白朗讀，分段，不要寫成對話。內容要真實，不要編造原文沒有的價錢、日期和人名；原文沒寫的就不要寫。");
   else lines.push("3. 正文寫成會話：兩個人對話，一行一句。內容要真實，不要編造原文沒有的價錢、日期和人名；原文沒寫的就不要寫。");
   if(focus)lines.push("4. 老師指定要練："+focus+"。把它排進本課目標，圍繞它選生詞和語法點。");
@@ -525,7 +527,7 @@ var GEMINI_URL="https://gemini.google.com/";
 function go(url,label){
   var src=$("src").value.trim();
   if(!src&&!state.imgURL){setMsg("msg2","先在步驟一貼上連結、文字或圖片。");$("src").focus();return}
-  if(!state.type){setMsg("msg2","先在步驟二選「會話」或「短文」（必選，不一定每次都是對話）。");$("typebar").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(!state.type){setMsg("msg2","先選課文形式。");$("typebar").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(url)window.open(url,"_blank");
   copyText(buildPrompt()).then(function(){
     setMsg("msg2","提示詞複製好了"+(url?"，"+label+" 已打開，貼上送出。":"，貼到 Gemini 送出。")+(state.imgURL?"記得把圖片也貼過去。":""));
@@ -753,7 +755,7 @@ function spkBtn(text,role){
 }
 function updateMeta(){
   if(!state.lesson)return;
-  var voice=state.type==="短文"
+  var voice=(state.type==="短文"||state.type==="長文")
     ? "旁白 "+state.v1+"（"+state.e1+"）"
     : "角色1 "+state.v1+"（"+state.e1+"）／角色2 "+state.v2+"（"+state.e2+"）";
   $("lmeta").textContent=conv((state.script==="tc"?"繁體":"簡體")+" · "+(state.type||"")+" · TOCFL "+state.level+"級（"+LEVELS[state.level].tbcl+"，"+state.learning+"） · "+voice);
@@ -1134,7 +1136,7 @@ $("sample-short").onclick=function(){loadSample("short")};
 function buildDub(){
   if(!state.lesson)return "";
   var L=state.lesson;
-  var short=state.type==="短文"||!state.roleName[2];
+  var short=state.type==="短文"||state.type==="長文"||!state.roleName[2];
   function roleLine(r){
     var name=state.roleName[r]||(r===1&&short?"旁白":"角色"+r);
     var v=VOICES[r===2?state.v2:state.v1];
@@ -1273,7 +1275,7 @@ $("dl").onclick=function(){
   Promise.all([fileToDataURL(state.audioFile),imgP]).then(function(res){
     var audioData=res[0],imgData=res[1];
     function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-    var short=state.type==="短文"||!state.roleName[2];
+    var short=state.type==="短文"||state.type==="長文"||!state.roleName[2];
     var voice=short
       ?"旁白 "+state.v1+"（"+state.e1+"）"
       :"角色1 "+state.v1+"（"+state.e1+"）／角色2 "+state.v2+"（"+state.e2+"）";
