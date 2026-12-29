@@ -127,7 +127,7 @@ body.student .ans,body.student .err,body.student .teacher-only{display:none!impo
 
   <section class="noprint">
     <h2 data-s="步骤一、贴真实语料">步驟一、貼真實語料</h2>
-    <p class="step-note" data-s="新闻、菜单、广告、招牌照片、YouTube 影片都可以">新聞、菜單、廣告、招牌相片、YouTube 影片都可以</p>
+    <p class="step-note" data-s="新闻、菜单、广告图、谐音梗、笑话图、招牌照片、YouTube 影片都可以">新聞、菜單、廣告圖、諧音梗、笑話圖、招牌相片、YouTube 影片都可以</p>
     <div class="box">
       <label class="lab" for="src" data-s="链接或文字">連結或文字</label>
       <textarea id="src" rows="6" placeholder="貼上文章或 YouTube 連結，或直接貼上文字。&#10;例如：https://www.youtube.com/watch?v=…　或　一整段新聞、店家介紹、商品說明" data-sph="贴上文章或 YouTube 链接，或直接贴上文字。&#10;例如：https://www.youtube.com/watch?v=…　或　一整段新闻、店家介绍、商品说明"></textarea>
@@ -531,7 +531,7 @@ function buildPrompt(){
   lines.push("```");
   lines.push("");
   lines.push("【語料】");
-  if(state.imgURL)lines.push("（我另外貼了一張圖片，請看圖寫「看圖聊」，正文也圍繞這張圖和下面的文字）");
+  if(state.imgURL)lines.push("（我另外貼了一張圖片，可能是廣告圖、諧音梗或笑話圖。請先把圖裡的文字逐字讀出來，廣告就看清標語、商品和價錢，諧音梗就找出同音或近音的兩個意思，笑話就看清笑點在哪裡；看圖聊和正文都圍繞這張圖，諧音和笑點要在課裡講清楚讓學生懂。圖裡看不清的字不要自己編，直接說看不清。）");
   if(!src&&!state.imgURL)lines.push("（請先在工具頁貼上連結、文字或圖片）");
   else if(isYT)lines.push("這是 YouTube 影片連結："+src+"\n請先打開影片，讀它的字幕／逐字稿（transcript），連同標題和說明欄一起當真實語料，照影片實際說的內容改編，不要只看標題就自己編故事、價錢、日期或人名。【來源】照抄這個 YouTube 連結。看圖聊就問影片畫面／標題看得到的東西。若你打不開影片、讀不到字幕或逐字稿，請直接告訴我「讀不到這支影片，請把字幕或逐字稿貼給我」，不要自己編，也不要輸出課件。");
   else if(isURL)lines.push("請打開這個連結讀原文，照原文改編："+src+"\n如果打不開連結，請直接告訴我打不開，不要自己編。");
