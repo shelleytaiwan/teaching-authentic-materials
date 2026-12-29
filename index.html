@@ -89,7 +89,13 @@ select{font:inherit;padding:8px 10px;border:1px solid var(--line);background:var
 .player .fname{flex:1 1 100%;color:var(--muted);font-size:14.5px;word-break:break-all}
 @media(max-width:560px){.typebar{grid-template-columns:1fr}}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
-@media print{body{background:#fff}.noprint{display:none!important}.box{border-color:#bbb;background:#fff}.hidden-text{filter:none}.q .ans{display:block}}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+body.student .q:not(.showq) .qtext,body.student .quizq:not(.showq) .qtext,body.student .quizq:not(.showq) .opts,body.student .quizq:not(.showq) .fillwrap{display:none}
+.fillwrap{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fillwrap input{flex:1 1 220px;width:auto}.vocab-q{font-size:18.5px;margin:8px 0}.vocab-q b{color:var(--hl)}
+body.student .ans,body.student .err,body.student .teacher-only{display:none!important}
+body.student .shadow-now:not(.showq){filter:blur(9px);user-select:none}
+.qtext{display:inline}
+@media print{body{background:#fff}.noprint,button,select,.toolbar,.flow{display:none!important}.box{border-color:#bbb;background:#fff;break-inside:avoid}.hidden-text,.shadow-now{filter:none!important}.qtext,.opts,.fillwrap{display:block!important}body.teacher .q .ans{display:block}body.student .ans,body.student .err,body.student .teacher-only{display:none!important}.w{max-width:none;padding:10px}}
 </style>
 </head>
 <body>
@@ -97,7 +103,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
   <h1 data-s="真实语料转课件">真實語料轉課件</h1>
   <p class="sub" data-s="贴链接、填选项，Gemini 写课文、配真人声，最后把课文和声音整合成一课教材">貼連結、填選項，Gemini 寫課文、配真人聲，最後把課文和聲音整合成一課教材</p>
   <div class="flow" aria-label="流程">
-    <span data-s="① 贴链接">① 貼連結</span><i>→</i><span data-s="② 老师选项">② 老師選項</span><i>→</i><span data-s="③ 生成提示词">③ 生成提示詞</span><i>→</i><span data-s="④ 贴回排版">④ 貼回排版</span><i>→</i><span data-s="⑤ 配音稿贴 Gemini">⑤ 配音稿貼 Gemini</span><i>→</i><span data-s="⑥ 上传音档整合">⑥ 上傳音檔整合</span>
+    <span data-s="① 贴链接">① 貼連結</span><i>→</i><span data-s="② 老师选项">② 老師選項</span><i>→</i><span data-s="③ 生成提示词">③ 生成提示詞</span><i>→</i><span data-s="④ 贴回排版">④ 貼回排版</span><i>→</i><span data-s="⑤ Gemini 配音，音档拖回来">⑤ Gemini 配音，音檔拖回來</span><i>→</i><span data-s="⑥ 分享／PDF">⑥ 分享／PDF</span>
   </div>
 
   <section class="noprint">
@@ -151,16 +157,14 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
           <span class="rolelab" id="role1lab" data-s="角色 1">角色 1</span>
           <label for="v1" data-s="声线">聲線</label><select id="v1"></select>
           <label for="e1" data-s="情感">情感</label><select id="e1"></select>
-          <button type="button" class="spk" id="prev1" data-s="▶ 备用试听（机器声）">▶ 備用試聽（機器聲）</button>
         </div>
         <div id="role2box">
           <span class="rolelab" data-s="角色 2">角色 2</span>
           <label for="v2" data-s="声线">聲線</label><select id="v2"></select>
           <label for="e2" data-s="情感">情感</label><select id="e2"></select>
-          <button type="button" class="spk" id="prev2" data-s="▶ 备用试听（机器声）">▶ 備用試聽（機器聲）</button>
         </div>
       </div>
-      <p class="hint" data-s="真人声走步骤五的 Gemini 生成。这一页的浏览器机器朗读只是备用，尤其男生声不好听，不建议上课用。">真人聲走步驟五 Gemini。</p>
+      <p class="hint" data-s="正文真人声走步骤五 Gemini；下面统一成人女声，繁体美佳、简体婷婷。">正文真人聲走步驟五 Gemini；下面統一成人女聲，繁體美佳、簡體婷婷。</p>
     </div>
   </section>
 
@@ -196,21 +200,22 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
   </section>
 
   <section class="noprint">
-    <h2 data-s="步骤五、复制配音稿，贴到 Gemini 生成声音">步驟五、複製配音稿，貼到 Gemini 生成聲音</h2>
-    <p class="step-note" data-s="配音稿自动做好：纯课文加角色、声线、情感指示。完全不用打字，复制贴上就好">配音稿自動做好：純課文加角色、聲線、情感指示。完全不用打字，複製貼上就好</p>
+    <h2 data-s="步骤五、Gemini 配音，音档拖回来">步驟五、Gemini 配音，音檔拖回來</h2>
+    <p class="step-note" data-s="一键复制配音稿并开 Gemini，贴上送出，下载音档后拖回下面">一鍵複製配音稿並開 Gemini，貼上送出，下載音檔後拖回下面</p>
     <div class="box">
       <textarea id="dubview" rows="8" readonly placeholder="先完成步驟四（或先看範例），這裡會自動出現配音稿。" data-sph="先完成步骤四（或先看范例），这里会自动出现配音稿。"></textarea>
       <div class="bar center" style="margin-top:12px">
         <button type="button" class="big" id="dub-gemini" data-s="复制配音稿，开 Gemini 生成声音">複製配音稿，開 Gemini 生成聲音</button>
         <button type="button" id="dub-copy" data-s="只复制配音稿">只複製配音稿</button>
+        <button type="button" id="dub-qa" data-s="复制问答生词配音稿，开 Gemini">複製問答生詞配音稿，開 Gemini</button>
       </div>
-      <p class="hint"><span data-s="也可以贴到你截图那个">也可以貼到你截圖那個</span> <a href="https://gemini.google.com/share/073745eff47a" target="_blank" rel="noopener">Gemini <span data-s="配音工具">配音工具</span></a><span data-s="，照配音稿选同样的声线和情感，生成后下载音档。">，照配音稿選同樣的聲線和情感，生成後下載音檔。</span></p>
+      <p class="hint"><span data-s="配音工具一">配音工具一</span> <a href="https://gemini.google.com/share/073745eff47a" target="_blank" rel="noopener">Gemini ①</a>　<span data-s="配音工具二">配音工具二</span> <a href="https://gemini.google.com/share/5f22955e3d61" target="_blank" rel="noopener">Gemini ②</a><span data-s="。Gemini 不能被这一页自动操作：贴上、生成、下载这三下要在 Gemini 里按。">。Gemini 不能被這一頁自動操作：貼上、生成、下載這三下要在 Gemini 裡按。</span></p>
       <p class="msg" id="msg5" aria-live="polite"></p>
     </div>
   </section>
 
   <section class="noprint">
-    <h2 data-s="步骤六、上传音档，整合进教材">步驟六、上傳音檔，整合進教材</h2>
+    <h2 data-s="音档拖回来，整合进教材">音檔拖回來，整合進教材</h2>
     <p class="step-note" data-s="把 Gemini 生成的 mp3／wav／m4a 放进来，教材顶部就有播放器">把 Gemini 生成的 mp3／wav／m4a 放進來，教材頂部就有播放器</p>
     <div class="box">
       <div class="drop" id="drop" role="button" tabindex="0">
@@ -230,6 +235,15 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
     <h2 id="ltitle"></h2>
     <p class="step-note" id="lmeta"></p>
     <p class="step-note" id="lsource"></p>
+    <div class="toolbar noprint" id="lessontools">
+      <button type="button" id="mode-teacher">教師模式</button>
+      <button type="button" id="mode-student">學生模式</button>
+      <button type="button" id="script-toggle">切簡體</button>
+      <button type="button" id="share-student">複製學生連結</button>
+      <button type="button" id="share-teacher">複製教師連結</button>
+      <button type="button" id="pdf">下載 PDF</button>
+    </div>
+    <p class="msg noprint" id="msgshare" aria-live="polite" style="text-align:center"></p>
     <div class="box noprint" id="playerbox" hidden>
       <h3 data-s="听课文（Gemini 真人声）">聽課文（Gemini 真人聲）</h3>
       <div class="player">
@@ -237,6 +251,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
         <input type="range" id="seek" min="0" max="1000" value="0" aria-label="進度">
         <span class="time" id="time">0:00 / 0:00</span>
         <select id="speed" aria-label="速度">
+          <option value="0.5">0.5×</option>
           <option value="0.75">0.75×</option>
           <option value="1" selected>1×</option>
           <option value="1.25">1.25×</option>
@@ -249,13 +264,15 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
     <div id="lbody"></div>
     <div class="bar center noprint" style="margin-top:26px">
       <button type="button" id="dl" data-s="下载这一课（HTML，有音档会一起包进去）">下載這一課（HTML，有音檔會一起包進去）</button>
-      <button type="button" id="stopall" data-s="停止备用机器朗读">停止備用機器朗讀</button>
+      <button type="button" id="stopall" data-s="停止朗读">停止朗讀</button>
     </div>
     <p class="msg" id="msg4" aria-live="polite" style="text-align:center"></p>
   </section>
 </main>
 <footer>Shelleytaiwan 製作 · 2027 · 請勿商用</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -280,20 +297,20 @@ var EMOTIONS={
 };
 /* TOCFL 名稱 / TBCL 級別；prev＝正在學這一級時，學生已穩定掌握的等級 i */
 var LEVELS={
-  "入門":{tbcl:"TBCL 第2級",prev:"準備二（TBCL 第1級）",body:"正文約200字，8到12個話輪，短句為主",vocab:"重點詞2個、次重點詞4個",grammar:"語法點1個（TBCL 第2級以內）",talk:"只聊自己和日常生活，答句完整單句到兩句；生詞五題課堂上先做前三題，後兩題當作業"},
-  "基礎":{tbcl:"TBCL 第3級",prev:"入門（TBCL 第2級）",body:"正文約300字，短句加簡單複句",vocab:"重點詞3個、次重點詞4到5個",grammar:"語法點1個（TBCL 第3級以內）",talk:"聊日常生活和「你的國家」，答句兩三句；生詞五題都做"},
+  "入門":{tbcl:"TBCL 第2級",prev:"準備二（TBCL 第1級）",body:"正文約200字，8到12個話輪，短句為主",vocab:"重點詞2個、次重點詞4個",grammar:"語法點1個（TBCL 第2級以內）",talk:"只聊自己和日常生活，答句完整單句到兩句；生詞只問一題"},
+  "基礎":{tbcl:"TBCL 第3級",prev:"入門（TBCL 第2級）",body:"正文約300字，短句加簡單複句",vocab:"重點詞3個、次重點詞4到5個",grammar:"語法點1個（TBCL 第3級以內）",talk:"聊日常生活和「你的國家」，答句兩三句；生詞只問一題"},
   "進階":{tbcl:"TBCL 第4級",prev:"基礎（TBCL 第3級）",body:"正文約450字，可以有複句和一點文化背景",vocab:"重點詞3到4個、次重點詞5個",grammar:"語法點1個（TBCL 第4級以內）",talk:"從課文人物聊到自己的經驗和簡單的社會話題，答句三到五句成段"},
   "高階":{tbcl:"TBCL 第5級",prev:"進階（TBCL 第4級）",body:"正文約650字，保留原文味道，可分段",vocab:"重點詞4個、次重點詞6個",grammar:"語法點1個（TBCL 第5級以內）",talk:"討論要有理由和舉例，能表明立場，答句成段約一分鐘"},
   "流利":{tbcl:"TBCL 第6級",prev:"高階（TBCL 第5級）",body:"正文約800字，保留真實語料的語體，可分段",vocab:"主動使用詞4個、需理解詞6個",grammar:"句型1個（可含書面語式，附口語對應）",talk:"定義、原因、舉證、反事實、評價、跨文化比較的梯度討論，成段論述"}
 };
 var CONV=[["看圖聊與生詞情境引出","看图聊与生词情境引出"],["重點詞：情境引出，五題提問","重点词：情境引出，五题提问"],
 ["次重點詞（展示、認讀就好）","次重点词（展示、认读就好）"],["先聽（先不要看字）","先听（先不要看字）"],
-["讀正文（點句子聽發音）","读正文（点句子听发音）"],["課文提問（用完整句回答）","课文提问（用完整句回答）"],
-["跟讀（一句一句，聽完跟著說）","跟读（一句一句，听完跟着说）"],["平行話題討論（說自己的事）","平行话题讨论（说自己的事）"],
+["跟讀","跟读"],["提問","提问"],["填空","填空"],["檢查","检查"],["顯示全文","显示全文"],["蓋起來","盖起来"],["課文提問（用完整句回答）","课文提问（用完整句回答）"],
+["跟讀","跟读"],["平行話題討論（說自己的事）","平行话题讨论（说自己的事）"],
 ["教師備註（上課前看）","教师备注（上课前看）"],["備用機器朗讀","备用机器朗读"],["男生聲不佳","男生声不佳"],
 ["建議用 Gemini 真人聲","建议用 Gemini 真人声"],["播放音檔（遮字聽）","播放音档（遮字听）"],["暫停音檔","暂停音档"],
 ["聽力測驗","听力测验"],["語法操練","语法操练"],["預期答句","预期答句"],["參考答案","参考答案"],["偏誤預警","偏误预警"],
-["教師看","教师看"],["課後任務","课后任务"],["平行話題","平行话题"],["大問題","大问题"],["聽問題","听问题"],
+["教師看","教师看"],["課後任務","课后任务"],["平行話題","平行话题"],["大問題","大问题"],["聽問題","听问题"],["顯示問題","显示问题"],["收起問題","收起问题"],["顯示選項","显示选项"],["教師模式","教师模式"],["學生模式","学生模式"],["切簡體","切简体"],["切繁體","切繁体"],["複製學生連結","复制学生链接"],["複製教師連結","复制教师链接"],["下載 PDF","下载 PDF"],["顯示句子","显示句子"],["收起句子","收起句子"],["兩句例句，一個提問","两句例句，一个提问"],["答案","答案"],
 ["聽正文","听正文"],["偷看一下","偷看一下"],["蓋起來","盖起来"],["慢一點","慢一点"],["快一點","快一点"],
 ["上一句","上一句"],["下一句","下一句"],["自動下一句","自动下一句"],["留時間跟讀","留时间跟读"],
 ["這一課沒有","这一课没有"],["看圖聊問題","看图聊问题"],["討論問題","讨论问题"],["聽這一句","听这一句"],
@@ -311,7 +328,7 @@ function conv(t){if(state.script!=="sc"||typeof t!=="string")return t;CONV.forEa
 function setMsg(id,t){$(id).textContent=conv(t)}
 var state={script:"tc",level:"進階",learning:"正在學",type:"",imgURL:"",lesson:null,shadowIdx:0,shadowAuto:false,
   v1:"Kore",e1:"溫暖親切",v2:"Charon",e2:"溫暖親切",speakerRole:{},roleName:{},
-  audioURL:"",audioName:"",audioFile:null};
+  audioURL:"",audioName:"",audioFile:null,mode:"teacher",raw:"",rawScript:"tc",imgData:""};
 
 function pick(barId,key){
   $(barId).addEventListener("click",function(e){
@@ -367,21 +384,32 @@ fillVoices();
     state[pair[1]]=this.value;refreshPrompt();updateMeta();updateDub();
   });
 });
-$("prev1").onclick=function(){speak("哇，你看！今天的天氣真好，我們一起去走走吧？",{role:1})};
-$("prev2").onclick=function(){speak("好啊，我正想出去走走呢。等我一下，馬上就好。",{role:2})};
 $("src").addEventListener("input",refreshPrompt);
 $("focus").addEventListener("input",refreshPrompt);
 
 function setImage(file){
   if(!file||!/^image\//.test(file.type))return;
-  if(state.imgURL)URL.revokeObjectURL(state.imgURL);
-  state.imgURL=URL.createObjectURL(file);
+  var reader=new FileReader();
+  reader.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var max=1000,sc=Math.min(1,max/Math.max(im.width,im.height));
+      var cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
+      cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+      state.imgData=cv.toDataURL("image/jpeg",0.82);state.imgURL=state.imgData;
+      showImgPrev();refreshPrompt();
+      if(state.lesson)render(state.lesson);
+    };
+    im.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function showImgPrev(){
   $("imgprev").innerHTML="";
   var img=document.createElement("img");img.src=state.imgURL;img.alt="你貼的圖片";
   var del=document.createElement("button");del.type="button";del.textContent="拿掉圖片";
-  del.onclick=function(){URL.revokeObjectURL(state.imgURL);state.imgURL="";$("imgprev").innerHTML="";$("imgfile").value="";refreshPrompt()};
+  del.onclick=function(){state.imgURL="";state.imgData="";$("imgprev").innerHTML="";$("imgfile").value="";refreshPrompt()};
   $("imgprev").appendChild(img);$("imgprev").appendChild(del);
-  refreshPrompt();
 }
 $("imgfile").addEventListener("change",function(){setImage(this.files[0])});
 document.addEventListener("paste",function(e){
@@ -401,7 +429,17 @@ function buildPrompt(){
     ? "學生正在學 TOCFL "+state.level+"級（"+L.tbcl+"），已穩定掌握的是 "+L.prev+"，以下稱 i。教師語言（提問、示範、指導語、回饋）不高於 i，本課目標詞與語法點除外；學生練習範圍不超過 i＋本課目標。"
     : "學生已學完 TOCFL "+state.level+"級（"+L.tbcl+"），已穩定掌握這一級，以下稱 i。教師語言不高於 i，本課目標詞與語法點除外；學生練習範圍不超過 i＋本課目標。";
   var lines=[];
-  lines.push("你是一位教日本學生中文的老師，照聽說教學法備課。請把下面的真實語料改編成一課聽說課，六步流程：看圖聊與生詞情境引出→先聽→讀正文與課文提問→跟讀與語法操練→聽力測驗→平行話題討論。");
+  lines.push("你是一位教日本學生中文的老師，照聽說教學法備課。請把下面的真實語料改編成一課聽說課，流程：看圖聊與生詞→先聽→跟讀（正文、課文提問、語法）→聽力測驗→平行話題討論。");
+  lines.push("【不可省略，少一項就是不合格】看圖聊至少2題；每個重點詞兩句例句＋一個提問；先聽大問題1題；正文；課文提問6到8題；語法操練；聽力測驗正好4題；平行話題正好4題＋課後任務。初級也不能省略聽力測驗和平行話題：聽力可以填空、二選一或三選一，平行話題就問學生自己的生活。任何一節都不可以寫「無」「沒有」「不適用」，也不可以只寫骨架或話題就結束。輸出前逐項檢查數量，缺的補齊再輸出。");
+  lines.push("");
+  lines.push("【聽說教學法完整規格：以下大項全部必有，不可自行省略】");
+  lines.push("1. 全課流程：本課目標、九階段（引起動機→生詞→語法導入→先聽→跟讀領讀→課文提問→綜合打包→平行話題→評量與課後任務）、至少兩段學生開口互動、動筆不超過兩成、可刪段落只寫教師備註。");
+  lines.push("2. 生詞：分級與範圍、依情境分組、詞分析只給教師、情境展示不先講詞義、領讀與擴展、提問、偏誤與文化、串連回收、等級查核。老師已定量：每個重點詞只輸出兩句例句＋一個經典提問，不要五題。");
+  lines.push("3. 語法：定等級、教師須知、情境導入不講解、操練由機械→有意義→交際、提問單至少八問、獨立練習、偏誤預警、語用文化、等級查核。");
+  lines.push("4. 課文：拆解分段、課前導入、先聽不看字、領讀朗讀梯形、課文提問逼完整句、挖空與角色扮演或複述、延伸討論、文化點、等級查核。");
+  lines.push("5. 平行話題：抽功能骨架、換學生生活、文化比較、開場輸入、討論問題組、提示逐步撤除的延伸活動、真實任務、作業回收、等級查核。");
+  lines.push("6. 綜合打包與評量：把本課詞、語法、課文句打包成分級練習，聽力測驗正好4題，課後任務下次回收；教師備註寫目標、九階段、綜合打包、評量回收、文化時事、等級自檢。");
+  lines.push("7. 提問與回饋：教師問句一題一個資訊，學生用完整句回答；先聽後看，聽力比口說保守一階；糾錯先讓學生自己改，不用語法術語對學生講解。");
   lines.push("");
   lines.push("【等級與範圍控制（TBCL／TOCFL）】");
   lines.push("1. "+iDesc);
@@ -423,12 +461,12 @@ function buildPrompt(){
   else lines.push((focus?"5":"4")+". 配音指示：角色1用 "+VOICES[state.v1].label+"，情感「"+state.e1+"」（"+EMOTIONS[state.e1].desc+"）；角色2用 "+VOICES[state.v2].label+"，情感「"+state.e2+"」（"+EMOTIONS[state.e2].desc+"）。寫這兩個人對話，把符合聲線性別年齡的人物對應到角色1、角色2，兩個人的說話方式要不一樣。台詞要像真人說話，不要機關槍：句子有長有短，該停頓的地方用……或——，可以加「嗯」「哎」「真的嗎」這種語氣，情感要聽得出來。");
   lines.push("");
   lines.push("【六步怎麼做】");
-  lines.push("一、看圖聊與生詞情境引出：看圖聊先問看到什麼，再問學生的經驗，引起動機。生詞不孤立教詞義、不先講解：依情境分組，用一句學生答得出的生活問句或情境把重點詞引出來。每個重點詞給2到3個示範句（生活情境、換搭配、課文情境各一）、常用搭配和一個錯誤搭配，再出五題提問，由近到遠：第1題自己的日常生活（是非或二選一）、第2題自己的具體經驗（完整句）、第3題身邊的人或課文人物（加原因）、第4題延伸主題或文化比較（兩句）、第5題假設或看法（兩三句）。前三題題中有目標詞，第4、5題至少一題不出現目標詞，讓學生自己說出來。每題附預期答句，必須是完整句。次重點詞只展示、認讀，不出五題。每個重點詞附至少兩條偏誤預警（日本學生容易錯的地方，寫錯句和正句）。");
+  lines.push("一、看圖聊與生詞："+(state.imgURL?"老師有給圖片，看圖聊正好3題，前2題必須問圖片裡看得到的東西（人、東西、文字、顏色、季節），第3題問學生經驗；不可以寫沒有看圖聊。":"看圖聊正好3題，先問語料或標題看到什麼，再問學生經驗。")+"生詞不孤立教詞義。每個重點詞正好兩句例句，再加一行「提問：」寫一個最經典、最簡單的問題，附預期完整句；提問不可以省略。不要五題、不要搭配表。次重點詞只展示、認讀。");
   lines.push("二、先聽：學生先不看字聽正文。給一個聽前大問題，讓學生帶著問題聽；答案能在正文裡聽出來。");
-  lines.push("三、讀正文與課文提問：課文是拿來說的。提問逼學生用完整句重建正文的句子，不接受一個詞的回答：依正文順序，事實→原因→評價；至少一題形式隱藏（題幹不出現目標語法，答句非用不可）。每題附預期答句（正文句或其重組）。");
-  lines.push("四、跟讀與語法操練：語法點用情境引出，不先講解——先用已學語言問一到三題，把學生帶到非用這個形式不可的位置。寫功能、結構式、導入問句，操練由機械（替換、轉換，一次只換一項）→有意義（問答）→交際（說自己的事）逐步鬆開。提問單至少八問，依課文問→他人問→自己問→假設問排，前段給形式提示，後段形式隱藏，每問附預期完整句。附至少五條偏誤預警（常見病句、日本學生的母語遷移、容易石化的地方，每條一句，寫錯句和正句）。");
-  lines.push("五、聽力測驗：4題，答案要能在正文裡聽出來，不要出正文沒提到的；選項用詞不超過學生範圍。");
-  lines.push("六、平行話題討論：抽出正文的功能骨架（功能＋句型，去掉內容），換上學生自己的國家、家庭、生活，讓學生在新內容上走一次同樣的話輪。討論推進順序：課文人物情境→在你的國家→自己的經驗→社會議題（依等級取捨："+L.talk+"）。每題附預期答句或參考方向，並給句框鷹架。最後給一個課後真實任務或作業（一句話，例如錄一分鐘平行版本、訪問一個人），下次課開頭回收。");
+  lines.push("三、跟讀：正文只寫學生要聽、要念的文字。【正文】裡絕對不要寫配音指示、旁白、聲線、情感、Charon、Kore等給AI看的字，也不要在正文前面加括號說明；配音角色只寫在【配音】。課文提問：課文是拿來說的。提問逼學生用完整句重建正文的句子，不接受一個詞的回答：依正文順序，事實→原因→評價；至少一題形式隱藏（題幹不出現目標語法，答句非用不可）。每題附預期答句（正文句或其重組）。");
+  lines.push("跟讀裡的語法操練：語法點用情境引出，不先講解——先用已學語言問一到三題，把學生帶到非用這個形式不可的位置。寫功能、結構式、導入問句，操練由機械（替換、轉換，一次只換一項）→有意義（問答）→交際（說自己的事）逐步鬆開。提問單至少八問，依課文問→他人問→自己問→假設問排，前段給形式提示，後段形式隱藏，每問附預期完整句。附至少五條偏誤預警（常見病句、日本學生的母語遷移、容易石化的地方，每條一句，寫錯句和正句）。");
+  lines.push("四、聽力測驗：正好4題，不可以省略。答案要能在正文裡聽出來。初級用簡單填空也可以，例如「一年有＿＿個節氣。答案：二十四」；也可以二選一、三選一。建議2題填空＋2題選擇，每題都要有答案。");
+  lines.push("五、平行話題討論：正好4題，不可以省略，也不可以只有骨架和話題。抽出正文的功能骨架（功能＋句型，去掉內容），換上學生自己的國家、家庭、生活，讓學生在新內容上走一次同樣的話輪。討論推進順序：課文人物情境→在你的國家→自己的經驗→社會議題（依等級取捨："+L.talk+"）。每題附預期答句或參考方向，並給句框鷹架。最後給一個課後真實任務或作業（一句話，例如錄一分鐘平行版本、訪問一個人），下次課開頭回收。");
   lines.push("文化：語料跟文化有關時，在教師備註寫一個文化點和文化比較（教師講本地事實，學生講自己的文化）；沒有就寫「本課不補」。");
   lines.push("");
   lines.push("【輸出格式】只輸出下面這個格式，不要加開場白、不要用表格、不要用 Markdown 標題。每一節的標記照抄：");
@@ -448,22 +486,17 @@ function buildPrompt(){
   lines.push("3. （問題）");
   lines.push("參考答案：（…）");
   lines.push("【生詞】");
-  lines.push("詞：（重點詞）｜拼音"+(tc?"｜注音":"")+"｜日文意思｜TBCL級別／TOCFL等級｜搭配：（常用搭配兩三個；錯誤搭配一個，前面加✗）");
-  lines.push("示範：（示範句一）／（示範句二）／（課文情境句）");
-  lines.push("1. （第1題，自己的日常生活） 預期：（完整句）");
-  lines.push("2. （第2題，自己的具體經驗） 預期：（完整句）");
-  lines.push("3. （第3題，身邊的人或課文人物） 預期：（完整句加原因）");
-  lines.push("4. （第4題，延伸或文化比較） 預期：（兩句）");
-  lines.push("5. （第5題，假設或看法） 預期：（兩三句）");
-  lines.push("偏誤：（偏誤一，錯句→正句）；（偏誤二，錯句→正句）");
-  lines.push("（每個重點詞照上面一整組，詞與詞之間空一行）");
+  lines.push("詞：（重點詞）｜拼音"+(tc?"｜注音":"")+"｜日文意思｜TBCL級別／TOCFL等級");
+  lines.push("示範：（例句一）／（例句二）");
+  lines.push("提問：（一個經典簡單提問，不可以省略） 預期：（完整句）");
+  lines.push("（每個重點詞照上面，兩句例句＋一行提問，詞與詞之間空一行）");
   lines.push("次重點：（詞）｜拼音"+(tc?"｜注音":"")+"｜日文意思｜TBCL級別／TOCFL等級");
   lines.push("（次重點詞一行一個）");
   lines.push("【先聽】");
   lines.push("大問題：（聽前先想的問題）");
   lines.push("預期：（聽完能說出的完整句）");
   lines.push("【正文】");
-  lines.push(short?"（短文分段寫，不要加說話的人名。每句話用。！？結尾）":"（會話一行一句，寫「媽媽：……」這樣。每句話用。！？結尾）");
+  lines.push(short?"（短文分段寫，不要加說話的人名，不要寫旁白、聲線、情感或任何配音指示。每句話用。！？結尾）":"（會話一行一句，寫「媽媽：……」這樣，不要寫聲線、情感或配音指示。每句話用。！？結尾）");
   lines.push("【課文提問】");
   lines.push("1. （問題，逼完整句） 預期：（正文句或其重組）");
   lines.push("（共6到8題，事實→原因→評價，至少一題形式隱藏）");
@@ -483,12 +516,17 @@ function buildPrompt(){
   lines.push("8. （假設問或成段表達） 預期：（完整句）");
   lines.push("偏誤：（一）…；（二）…；（三）…；（四）…；（五）…");
   lines.push("【聽力測驗】");
-  lines.push("1. （問題）");
+  lines.push("1. （填空題，例如：一年有＿＿個節氣。）");
+  lines.push("答案：（填空答案）");
+  lines.push("2. （填空題）");
+  lines.push("答案：（填空答案）");
+  lines.push("3. （選擇題問題）");
   lines.push("A. （選項）");
   lines.push("B. （選項）");
   lines.push("C. （選項）");
   lines.push("答案：B");
-  lines.push("（共4題）");
+  lines.push("4. （選擇題問題，照第3題格式）");
+  lines.push("（正好4題，填空和選擇都可以，每題都要有答案，不可以省略）");
   lines.push("【平行話題】");
   lines.push("骨架：（正文的功能＋句型，去掉內容，話輪順序不換）");
   lines.push("話題：（換成學生自己生活的平行話題）");
@@ -497,7 +535,12 @@ function buildPrompt(){
   lines.push("3. （自己的經驗） 預期：（…）");
   lines.push("4. （社會議題或取捨、假設） 預期：（…）");
   lines.push("任務：（課後真實任務或作業一句，下次課回收）");
+  lines.push("（平行話題正好4題＋任務，不可以省略）");
   lines.push("【教師備註】");
+  lines.push("本課目標：（學生上完能用中文做什麼）");
+  lines.push("九階段流程：（引起動機→生詞→語法導入→先聽→跟讀→課文提問→綜合打包→平行話題→評量任務，標可刪段落）");
+  lines.push("綜合打包：（本課詞＋語法＋課文句的分級練習，由易到難）");
+  lines.push("評量回收：（聽力測驗怎麼用、課後任務下次怎麼回收）");
   lines.push("文化：（文化點與文化比較；沒有就寫本課不補）");
   lines.push("等級自檢：（教師語言是否不高於 i、學生答句是否在 i＋本課目標內、補充詞有哪些，一兩句）");
   lines.push("");
@@ -560,9 +603,10 @@ function parseLesson(raw){
     var out=[],curQ=null;
     lines(k).forEach(function(l){
       var am=l.match(/^(?:預期答句|預期|參考答案|參考方向)\s*[:：]\s*(.*)$/);
-      var qm=l.match(/^\d+\s*[.、．)]\s*(.+)$/);
+      var qm=l.match(/^(?:\d+\s*[.、．)]|Q\s*\d*\s*[:：]|問題\s*\d*\s*[:：]|提問\s*\d*\s*[:：]|[-•・])\s*(.+)$/i);
       if(am&&curQ){curQ.a=(curQ.a?curQ.a+" ":"")+am[1]}
       else if(qm){curQ=splitQA(qm[1]);out.push(curQ)}
+      else if(/[？?]/.test(l)&&!/^(骨架|話題|任務)\s*[:：]/.test(l)&&(!curQ||curQ.a)){curQ=splitQA(l);out.push(curQ)}
       else if(curQ&&!/^(骨架|話題|任務)\s*[:：]/.test(l)){curQ.q+=" "+l}
     });
     return out;
@@ -578,9 +622,11 @@ function parseLesson(raw){
     }else if(m=l.match(/^次重點\s*[:：]\s*(.+)$/)){
       var p2=m[1].split(/[｜|]/).map(function(s){return s.trim()});
       minor.push({w:p2[0],rest:p2.slice(1).join("　")});curW=null;
-    }else if(curW&&(m=l.match(/^示範\s*[:：]\s*(.+)$/))){curW.demo=m[1]}
+    }else if(curW&&(m=l.match(/^示範\s*[:：]\s*(.+)$/))){curW.demo=m[1].split(/[／/]/).slice(0,2).join("／")}
     else if(curW&&(m=l.match(/^偏誤\s*[:：]\s*(.+)$/))){curW.err=m[1]}
-    else if(curW&&(m=l.match(/^\d+\s*[.、．)]\s*(.+)$/))){curW.questions.push(splitQA(m[1]))}
+    else if(curW&&(m=l.match(/^(?:提問|問題|經典提問|Q)\s*\d*\s*[:：]\s*(.+)$/i))){if(curW.questions.length<1)curW.questions.push(splitQA(m[1]))}
+    else if(curW&&(m=l.match(/^\d+\s*[.、．)]\s*(.+)$/))){if(curW.questions.length<1)curW.questions.push(splitQA(m[1]))}
+    else if(curW&&/[？?]/.test(l)&&curW.questions.length<1){curW.questions.push(splitQA(l))}
     else if(l.indexOf("｜")>=0||l.indexOf("|")>=0){
       var p3=l.split(/[｜|]/).map(function(s){return s.trim()});
       minor.push({w:p3[0].replace(/^\d+\s*[.、．)]\s*/,""),rest:p3.slice(1).join("　")});
@@ -616,14 +662,16 @@ function parseLesson(raw){
   });
   var quiz=[],curQ=null;
   lines("聽力測驗").forEach(function(l){
-    var qm=l.match(/^\d+\s*[.、．)]\s*(.+)$/);
+    var qm=l.match(/^(?:\d+\s*[.、．)]|Q\s*\d*\s*[:：]|填空\s*\d*\s*[:：]|問題\s*\d*\s*[:：])\s*(.+)$/i);
     var om=l.match(/^([A-D])\s*[.、．)]\s*(.+)$/);
-    var am=l.match(/^答案\s*[:：]?\s*([A-D])/i);
-    if(am&&curQ){curQ.answer=am[1].toUpperCase()}
-    else if(om&&curQ){curQ.opts.push({k:om[1],t:om[2]})}
-    else if(qm){curQ={q:qm[1],opts:[],answer:""};quiz.push(curQ)}
+    var am=l.match(/^答案\s*[:：]?\s*(.+)$/i);
+    if(am&&curQ){curQ.answer=am[1].trim()}
+    else if(om&&curQ&&!curQ.answer){curQ.opts.push({k:om[1].toUpperCase(),t:om[2]})}
+    else if(qm){var qq=splitQA(qm[1]);curQ={q:qq.q,opts:[],answer:qq.a||""};quiz.push(curQ)}
+    else if(curQ&&!curQ.answer&&/[？?]|＿＿|_{2,}/.test(l)){curQ={q:l,opts:[],answer:""};quiz.push(curQ)}
   });
-  quiz=quiz.filter(function(q){return q.opts.length>=2&&q.answer});
+  quiz=quiz.filter(function(q){return q.q&&q.answer&&(q.opts.length===0||q.opts.length>=2)});
+  quiz.forEach(function(q){if(q.opts.length>=2&&/^[A-D]$/i.test(q.answer))q.answer=q.answer.toUpperCase()});
   var cast={};
   lines("配音").forEach(function(l){
     var m=l.match(/角色\s*([12])\s*[:：]\s*(.+)$/);
@@ -632,8 +680,8 @@ function parseLesson(raw){
       if(name&&name!=="無")cast[m[1]]=name;
     }
   });
-  var body=(parts["正文"]||[]).join("\n").trim();
-  return{
+  var body=cleanBody((parts["正文"]||[]).join("\n").trim());
+  var lesson={
     title:(lines("標題")[0]||"這一課").replace(/^《|》$/g,""),
     source:lines("來源").join(" "),
     cast:cast,
@@ -648,6 +696,85 @@ function parseLesson(raw){
     parallel:parallel,
     notes:lines("教師備註")
   };
+  ensureLesson(lesson);
+  return lesson;
+}
+function cleanBody(body){
+  var voiceNames=Object.keys(VOICES).join("|");
+  var dirRe=new RegExp("旁白|配音指示|聲線|情感|成年男性|成年女性|"+voiceNames);
+  return body.split(/\n+/).map(function(line){
+    line=line.trim();
+    if(!line)return "";
+    if(/^[（(][^）)]*[）)]$/.test(line)&&dirRe.test(line))return "";
+    line=line.replace(/^[（(][^）)]*(?:旁白|配音|聲線|情感|成年)[^）)]*[）)]\s*/,"");
+    if(/^(旁白|配音指示|聲線|情感)\s*[:：]/.test(line)&&dirRe.test(line))return "";
+    line=line.replace(/^(旁白|角色\s*[12])\s*[:：]\s*/,"");
+    return line;
+  }).filter(Boolean).join("\n");
+}
+function ensureLesson(L){
+  function hasQ(arr,q){return arr.some(function(x){return x.q===q})}
+  var warmTpl=state.imgURL?[
+    {q:"你看這張圖，第一眼看到什麼？",a:"答案不唯一，說出圖裡看到的人、東西或文字。"},
+    {q:"圖裡有什麼？請說兩個。",a:"答案不唯一，例如圖裡的顏色、季節、東西或文字。"},
+    {q:"看到這張圖，你想到自己的什麼經驗？",a:"答案不唯一，說自己的經驗。"}
+  ]:[
+    {q:"看到「"+L.title+"」，你先想到什麼？",a:"答案不唯一，說自己的想法。"},
+    {q:"你以前聽過或看過跟「"+L.title+"」有關的事嗎？",a:"答案不唯一，說自己的經驗。"},
+    {q:"你最想知道什麼？",a:"答案不唯一。"}
+  ];
+  warmTpl.forEach(function(x){if(L.warm.length<2&&!hasQ(L.warm,x.q))L.warm.push(x)});
+  L.focus.forEach(function(v){
+    var demos=v.demo.split(/[／/]/).map(function(x){return x.trim()}).filter(Boolean).slice(0,2);
+    if(demos.length<2){
+      var inBody=L.sentences.map(function(x){return x.text}).filter(function(t){return t.indexOf(v.w)>=0})[0];
+      if(inBody&&demos.indexOf(inBody)<0)demos.push(inBody);
+    }
+    if(demos.length<2)demos.push("今天我們學「"+v.w+"」。");
+    v.demo=demos.slice(0,2).join("／");
+    if(!v.questions.length)v.questions=[{q:"請用「"+v.w+"」說一個完整的句子。",a:demos[0]}];
+  });
+  if(!L.listen.q)L.listen={q:"這課主要在說什麼？",a:L.title};
+  function addQuiz(q,answer){
+    if(L.quiz.length>=4||!q||!answer)return;
+    if(L.quiz.some(function(x){return x.q===q}))return;
+    L.quiz.push({q:q,opts:[],answer:String(answer)});
+  }
+  L.textQ.forEach(function(x){addQuiz(x.q,x.a)});
+  addQuiz(L.listen.q,L.listen.a);
+  L.focus.forEach(function(v){
+    var sn=L.sentences.map(function(x){return x.text}).filter(function(t){return t.indexOf(v.w)>=0})[0];
+    if(sn)addQuiz(sn.replace(v.w,"＿＿"),v.w);
+  });
+  L.sentences.forEach(function(sn){
+    var m=sn.text.match(/\d+|[二三四五六七八九十百千萬兩][一二三四五六七八九十百千萬兩]*(?:個|年|月|日|人|次|歲|元|塊)?/);
+    if(m&&sn.text.length>6)addQuiz(sn.text.replace(m[0],"＿＿"),m[0]);
+  });
+  addQuiz("這一課的標題是什麼？",L.title);
+  if(L.textQ.length<3){
+    L.sentences.slice(0,3).forEach(function(sn,i){
+      if(L.textQ.length<3)L.textQ.push({q:"正文第"+(i+1)+"句說了什麼？請用完整的句子說。",a:sn.text});
+    });
+  }
+  var par=L.parallel;
+  if(!par.frame)par.frame="說課文的事 → 說自己的國家 → 說自己的經驗 → 說自己的想法";
+  if(!par.topic)par.topic="你自己的生活和「"+L.title+"」";
+  var parTpl=[
+    {q:"課文裡的人或事，你覺得怎麼樣？",a:"我覺得……，因為……。"},
+    {q:"在你的國家，有沒有跟「"+L.title+"」差不多的事？",a:"在我的國家，……。"},
+    {q:"你自己有沒有這樣的經驗？請說一說。",a:"我有／沒有這樣的經驗。……"},
+    {q:"如果可以選，你想怎麼做？為什麼？",a:"我想……，因為……。"}
+  ];
+  parTpl.forEach(function(x){if(par.questions.length<4&&!hasQ(par.questions,x.q))par.questions.push(x)});
+  if(!par.task)par.task="錄一分鐘，說你自己的經驗，下次課開頭放給大家聽。";
+  var noteText=L.notes.join(" ");
+  [["本課目標","學生能聽懂並用完整的句子說「"+L.title+"」。"],
+   ["九階段流程","引起動機→生詞→語法導入→先聽→跟讀→課文提問→綜合打包→平行話題→評量任務。"],
+   ["綜合打包","用本課生詞和語法，把課文句子換成自己的事再說一次。"],
+   ["評量回收","聽力測驗4題；課後任務下次課開頭回收。"],
+   ["文化","本課不補。"],
+   ["等級自檢","教師語言不高於學生已掌握等級，學生答句只用已學加本課目標。"]
+  ].forEach(function(x){if(noteText.indexOf(x[0])<0)L.notes.push(x[0]+"："+x[1])});
 }
 function splitSentences(body){
   var out=[];
@@ -656,7 +783,7 @@ function splitSentences(body){
     var sp=para.match(/^([^：:]{1,8})[：:]\s*(.+)$/);
     var speaker=sp?sp[1]:"",rest=sp?sp[2]:para;
     var parts=rest.match(/[^。！？!?…]+[。！？!?…]*/g)||[rest];
-    parts.forEach(function(s){s=s.trim();if(s)out.push({speaker:speaker,text:s})});
+    parts.forEach(function(s){s=s.trim();if(s&&!/^[（(].*(旁白|配音|聲線|情感|Charon|Kore|Fenrir|Orus|Zephyr|Leda|Aoede|Callirrhoe|Puck).*[）)]$/.test(s))out.push({speaker:speaker,text:s})});
   });
   return out;
 }
@@ -671,18 +798,16 @@ function guessGender(name){
   if(MALE_RE.test(name))return "m";
   return "";
 }
-function pickVoiceFor(gender){
-  var want=state.script==="tc"?["zh-TW","zh-HK","zh"]:["zh-CN","zh"];
-  for(var i=0;i<want.length;i++){
-    var tier=voices.filter(function(x){return x.lang&&x.lang.replace("_","-").indexOf(want[i])===0});
-    if(!tier.length)continue;
-    var exact=tier.filter(function(x){return guessGender(x.name)===gender});
-    if(exact.length)return{voice:exact[0],guessed:gender};
-    var unknown=tier.filter(function(x){return !guessGender(x.name)});
-    if(unknown.length)return{voice:unknown[0],guessed:""};
-    return{voice:tier[0],guessed:guessGender(tier[0].name)};
-  }
-  return null;
+function pickQAVoice(){
+  var tc=state.script==="tc";
+  var exact=tc?/Meijia|美佳/i:/Tingting|Ting-Ting|婷婷/i;
+  var fall=tc?/HsiaoChen|HsiaoYu|Yating|曉臻|曉雨|雅婷/i:/Xiaoxiao|Xiaoyi|Yaoyao|Huihui|小曉|曉伊|瑤瑤|慧慧/i;
+  var lang=tc?"zh-TW":"zh-CN";
+  var pool=voices.filter(function(x){return x.lang&&x.lang.replace("_","-").indexOf(lang)===0});
+  return pool.filter(function(x){return exact.test(x.name)})[0]
+      || voices.filter(function(x){return exact.test(x.name)})[0]
+      || pool.filter(function(x){return fall.test(x.name)})[0]
+      || pool.filter(function(x){return guessGender(x.name)==="f"})[0] || null;
 }
 function voiceParams(role){
   var v=VOICES[role===2?state.v2:state.v1];
@@ -691,23 +816,21 @@ function voiceParams(role){
 }
 function roleOf(speaker){return (speaker&&state.speakerRole[speaker])||1}
 var speakToken=0;
-function makeUtterance(text,role,rateMul){
-  var prm=voiceParams(role);
+function pickBodyVoice(role){
+  var sel=VOICES[role===2?state.v2:state.v1];
+  if(!sel||sel.gender!=="m")return pickQAVoice();
+  var lang=state.script==="tc"?"zh-TW":"zh-CN";
+  var pool=voices.filter(function(x){return x.lang&&x.lang.replace("_","-").indexOf(lang)===0});
+  var male=/Yunyang|Yunjhe|Yunxi|Kangkang|雲揚|雲哲|雲希|康康/i;
+  return pool.filter(function(x){return male.test(x.name)})[0]
+      || voices.filter(function(x){return male.test(x.name)})[0]
+      || pool.filter(function(x){return guessGender(x.name)==="m"&&!/Eddy|Reed|Rocko/i.test(x.name)})[0] || null;
+}
+function makeUtterance(text,role,rateMul,bodyVoice){
   var u=new SpeechSynthesisUtterance(text);
   u.lang=state.script==="tc"?"zh-TW":"zh-CN";
-  var picked=pickVoiceFor(prm.voice.gender);
-  var pitch=prm.pitch;
-  if(picked){
-    u.voice=picked.voice;
-    if(picked.guessed&&picked.guessed!==prm.voice.gender)
-      pitch*=prm.voice.gender==="m"?0.72:1.3;
-  }
-  var rate=prm.rate*(rateMul||1);
-  if(/[？?]$/.test(text))pitch*=1.06;
-  if(/[！!]$/.test(text)){pitch*=1.05;rate*=1.03}
-  if(/…$/.test(text))rate*=0.9;
-  u.pitch=Math.max(0.5,Math.min(1.8,pitch));
-  u.rate=Math.max(0.55,Math.min(1.4,rate));
+  var v=bodyVoice?pickBodyVoice(role):pickQAVoice(); if(v)u.voice=v;
+  u.pitch=1; u.rate=Math.max(0.5,Math.min(1.5,(rateMul||1)));
   return u;
 }
 function speak(text,opts){
@@ -715,7 +838,7 @@ function speak(text,opts){
   opts=opts||{};
   var token=++speakToken;
   speechSynthesis.cancel();
-  var u=makeUtterance(text,opts.role||1,opts.rateMul);
+  var u=makeUtterance(text,opts.role||1,opts.rateMul,opts.bodyVoice);
   var done=false;
   function finish(){if(!done&&token===speakToken){done=true;if(opts.onend)opts.onend()}}
   u.onend=finish;u.onerror=finish;
@@ -729,7 +852,7 @@ function speakQueue(items,rateMul){
   function next(){
     if(token!==speakToken||i>=items.length)return;
     var item=typeof items[i]==="string"?{text:items[i],role:1}:items[i];
-    var u=makeUtterance(item.text,item.role||1,rateMul);
+    var u=makeUtterance(item.text,item.role||1,rateMul,item.bodyVoice);
     var advanced=false;
     function advance(){
       if(advanced||token!==speakToken)return;
@@ -745,8 +868,31 @@ function speakQueue(items,rateMul){
   }
   next();
 }
-$("stopall").onclick=function(){speakToken++;if(window.speechSynthesis)speechSynthesis.cancel()};
+$("stopall").onclick=function(){speakToken++;segmentToken++;if(window.speechSynthesis)speechSynthesis.cancel();var au=$("audio");if(au)au.pause()};
 
+var segmentToken=0;
+function playBodySentence(lesson,idx,rate,onend){
+  var sn=lesson.sentences[idx];if(!sn)return;
+  var r=roleOf(sn.speaker);
+  var au=$("audio");
+  if(state.audioURL&&au&&isFinite(au.duration)&&au.duration>0){
+    var weights=lesson.sentences.map(function(x){return Math.max(4,x.text.replace(/[\s，。！？!?、；：:「」『』（）()…—-]/g,"").length)});
+    var total=weights.reduce(function(a,b){return a+b},0);
+    var before=weights.slice(0,idx).reduce(function(a,b){return a+b},0);
+    var start=au.duration*before/total, end=au.duration*(before+weights[idx])/total;
+    var token=++segmentToken;
+    au.playbackRate=rate||parseFloat($("speed").value)||1;
+    au.currentTime=start;
+    var done=false;
+    function finish(){if(done||token!==segmentToken)return;done=true;au.pause();au.removeEventListener("timeupdate",check);if(onend)onend()}
+    function check(){if(token!==segmentToken){au.removeEventListener("timeupdate",check);return}if(au.currentTime>=end-0.03)finish()}
+    au.addEventListener("timeupdate",check);
+    au.play();
+    setTimeout(finish,Math.max(600,(end-start)/(au.playbackRate||1)*1000+700));
+    return;
+  }
+  speak(sn.text,{role:r,rateMul:rate||1,bodyVoice:true,onend:onend});
+}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function spkBtn(text,role){
   var b=el("button","spk",conv("▶ 聽"));b.type="button";
@@ -755,10 +901,7 @@ function spkBtn(text,role){
 }
 function updateMeta(){
   if(!state.lesson)return;
-  var voice=(state.type==="短文"||state.type==="長文")
-    ? "旁白 "+state.v1+"（"+state.e1+"）"
-    : "角色1 "+state.v1+"（"+state.e1+"）／角色2 "+state.v2+"（"+state.e2+"）";
-  $("lmeta").textContent=conv((state.script==="tc"?"繁體":"簡體")+" · "+(state.type||"")+" · TOCFL "+state.level+"級（"+LEVELS[state.level].tbcl+"，"+state.learning+"） · "+voice);
+  $("lmeta").textContent=conv((state.script==="tc"?"繁體":"簡體")+" · "+(state.type||"")+" · TOCFL "+state.level+"級（"+LEVELS[state.level].tbcl+"，"+state.learning+"）");
   var src=state.lesson.source||"";
   var ls=$("lsource");ls.innerHTML="";
   if(src){
@@ -773,7 +916,10 @@ function qaBlock(items,ansLabel){
   var wrap=el("div");
   items.forEach(function(it,i){
     var d=el("div","q");
-    var p=el("p",null,(i+1)+". "+it.q);p.appendChild(spkBtn(it.q));
+    var p=el("p",null,(i+1)+". ");p.appendChild(el("span","qtext",it.q));p.appendChild(spkBtn(it.q));
+    var show=el("button","spk showq-btn",conv("顯示問題"));show.type="button";
+    show.onclick=function(){var on=d.classList.toggle("showq");show.textContent=conv(on?"收起問題":"顯示問題")};
+    p.appendChild(show);
     d.appendChild(p);
     if(it.a){
       var a=el("p","ans",conv(ansLabel)+"："+it.a);d.appendChild(a);
@@ -787,13 +933,15 @@ function qaBlock(items,ansLabel){
 }
 function bodyBlock(lesson,hidden){
   var wrap=el("div","text"+(hidden?" hidden-text":""));
+  var idx=0;
   lesson.body.split(/\n+/).filter(function(s){return s.trim()}).forEach(function(para){
     var p=el("p");
     splitSentences(para).forEach(function(s){
-      if(s.speaker)p.appendChild(el("b",null,s.speaker+"："));
+      var myIdx=idx++;
+      if(s.speaker&&!/^(旁白|角色\s*[12])$/.test(s.speaker))p.appendChild(el("b",null,s.speaker+"："));
       var sp=el("span","sent",s.text);
       sp.title="點一下聽這一句";
-      sp.onclick=function(){speak(s.text,{role:roleOf(s.speaker)})};
+      sp.onclick=function(){playBodySentence(lesson,myIdx,parseFloat($("speed").value)||1)};
       p.appendChild(sp);
     });
     wrap.appendChild(p);
@@ -817,7 +965,7 @@ function render(lesson){
       usedRole[r]=true;
     }
   });
-  $("lesson").hidden=false;
+  $("lesson").hidden=false;document.body.classList.toggle("student",state.mode==="student");document.body.classList.toggle("teacher",state.mode!=="student");updateToolbar();
   $("ltitle").textContent=lesson.title;
   updateMeta();
   var body=$("lbody");body.innerHTML="";
@@ -827,18 +975,25 @@ function render(lesson){
   if(state.imgURL){var im=el("img","lesson-img");im.src=state.imgURL;im.alt="這一課的圖片";b1.appendChild(im)}
   b1.appendChild(lesson.warm.length?qaBlock(lesson.warm,"參考答案"):el("p","hint","這一課沒有看圖聊問題。"));
   if(lesson.focus.length){
-    b1.appendChild(el("h3",null,"重點詞：情境引出，五題提問"));
-    b1.appendChild(el("p","hint","不先講解詞義：先用示範句和第1題把詞引出來，學生用完整句回答，由自己的生活聊到假設和看法。"));
+    b1.appendChild(el("h3",null,"生詞：兩句例句，一個提問"));
+    
     lesson.focus.forEach(function(v){
       var h=el("h4",null,v.w);h.appendChild(spkBtn(v.w));b1.appendChild(h);
       if(v.rest)b1.appendChild(el("p","meta",v.rest));
-      if(v.demo){
-        var d=el("p","demo",conv("示範：")+v.demo);
-        d.appendChild(spkBtn(v.demo.split(/[／/]/)[0]));
-        b1.appendChild(d);
-      }
-      if(v.questions.length)b1.appendChild(qaBlock(v.questions,"預期答句"));
-      if(v.err)b1.appendChild(el("p","err",conv("偏誤預警（教師看）：")+v.err));
+      v.demo.split(/[／/]/).filter(Boolean).slice(0,2).forEach(function(sent){
+        var d=el("p","demo",sent);d.appendChild(spkBtn(sent));b1.appendChild(d);
+      });
+      v.questions.slice(0,1).forEach(function(q){
+        var vp=el("p","vocab-q");vp.appendChild(el("b",null,conv("提問：")));
+        vp.appendChild(document.createTextNode(q.q));vp.appendChild(spkBtn(q.q));b1.appendChild(vp);
+        if(q.a){
+          var va=el("p","ans",conv("預期答句：")+q.a);b1.appendChild(va);
+          var vt=el("button","spk",conv("看預期答句"));vt.type="button";
+          vt.onclick=function(){va.style.display=va.style.display==="block"?"":"block";vt.textContent=conv(va.style.display==="block"?"收起":"看預期答句")};
+          b1.appendChild(vt);
+        }
+      });
+      if(v.err)b1.appendChild(el("p","err teacher-only",conv("偏誤預警（教師看）：")+v.err));
     });
   }
   if(lesson.minor.length){
@@ -859,7 +1014,10 @@ function render(lesson){
   var b2=el("div","box");b2.appendChild(el("h3",null,"二、先聽（先不要看字）"));
   if(lesson.listen.q){
     var lq=el("div","q");
-    var lp=el("p",null,conv("大問題：")+lesson.listen.q);lp.appendChild(spkBtn(lesson.listen.q));
+    var lp=el("p",null,conv("大問題："));lp.appendChild(el("span","qtext",lesson.listen.q));lp.appendChild(spkBtn(lesson.listen.q));
+    var lshow=el("button","spk showq-btn",conv("顯示問題"));lshow.type="button";
+    lshow.onclick=function(){var on=lq.classList.toggle("showq");lshow.textContent=conv(on?"收起問題":"顯示問題")};
+    lp.appendChild(lshow);
     lq.appendChild(lp);
     if(lesson.listen.a){
       lq.appendChild(el("p","ans",conv("預期答句：")+lesson.listen.a));
@@ -870,7 +1028,7 @@ function render(lesson){
     b2.appendChild(lq);
   }
   var rateSel=document.createElement("select");
-  rateSel.innerHTML='<option value="0.8">'+conv("慢一點")+'</option><option value="1" selected>'+conv("正常")+'</option><option value="1.12">'+conv("快一點")+'</option>';
+  rateSel.innerHTML='<option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option>';
   var playAll=el("button","big");playAll.type="button";playAll.id="listenplay";
   var peek=el("button",null,conv("偷看一下"));peek.type="button";
   var bar2=el("div","bar");bar2.appendChild(playAll);bar2.appendChild(rateSel);bar2.appendChild(peek);
@@ -883,7 +1041,7 @@ function render(lesson){
       var au=$("audio");au.playbackRate=parseFloat(rateSel.value);
       if(au.paused)au.play();else au.pause();
     }else{
-      speakQueue(lesson.sentences.map(function(s){return{text:s.text,role:roleOf(s.speaker)}}),parseFloat(rateSel.value));
+      speakQueue(lesson.sentences.map(function(s){return{text:s.text,role:roleOf(s.speaker),bodyVoice:true}}),parseFloat(rateSel.value));
     }
   };
   peek.onclick=function(){
@@ -892,43 +1050,42 @@ function render(lesson){
   };
   body.appendChild(b2);
 
-  /* 三、讀正文＋課文提問 */
-  var b3=el("div","box");b3.appendChild(el("h3",null,"三、讀正文（點句子聽發音）"));
-  b3.appendChild(bodyBlock(lesson,false));
-  if(lesson.textQ.length){
-    b3.appendChild(el("h3",null,"課文提問（用完整句回答）"));
-    b3.appendChild(el("p","hint","回答不要只說一個詞：把正文的句子完整說出來，說不出來再看預期答句的開頭。"));
-    b3.appendChild(qaBlock(lesson.textQ,"預期答句"));
-  }
-  body.appendChild(b3);
-
-  /* 四、跟讀＋語法操練 */
-  var b4=el("div","box");b4.appendChild(el("h3",null,"四、跟讀（一句一句，聽完跟著說）"));
+  /* 三、跟讀（正文＋一句一句＋課文提問＋語法） */
+  var b4=el("div","box");b4.appendChild(el("h3",null,"三、跟讀"));
   var now=el("div","shadow-now");
   var prog=el("p","progress");
   var prev=el("button",null,"← 上一句");prev.type="button";
   var playOne=el("button","big","▶ 聽這一句");playOne.type="button";
   var next=el("button",null,"下一句 →");next.type="button";
   var auto=el("button",null,"自動下一句：關");auto.type="button";
-  var bar4=el("div","bar center");bar4.appendChild(prev);bar4.appendChild(playOne);bar4.appendChild(next);bar4.appendChild(auto);
+  var showSent=el("button",null,conv("顯示句子"));showSent.type="button";
+  showSent.onclick=function(){var on=now.classList.toggle("showq");showSent.textContent=conv(on?"收起句子":"顯示句子")};
+  var shadowRate=document.createElement("select");shadowRate.id="shadowrate";shadowRate.setAttribute("aria-label","跟讀速度");
+  shadowRate.innerHTML='<option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option>';
+  var bar4=el("div","bar center");bar4.appendChild(prev);bar4.appendChild(playOne);bar4.appendChild(shadowRate);bar4.appendChild(showSent);bar4.appendChild(next);bar4.appendChild(auto);
   b4.appendChild(now);b4.appendChild(prog);b4.appendChild(bar4);
+  var fullBody=bodyBlock(lesson,state.mode==="student");
+  var peekFull=el("button",null,conv(state.mode==="student"?"顯示全文":"蓋起來"));peekFull.type="button";
+  peekFull.onclick=function(){var h=fullBody.classList.toggle("hidden-text");peekFull.textContent=conv(h?"顯示全文":"蓋起來")};
+  var barFull=el("div","bar center");barFull.appendChild(peekFull);b4.appendChild(barFull);b4.appendChild(fullBody);
+  if(lesson.textQ.length){
+    b4.appendChild(el("h3",null,"課文提問（用完整句回答）"));
+    b4.appendChild(el("p","hint","回答不要只說一個詞：把正文的句子完整說出來。"));
+    b4.appendChild(qaBlock(lesson.textQ,"預期答句"));
+  }
   function showShadow(){
     var s=lesson.sentences[state.shadowIdx];
-    now.textContent=s?((s.speaker?s.speaker+"：":"")+s.text):"";
-    if(s&&lesson.sentences.length){
-      var r=roleOf(s.speaker);
-      prog.textContent=conv("第 ")+(state.shadowIdx+1)+conv(" 句 / 共 ")+lesson.sentences.length+conv(" 句")
-        +" · "+(s.speaker||"朗讀")+"（"+(r===2?state.v2:state.v1)+"・"+(r===2?state.e2:state.e1)+"）";
-    }else prog.textContent="";
+    now.textContent=s?((s.speaker&&!/^(旁白|角色\s*[12])$/.test(s.speaker)?s.speaker+"：":"")+s.text):"";
+    prog.textContent=s&&lesson.sentences.length?conv("第 ")+(state.shadowIdx+1)+conv(" 句 / 共 ")+lesson.sentences.length+conv(" 句"):"";
   }
   function playShadow(){
     var s=lesson.sentences[state.shadowIdx];if(!s)return;
     var r=roleOf(s.speaker);
-    speak(s.text,{role:r,rateMul:0.92,onend:function(){
+    playBodySentence(lesson,state.shadowIdx,parseFloat(shadowRate.value)||1,function(){
       if(state.shadowAuto&&state.shadowIdx<lesson.sentences.length-1){
-        setTimeout(function(){state.shadowIdx++;showShadow();playShadow()},voiceParams(r).pause+1700);
+        setTimeout(function(){state.shadowIdx++;now.classList.remove("showq");showSent.textContent=conv("顯示句子");showShadow();playShadow()},voiceParams(r).pause+1700);
       }
-    }});
+    });
   }
   prev.onclick=function(){if(state.shadowIdx>0){state.shadowIdx--;showShadow()}};
   next.onclick=function(){if(state.shadowIdx<lesson.sentences.length-1){state.shadowIdx++;showShadow()}};
@@ -949,25 +1106,42 @@ function render(lesson){
     if(g.drill)frame.appendChild(el("p",null,conv("操練：")+g.drill));
     if(frame.children.length)b4.appendChild(frame);
     if(g.questions.length){
-      b4.appendChild(el("p","hint","八問操練：課文問→他人問→自己問→假設問，後段不給形式提示，用完整句回答。"));
+      
       b4.appendChild(qaBlock(g.questions,"預期答句"));
     }
-    if(g.err)b4.appendChild(el("p","err",conv("偏誤預警（教師看）：")+g.err));
+    if(g.err)b4.appendChild(el("p","err teacher-only",conv("偏誤預警（教師看）：")+g.err));
   }
   body.appendChild(b4);
 
   /* 五、聽力測驗 */
-  var b5=el("div","box");b5.appendChild(el("h3",null,"五、聽力測驗"));
+  var b5=el("div","box");b5.appendChild(el("h3",null,"四、聽力測驗"));
   if(!lesson.quiz.length)b5.appendChild(el("p","hint","這一課沒有聽力測驗。"));
   var answered=0,right=0;
   var score=el("p","score");
   lesson.quiz.forEach(function(q,qi){
-    var d=el("div","q");
-    var p=el("p",null,(qi+1)+". "+q.q);
+    var d=el("div","q quizq");
+    var p=el("p",null,(qi+1)+". ");p.appendChild(el("span","qtext",q.q));
     var listen=el("button","spk",conv("▶ 聽問題"));listen.type="button";
-    listen.onclick=function(){speakQueue([{text:q.q,role:1}].concat(q.opts.map(function(o){return{text:o.k+"，"+o.t,role:1}})),0.95)};
-    p.appendChild(listen);d.appendChild(p);
+    listen.onclick=function(){speakQueue([{text:q.q.replace(/＿＿|_{2,}/g,"什麼"),role:1}].concat(q.opts.map(function(o){return{text:o.k+"，"+o.t,role:1}})),0.95)};
+    p.appendChild(listen);
+    var qshow=el("button","spk showq-btn",conv("顯示問題"));qshow.type="button";
+    qshow.onclick=function(){var on=d.classList.toggle("showq");qshow.textContent=conv(on?"收起問題":"顯示問題")};
+    p.appendChild(qshow);d.appendChild(p);
     var ow=el("div","opts");
+    if(q.opts.length<2){
+      ow.className="fillwrap";
+      var inp=document.createElement("input");inp.type="text";inp.placeholder=conv("填空");inp.setAttribute("aria-label",conv("填空"));
+      var chk=el("button",null,conv("檢查"));chk.type="button";
+      chk.onclick=function(){
+        if(d.dataset.done)return;
+        var norm=function(x){return String(x).replace(/[\s，。！？!?、；：:「」『』（）()]/g,"")};
+        var ok=q.answer.split(/[／/]/).some(function(a){return norm(inp.value)===norm(a)});
+        d.dataset.done="1";answered++;if(ok)right++;
+        inp.style.borderColor=ok?"var(--ok)":"var(--no)";
+        score.textContent=conv("答對 ")+right+" / "+answered+conv(" 題")+(answered===lesson.quiz.length?conv(right===lesson.quiz.length?"，全對！":"，再聽一次正文試試。"):"");
+      };
+      ow.appendChild(inp);ow.appendChild(chk);
+    }
     q.opts.forEach(function(o){
       var btn=el("button",null,o.k+". "+o.t);btn.type="button";
       btn.onclick=function(){
@@ -983,13 +1157,13 @@ function render(lesson){
       };
       ow.appendChild(btn);
     });
-    d.appendChild(ow);b5.appendChild(d);
+    d.appendChild(ow);d.appendChild(el("p","ans teacher-only",conv("答案：")+q.answer));b5.appendChild(d);
   });
   b5.appendChild(score);
   body.appendChild(b5);
 
   /* 六、平行話題討論 */
-  var b6=el("div","box");b6.appendChild(el("h3",null,"六、平行話題討論（說自己的事）"));
+  var b6=el("div","box");b6.appendChild(el("h3",null,"五、平行話題討論（說自己的事）"));
   var par=lesson.parallel;
   if(par.frame||par.topic){
     var pf=el("div","frame");
@@ -1002,7 +1176,7 @@ function render(lesson){
   body.appendChild(b6);
 
   if(lesson.notes.length){
-    var b7=el("div","box");b7.appendChild(el("h3",null,"教師備註（上課前看）"));
+    var b7=el("div","box teacher-only");b7.appendChild(el("h3",null,"教師備註（上課前看）"));
     lesson.notes.forEach(function(n){b7.appendChild(el("p","meta",n))});
     body.appendChild(b7);
   }
@@ -1010,17 +1184,17 @@ function render(lesson){
   body.querySelectorAll("h3,.hint").forEach(function(e){e.textContent=conv(e.textContent)});
   body.querySelectorAll("button").forEach(function(b){if(!b.children.length)b.textContent=conv(b.textContent)});
   refreshAudioUI();updateDub();
-  $("dubview").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 $("make").onclick=function(){
   var raw=$("back").value.trim();
   if(!raw){setMsg("msg3","先把 Gemini 的回答貼上來，或先看立冬範例。");return}
+  state.raw=raw;state.rawScript=state.script;
   var lesson=parseLesson(raw);
   if(!lesson.body){setMsg("msg3","找不到【正文】，請確認貼的是 Gemini 的完整回答（要有【標題】【看圖聊】【生詞】【正文】這些標記）。");return}
   state.type=(lesson.cast&&lesson.cast[2])?"會話":"短文";
   setBar("typebar",state.type);updateTypeUI();refreshPrompt();
-  setMsg("msg3","排好了。接著步驟五複製配音稿去 Gemini 生成聲音，或往下先看教材。");
+  setMsg("msg3","排好了。接著步驟五配音，或往下先看教材。");
   render(lesson);
 };
 
@@ -1036,23 +1210,13 @@ var SAMPLE=[
 "3. 你的國家有沒有「冬天開始」要吃的東西？",
 "參考答案：例如日本冬至吃南瓜、泡柚子湯；韓國吃參雞湯。",
 "【生詞】",
-"詞：立冬｜lìdōng｜ㄌㄧˋ ㄉㄨㄥ｜立冬（りっとう）｜未分級（節氣詞，補充）｜搭配：立冬那天、過立冬；✗立冬節",
-"示範：今天是立冬。／立冬以後，天氣慢慢變冷。／媽媽說，立冬要吃餃子。",
+"詞：立冬｜lìdōng｜ㄌㄧˋ ㄉㄨㄥ｜立冬（りっとう）｜未分級（節氣詞，補充）",
+"示範：今天是立冬。／媽媽說，立冬要吃餃子。",
 "1. 今天是立冬嗎？ 預期：今天是立冬。／今天不是立冬。",
-"2. 立冬的時候，你的家鄉冷不冷？ 預期：立冬的時候，我的家鄉還不太冷。",
-"3. 你媽媽立冬會做什麼吃的？ 預期：我媽媽立冬會煮熱湯，因為天氣開始變冷了。",
-"4. 日本也有立冬，日本人立冬吃什麼？ 預期：日本也有立冬，可是日本人立冬沒有特別要吃的東西。冬至的時候，日本人吃南瓜。",
-"5. 如果立冬那天很冷，你想吃什麼？ 預期：如果立冬那天很冷，我想吃火鍋。熱熱的湯喝下去，身體就暖和了。",
-"偏誤：✗立冬節到了→立冬到了（立冬是節氣，不是節日）；✗冬天立了→立冬了／冬天開始了（立冬不能拆開用）",
 "",
-"詞：習慣｜xíguàn｜ㄒㄧˊ ㄍㄨㄢˋ｜習慣｜TBCL 2／TOCFL 入門｜搭配：有……的習慣、習慣了；✗做習慣",
-"示範：我有早起的習慣。／住久了，我習慣了這裡的天氣。／北方人有立冬吃餃子的習慣。",
+"詞：習慣｜xíguàn｜ㄒㄧˊ ㄍㄨㄢˋ｜習慣｜TBCL 2／TOCFL 入門",
+"示範：我有早起的習慣。／北方人有立冬吃餃子的習慣。",
 "1. 你有早起的習慣嗎？ 預期：我有早起的習慣。／我沒有早起的習慣，我喜歡晚一點起床。",
-"2. 你每天有什麼習慣？ 預期：我每天早上喝一杯咖啡，這是我的習慣。",
-"3. 你家人有什麼特別的習慣？ 預期：我爸爸有晚飯後散步的習慣，因為他覺得這樣對身體好。",
-"4. 你的國家過年有什麼習慣？ 預期：我的國家過年有吃年糕的習慣。大家一起吃，覺得新的一年會很好。",
-"5. 如果你住在台灣，你想養成什麼習慣？ 預期：如果我住在台灣，我想養成每天去夜市走走的習慣。那裡有很多好吃的東西。",
-"偏誤：✗我習慣每天跑步了→我習慣每天跑步（習慣後面接動詞，不加了）；✗這是我的習慣事→這是我的習慣（習慣是名詞，後面不加事）",
 "次重點：包餃子｜bāo jiǎozi｜ㄅㄠ ㄐㄧㄠˇ ㄗ˙｜餃子を包む｜TBCL 2／TOCFL 入門",
 "次重點：凍傷｜dòngshāng｜ㄉㄨㄥˋ ㄕㄤ｜凍傷する｜未分級（補充）",
 "次重點：形狀｜xíngzhuàng｜ㄒㄧㄥˊ ㄓㄨㄤˋ｜形｜TBCL 4／TOCFL 進階（補充，不要求產出）",
@@ -1125,7 +1289,7 @@ function loadSample(kind){
   state.level="基礎";state.learning="正在學";
   setBar("typebar",state.type);setBar("levelbar","基礎");setBar("learningbar","正在學");
   fillVoices();updateTypeUI();refreshPrompt();
-  $("back").value=short?SAMPLE_SHORT:SAMPLE;
+  $("back").value=short?SAMPLE_SHORT:SAMPLE;state.raw=$("back").value;state.rawScript="tc";state.script="tc";setBar("scriptbar","tc");applyScriptUI();
   setMsg("msg3","範例排好了（基礎級、正在學）。接著步驟五複製配音稿去 Gemini 生成聲音，再上傳音檔整合。");
   render(parseLesson($("back").value));
 }
@@ -1160,20 +1324,54 @@ function buildDub(){
 function updateDub(){$("dubview").value=buildDub()}
 function dubGo(openGemini){
   if(!state.lesson){
-    setMsg("msg5","先完成步驟四（或先看立冬範例），配音稿才會出現。");
+    setMsg("msg5","先完成步驟四，配音稿才會出現。");
     $("back").scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
   updateDub();
   var w=openGemini?window.open("https://gemini.google.com/share/073745eff47a","_blank"):null;
   copyText($("dubview").value).then(function(){
-    setMsg("msg5","配音稿複製好了"+(openGemini?"，Gemini 配音工具已打開，貼上生成聲音，完全不用打字。":"，貼到 Gemini 生成聲音，完全不用打字。")+"生成後下載音檔，回到步驟六上傳。");
+    setMsg("msg5","配音稿複製好了"+(openGemini?"，Gemini 配音工具已打開，貼上生成聲音，完全不用打字。":"，貼到 Gemini 生成聲音，完全不用打字。")+"生成後下載音檔，把音檔拖回來。");
   },function(){
     setMsg("msg5","複製沒成功，請點上面配音稿全選複製，再貼到 Gemini。");
     $("dubview").focus();$("dubview").select();
   });
 }
 $("dub-gemini").onclick=function(){dubGo(true)};
+
+function adultRole(){
+  var roles=[1,2];
+  for(var i=0;i<roles.length;i++){
+    var v=VOICES[roles[i]===2?state.v2:state.v1];
+    if(v&&/成年/.test(v.label))return roles[i];
+  }
+  return 1;
+}
+function buildQADub(){
+  if(!state.lesson)return "";
+  var L=state.lesson,r=adultRole();
+  var v=VOICES[r===2?state.v2:state.v1],e=r===2?state.e2:state.e1;
+  var items=[];
+  L.warm.forEach(function(x){items.push(x.q)});
+  L.focus.forEach(function(x){items.push(x.w);x.demo.split(/[／/]/).forEach(function(t){if(t)items.push(t)});x.questions.slice(0,1).forEach(function(q){items.push(q.q)})});
+  L.minor.forEach(function(x){items.push(x.w)});
+  if(L.listen.q)items.push(L.listen.q);
+  L.textQ.forEach(function(x){items.push(x.q)});
+  L.grammar.questions.forEach(function(x){items.push(x.q)});
+  L.quiz.forEach(function(q){items.push(q.q+" "+q.opts.map(function(o){return o.k+"，"+o.t}).join("。"))});
+  L.parallel.questions.forEach(function(x){items.push(x.q)});
+  return [conv("請用同一個成人聲音，把下面每一行生成語音，一行一個音檔，檔名照編號 01、02……；如果只能生成一個音檔，就逐行朗讀、行與行之間停兩秒。"),
+    conv("聲音："+v.label+"，情感「"+e+"」——"+v.desc+"；"+EMOTIONS[e].desc+"。"),""]
+    .concat(items.map(function(t,i){return (i+1)+". "+t})).join("\n");
+}
+$("dub-qa").onclick=function(){
+  if(!state.lesson){setMsg("msg5","先完成步驟四，配音稿才會出現。");return}
+  window.open("https://gemini.google.com/share/073745eff47a","_blank");
+  copyText(buildQADub()).then(function(){
+    setMsg("msg5","問答生詞配音稿複製好了，貼到 Gemini 生成。逐題按鈕先用美佳／婷婷。");
+  },function(){setMsg("msg5","複製沒成功，請再按一次。")});
+};
+
 $("dub-copy").onclick=function(){dubGo(false)};
 
 /* 步驟六：上傳音檔，整合進教材播放 */
@@ -1192,10 +1390,10 @@ function refreshAudioUI(){
   var lp=$("listenplay"),bh=$("backuphint");
   if(lp)lp.textContent=conv(state.audioURL
     ?(au&&!au.paused&&!au.ended?"⏸ 暫停音檔":"▶ 播放音檔（遮字聽）")
-    :"▶ 備用機器朗讀（男生聲不佳，建議用 Gemini 真人聲）");
+    :"▶ 聽正文");
   if(bh)bh.textContent=conv(state.audioURL
-    ?"已整合 Gemini 真人聲音檔，按上面播放，遮著字聽。"
-    :"還沒有真人聲音檔：這裡先用備用機器朗讀。照步驟五去 Gemini 生成聲音、步驟六上傳音檔，這裡就會換成真人聲。");
+    ?"按上面播放，遮著字聽。"
+    :"還沒有音檔，照步驟五生成後拖回來。");
   if(au&&isFinite(au.duration)&&au.duration>0){
     $("seek").value=Math.round(au.currentTime/au.duration*1000);
     $("time").textContent=fmtTime(au.currentTime)+" / "+fmtTime(au.duration);
@@ -1276,16 +1474,13 @@ $("dl").onclick=function(){
     var audioData=res[0],imgData=res[1];
     function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
     var short=state.type==="短文"||state.type==="長文"||!state.roleName[2];
-    var voice=short
-      ?"旁白 "+state.v1+"（"+state.e1+"）"
-      :"角色1 "+state.v1+"（"+state.e1+"）／角色2 "+state.v2+"（"+state.e2+"）";
     var h="<!DOCTYPE html><html lang=\""+(state.script==="sc"?"zh-Hans":"zh-Hant")+"\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"+esc(L.title)+"<\/title>"
       +"<style>body{background:#EFE9DF;color:#2B1D1A;font-family:'Noto Sans TC','PingFang TC',sans-serif;line-height:1.9;max-width:820px;margin:0 auto;padding:36px 20px}"
       +"h1,h2{font-family:'Noto Serif TC',serif;text-align:center}h3{font-family:'Noto Serif TC',serif}.box{background:#F8F4EC;border:1px solid #D6CCBD;padding:18px 22px;margin:14px 0}"
       +".text{font-family:KaiTi,'DFKai-SB',serif;font-size:23px;line-height:2}.meta,small{color:#8C7B70}.err{color:#A33327;font-size:15px}"
       +"img{max-width:100%;display:block;margin:0 auto 14px}audio{width:100%}footer{text-align:center;color:#8C7B70;font-size:12px}<\/style><\/head><body>"
       +"<h1>"+esc(L.title)+"<\/h1>"
-      +"<p style=\"text-align:center;color:#8C7B70\">TOCFL "+esc(state.level)+"級（"+esc(LEVELS[state.level].tbcl)+"，"+esc(state.learning)+"） · "+esc(state.type||"")+" · 配音："+esc(voice)+"<\/p>";
+      +"<p style=\"text-align:center;color:#8C7B70\">TOCFL "+esc(state.level)+"級（"+esc(LEVELS[state.level].tbcl)+"，"+esc(state.learning)+"） · "+esc(state.type||"")+"<\/p>";
     if(L.source)h+="<p style=\"text-align:center;color:#8C7B70\">來源："+esc(L.source)+"<\/p>";
     if(audioData)h+="<div class=\"box\"><h2>聽課文（Gemini 真人聲）<\/h2><audio controls src=\""+audioData+"\"><\/audio><\/div>";
     function qa(title,items){
@@ -1301,22 +1496,22 @@ $("dl").onclick=function(){
       h+="<\/div>";
     }
     if(L.focus.length||L.minor.length){
-      h+="<div class=\"box\"><h2>生詞：情境引出，五題提問<\/h2>";
+      h+="<div class=\"box\"><h2>生詞：兩句例句，一個提問<\/h2>";
       L.focus.forEach(function(v){
         h+="<h3>"+esc(v.w)+"<\/h3><p class=\"meta\">"+esc(v.rest)+"<\/p>";
-        if(v.demo)h+="<p>示範："+esc(v.demo)+"<\/p>";
-        h+=v.questions.map(function(it,i){return "<p>"+(i+1)+". "+esc(it.q)+(it.a?"<br><small>預期答句："+esc(it.a)+"<\/small>":"")+"<\/p>"}).join("");
+        if(v.demo)v.demo.split(/[／/]/).slice(0,2).forEach(function(sent){h+="<p>"+esc(sent)+"<\/p>"});
+        h+=v.questions.slice(0,1).map(function(it,i){return "<p>"+(i+1)+". "+esc(it.q)+(it.a?"<br><small>預期答句："+esc(it.a)+"<\/small>":"")+"<\/p>"}).join("");
         if(v.err)h+="<p class=\"err\">偏誤預警："+esc(v.err)+"<\/p>";
       });
       if(L.minor.length)h+="<p>次重點詞："+L.minor.map(function(v){return esc(v.w)+"（"+esc(v.rest)+"）"}).join("　")+"<\/p>";
       h+="<\/div>";
     }
     if(L.listen.q)h+="<div class=\"box\"><h2>二、先聽（先不要看字）<\/h2><p>大問題："+esc(L.listen.q)+(L.listen.a?"<br><small>預期答句："+esc(L.listen.a)+"<\/small>":"")+"<\/p><\/div>";
-    h+="<div class=\"box\"><h2>三、正文<\/h2><div class=\"text\">"+L.body.split(/\n+/).map(function(p){return "<p>"+esc(p)+"<\/p>"}).join("")+"<\/div><\/div>";
+    h+="<div class=\"box\"><h2>三、跟讀<\/h2><div class=\"text\">"+L.body.split(/\n+/).map(function(p){return "<p>"+esc(p)+"<\/p>"}).join("")+"<\/div><\/div>";
     h+=qa("課文提問（用完整句回答）",L.textQ);
     var g=L.grammar;
     if(g.point||g.questions.length){
-      h+="<div class=\"box\"><h2>四、跟讀與語法操練："+esc(g.point)+"<\/h2>";
+      h+="<div class=\"box\"><h2>語法操練："+esc(g.point)+"<\/h2>";
       if(g.func)h+="<p>功能："+esc(g.func)+"<\/p>";
       if(g.structure)h+="<p>結構："+esc(g.structure)+"<\/p>";
       if(g.intro)h+="<p>導入："+esc(g.intro)+"<\/p>";
@@ -1325,11 +1520,11 @@ $("dl").onclick=function(){
       if(g.err)h+="<p class=\"err\">偏誤預警："+esc(g.err)+"<\/p>";
       h+="<\/div>";
     }
-    if(L.quiz.length)h+="<div class=\"box\"><h2>五、聽力測驗<\/h2>"+L.quiz.map(function(q,i){
+    if(L.quiz.length)h+="<div class=\"box\"><h2>四、聽力測驗<\/h2>"+L.quiz.map(function(q,i){
       return "<p>"+(i+1)+". "+esc(q.q)+"<br>"+q.opts.map(function(o){return o.k+". "+esc(o.t)}).join("<br>")+"<br><small>答案："+q.answer+"<\/small><\/p>"}).join("")+"<\/div>";
     var par=L.parallel;
     if(par.questions.length||par.frame){
-      h+="<div class=\"box\"><h2>六、平行話題討論（說自己的事）<\/h2>";
+      h+="<div class=\"box\"><h2>五、平行話題討論（說自己的事）<\/h2>";
       if(par.frame)h+="<p>骨架："+esc(par.frame)+"<\/p>";
       if(par.topic)h+="<p>平行話題："+esc(par.topic)+"<\/p>";
       h+=par.questions.map(function(it,i){return "<p>"+(i+1)+". "+esc(it.q)+(it.a?"<br><small>預期答句："+esc(it.a)+"<\/small>":"")+"<\/p>"}).join("");
@@ -1342,11 +1537,106 @@ $("dl").onclick=function(){
     a.href=URL.createObjectURL(new Blob([h],{type:"text/html"}));
     a.download=L.title+".html";a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-    setMsg("msg4",audioData?"下載好了，音檔已包進這一課的 HTML。":"下載好了（這一課還沒有音檔，步驟六上傳後再下載就會包進去）。");
+    setMsg("msg4",audioData?"下載好了，音檔已包進這一課的 HTML。":"下載好了（這一課還沒有音檔，音檔拖回來後再下載就會包進去）。");
   });
 };
+
+/* 分享連結／教師學生模式／簡繁切換／PDF */
+function updateToolbar(){
+  var t=$("mode-teacher"),st=$("mode-student"),sc=$("script-toggle");
+  if(!t)return;
+  t.classList.toggle("on",state.mode!=="student");
+  st.classList.toggle("on",state.mode==="student");
+  t.textContent=conv("教師模式");st.textContent=conv("學生模式");
+  sc.textContent=state.script==="tc"?"切簡體":"切繁體";
+  $("share-student").textContent=conv("複製學生連結");
+  $("share-teacher").textContent=conv("複製教師連結");
+  $("pdf").textContent=conv("下載 PDF");
+}
+function setMode(m){
+  state.mode=m;
+  document.body.classList.toggle("student",m==="student");
+  document.body.classList.toggle("teacher",m!=="student");
+  updateToolbar();
+}
+$("mode-teacher").onclick=function(){setMode("teacher")};
+$("mode-student").onclick=function(){setMode("student")};
+var ccCache={};
+function convertText(text,from,to){
+  if(from===to)return text;
+  if(window.OpenCC&&OpenCC.Converter){
+    var key=from+"-"+to;
+    if(!ccCache[key])ccCache[key]=OpenCC.Converter({from:from==="tc"?"twp":"cn",to:to==="tc"?"twp":"cn"});
+    /* 標記【正文】等節名保持繁體，解析器才認得；先保護再還原 */
+    var marks=["標題","來源","配音","看圖聊","生詞","先聽","正文","課文提問","語法","聽力測驗","平行話題","教師備註","詞","次重點","示範","大問題","預期","參考答案","語法點","功能","結構","導入","操練","偏誤","骨架","話題","任務","答案","角色"];
+    var out=ccCache[key](text);
+    marks.forEach(function(mk){
+      var convMk=ccCache[key](mk);
+      if(convMk!==mk)out=out.split(convMk).join(mk);
+    });
+    return out;
+  }
+  return text;
+}
+function applyLessonScript(target){
+  if(!state.raw)return;
+  state.script=target;setBar("scriptbar",target);applyScriptUI();
+  var raw=convertText(state.raw,state.rawScript,target);
+  render(parseLesson(raw));
+  updateMeta();updateDub();updateToolbar();
+}
+$("script-toggle").onclick=function(){
+  applyLessonScript(state.script==="tc"?"sc":"tc");
+  setMsg("msgshare",state.script==="sc"?"已切簡體，問題生詞用婷婷。":"已切繁體，問題生詞用美佳。");
+};
+function shareURL(mode){
+  var data={v:1,raw:state.raw,rawScript:state.rawScript,script:state.script,mode:mode,
+    level:state.level,learning:state.learning,type:state.type,
+    v1:state.v1,e1:state.e1,v2:state.v2,e2:state.e2,
+    img:(state.imgData&&state.imgData.length<600000)?state.imgData:""};
+  var packed=window.LZString?LZString.compressToEncodedURIComponent(JSON.stringify(data))
+    :encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(data)))));
+  return location.origin+location.pathname+"#L="+packed;
+}
+function copyShare(mode){
+  if(!state.raw){setMsg("msgshare","先排成一課，再複製連結。");return}
+  var url=shareURL(mode);
+  copyText(url).then(function(){
+    setMsg("msgshare",(mode==="student"?"學生":"教師")+"連結複製好了"+(state.audioFile?"（音檔太大不進連結，學生頁問題生詞用美佳／婷婷；真人聲請用下載 HTML）":"")+(state.imgData&&state.imgData.length>=600000?"（圖片太大，連結不含圖片）":"")+"。");
+  },function(){setMsg("msgshare","複製沒成功，連結在網址列：");location.hash="L="+url.split("#L=")[1];});
+}
+$("share-student").onclick=function(){copyShare("student")};
+$("share-teacher").onclick=function(){copyShare("teacher")};
+$("pdf").onclick=function(){
+  setMsg("msgshare","列印視窗選「另存為 PDF」。"+(state.mode==="student"?"學生版不印答案。":"教師版印答案。"));
+  setTimeout(function(){window.print()},350);
+};
+function loadFromHash(){
+  var m=location.hash.match(/#L=([^&]+)/);
+  if(!m)return false;
+  try{
+    var json=window.LZString?LZString.decompressFromEncodedURIComponent(m[1])
+      :decodeURIComponent(escape(atob(decodeURIComponent(m[1]))));
+    var d=JSON.parse(json);
+    if(!d.raw)return false;
+    state.raw=d.raw;state.rawScript=d.rawScript||"tc";
+    state.level=d.level||state.level;state.learning=d.learning||state.learning;
+    state.type=d.type||"";state.v1=d.v1||state.v1;state.e1=d.e1||state.e1;
+    state.v2=d.v2||state.v2;state.e2=d.e2||state.e2;
+    if(d.img){state.imgData=d.img;state.imgURL=d.img;showImgPrev()}
+    setBar("levelbar",state.level);setBar("learningbar",state.learning);setBar("typebar",state.type);
+    fillVoices();updateTypeUI();
+    $("back").value=d.raw;
+    setMode(d.mode==="student"?"student":"teacher");
+    document.querySelectorAll("section.noprint").forEach(function(x){x.style.display="none"});
+    document.querySelector(".flow").style.display="none";
+    applyLessonScript(d.script||d.rawScript||"tc");
+    return true;
+  }catch(e){return false}
+}
 updateDub();
 refreshAudioUI();
+loadFromHash();
 </script>
 </body>
 </html>
