@@ -873,7 +873,9 @@ function makeUtterance(text,role,rateMul,bodyVoice){
   var u=new SpeechSynthesisUtterance(text);
   u.lang=state.script==="tc"?"zh-TW":"zh-CN";
   var v=bodyVoice?pickBodyVoice(role):pickQAVoice(); if(v)u.voice=v;
-  u.pitch=1; u.rate=Math.max(0.5,Math.min(1.5,(rateMul||1)));
+  var sel=VOICES[role===2?state.v2:state.v1];
+  u.pitch=bodyVoice&&sel?Math.max(0.6,Math.min(1.4,sel.pitch)):1;
+  u.rate=Math.max(0.5,Math.min(1.5,(rateMul||1)));
   return u;
 }
 function speak(text,opts){
