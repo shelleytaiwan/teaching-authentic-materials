@@ -101,7 +101,7 @@ body.student .shadow-now:not(.showq){filter:blur(9px);user-select:none}
 <body>
 <main class="w">
   <h1 data-s="真实语料转课件">真實語料轉課件</h1>
-  <p class="sub" data-s="贴链接、填选项，Gemini 写课文、配真人声，最后把课文和声音整合成一课教材">貼連結、填選項，Gemini 寫課文、配真人聲，最後把課文和聲音整合成一課教材</p>
+  <p class="sub" data-s="贴链接、填选项，选 Muse／Claude／ChatGPT 写课，Gemini 配真人声">貼連結、填選項，選 Muse／Claude／ChatGPT 寫課，Gemini 配真人聲</p>
   <div class="flow" aria-label="流程">
     <span data-s="① 贴链接">① 貼連結</span><i>→</i><span data-s="② 老师选项">② 老師選項</span><i>→</i><span data-s="③ 生成提示词">③ 生成提示詞</span><i>→</i><span data-s="④ 贴回排版">④ 貼回排版</span><i>→</i><span data-s="⑤ Gemini 配音，音档拖回来">⑤ Gemini 配音，音檔拖回來</span><i>→</i><span data-s="⑥ 分享／PDF">⑥ 分享／PDF</span>
   </div>
@@ -169,14 +169,16 @@ body.student .shadow-now:not(.showq){filter:blur(9px);user-select:none}
   </section>
 
   <section class="noprint">
-    <h2 data-s="步骤三、生成提示词，贴到 Gemini 写课">步驟三、生成提示詞，貼到 Gemini 寫課</h2>
-    <p class="step-note" data-s="按下去，提示词自动复制好，Gemini 同时打开，贴上送出就好。完全免费，不用 API">按下去複製提示詞，貼到 Gemini。</p>
+    <h2 data-s="步骤三、选一个 AI 写课">步驟三、選一個 AI 寫課</h2>
+    <p class="step-note" data-s="按下去复制提示词并打开，贴上送出。声音固定用 Gemini。">按下去複製提示詞並打開，貼上送出。聲音固定用 Gemini。</p>
     <div class="box">
       <div class="bar center">
-        <button type="button" class="big" id="go-gemini" data-s="复制提示词，开 Gemini">複製提示詞，開 Gemini</button>
+        <button type="button" class="big" id="go-muse">Muse 寫課</button>
+        <button type="button" class="big" id="go-claude">Claude 寫課</button>
+        <button type="button" class="big" id="go-chatgpt">ChatGPT 寫課</button>
         <button type="button" id="go-copy" data-s="只复制提示词">只複製提示詞</button>
       </div>
-      <p class="hint" id="imghint" hidden data-s="有图片的话：到 Gemini 那边把图片也贴上，再送出。">有圖片的話：到 Gemini 那邊把圖片也貼上，再送出。</p>
+      <p class="hint" id="imghint" hidden data-s="有图片的话：到那边把图片也贴上，再送出。">有圖片的話：到那邊把圖片也貼上，再送出。</p>
       <p class="msg" id="msg2" aria-live="polite"></p>
       <details>
         <summary data-s="看提示词长什么样">看提示詞長什麼樣</summary>
@@ -186,10 +188,10 @@ body.student .shadow-now:not(.showq){filter:blur(9px);user-select:none}
   </section>
 
   <section class="noprint">
-    <h2 data-s="步骤四、把 Gemini 生成的会话或短文贴回来">步驟四、把 Gemini 生成的會話或短文貼回來</h2>
+    <h2 data-s="步骤四、把生成的一课贴回来">步驟四、把生成的一課貼回來</h2>
     <p class="step-note" data-s="整段复制贴上，按下去就自动排成六步教材">整段複製貼上，按下去就自動排成六步教材</p>
     <div class="box">
-      <textarea id="back" rows="7" placeholder="把 Gemini 回答的整段文字貼在這裡" data-sph="把 Gemini 回答的整段文字贴在这里"></textarea>
+      <textarea id="back" rows="7" placeholder="把 Muse／Claude／ChatGPT 回答的整段文字貼在這裡" data-sph="把 Muse／Claude／ChatGPT 回答的整段文字贴在这里"></textarea>
       <div class="bar" style="margin-top:12px">
         <button type="button" class="big" id="make" data-s="排成一课">排成一課</button>
         <button type="button" id="sample-talk" data-s="先看范例：立冬（会话）">先看範例：立冬（會話）</button>
@@ -566,19 +568,21 @@ function copyText(t){
     document.body.removeChild(ta);
   });
 }
-var GEMINI_URL="https://gemini.google.com/";
+var WRITERS={Muse:"https://muse.ai/",Claude:"https://claude.ai/new",ChatGPT:"https://chatgpt.com/"};
 function go(url,label){
   var src=$("src").value.trim();
   if(!src&&!state.imgURL){setMsg("msg2","先在步驟一貼上連結、文字或圖片。");$("src").focus();return}
   if(!state.type){setMsg("msg2","先選課文形式。");$("typebar").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(url)window.open(url,"_blank");
   copyText(buildPrompt()).then(function(){
-    setMsg("msg2","提示詞複製好了"+(url?"，"+label+" 已打開，貼上送出。":"，貼到 Gemini 送出。")+(state.imgURL?"記得把圖片也貼過去。":""));
+    setMsg("msg2","提示詞複製好了"+(url?"，"+label+" 已打開，貼上送出。":"，貼到 Muse／Claude／ChatGPT 送出。")+(state.imgURL?"記得把圖片也貼過去。":""));
   },function(){
     setMsg("msg2","複製沒成功，請打開下面「看提示詞長什麼樣」，自己全選複製。");
   });
 }
-$("go-gemini").onclick=function(){go(GEMINI_URL,"Gemini")};
+$("go-muse").onclick=function(){go(WRITERS.Muse,"Muse")};
+$("go-claude").onclick=function(){go(WRITERS.Claude,"Claude")};
+$("go-chatgpt").onclick=function(){go(WRITERS.ChatGPT,"ChatGPT")};
 $("go-copy").onclick=function(){go("","")};
 
 var SECTIONS=["標題","來源","配音","看圖聊","生詞","先聽","正文","課文提問","語法","聽力測驗","平行話題","教師備註"];
@@ -1188,10 +1192,10 @@ function render(lesson){
 
 $("make").onclick=function(){
   var raw=$("back").value.trim();
-  if(!raw){setMsg("msg3","先把 Gemini 的回答貼上來，或先看立冬範例。");return}
+  if(!raw){setMsg("msg3","先把 Muse／Claude／ChatGPT 的回答貼上來，或先看立冬範例。");return}
   state.raw=raw;state.rawScript=state.script;
   var lesson=parseLesson(raw);
-  if(!lesson.body){setMsg("msg3","找不到【正文】，請確認貼的是 Gemini 的完整回答（要有【標題】【看圖聊】【生詞】【正文】這些標記）。");return}
+  if(!lesson.body){setMsg("msg3","找不到【正文】，請確認貼的是完整回答（要有【標題】【看圖聊】【生詞】【正文】這些標記）。");return}
   state.type=(lesson.cast&&lesson.cast[2])?"會話":"短文";
   setBar("typebar",state.type);updateTypeUI();refreshPrompt();
   setMsg("msg3","排好了。接著步驟五配音，或往下先看教材。");
