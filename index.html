@@ -170,20 +170,6 @@ body.student .ans,body.student .err,body.student .teacher-only{display:none!impo
       </div>
       <label class="lab" for="focus" data-s="老师指定（可不填）">老師指定（可不填）</label>
       <input type="text" id="focus" placeholder="想練的重點詞或語法點，例如：把字句、優惠、結帳。不填就讓 AI 從語料裡挑" data-sph="想练的重点词或语法点，例如：把字句、优惠、结账。不填就让 AI 从语料里挑">
-      <label class="lab" id="voicelab" data-s="配音声线和情感（写进提示词和配音稿）">配音聲線和情感（寫進提示詞和配音稿）</label>
-      <div class="voicegrid">
-        <div>
-          <span class="rolelab" id="role1lab" data-s="角色 1">角色 1</span>
-          <label for="v1" data-s="声线">聲線</label><select id="v1"></select>
-          <label for="e1" data-s="情感">情感</label><select id="e1"></select>
-        </div>
-        <div id="role2box">
-          <span class="rolelab" data-s="角色 2">角色 2</span>
-          <label for="v2" data-s="声线">聲線</label><select id="v2"></select>
-          <label for="e2" data-s="情感">情感</label><select id="e2"></select>
-        </div>
-      </div>
-      <p class="hint" data-s="正文配音用 Gemini；问答生词繁体美佳、简体婷婷。">正文配音用 Gemini；問答生詞繁體美佳、簡體婷婷。</p>
     </div>
   </section>
 
@@ -369,39 +355,12 @@ function applyScriptUI(){
     e.placeholder=state.script==="sc"?e.dataset.sph:e.dataset.tph;
   });
   document.documentElement.lang=state.script==="sc"?"zh-Hans":"zh-Hant";
-  fillVoices();updateTypeUI();
+  updateTypeUI();
 }
-function updateTypeUI(){
-  var short=state.type==="短文"||state.type==="長文";
-  $("role2box").style.display=short?"none":"";
-  $("role1lab").textContent=conv(short?"旁白":"角色 1");
-  $("voicelab").textContent=conv(short?"配音聲線和情感：單旁白（寫進提示詞和配音稿）":"配音聲線和情感（寫進提示詞和配音稿）");
-  updateDub();
-}
+function updateTypeUI(){updateDub()}
 function setBar(barId,val){
   Array.prototype.forEach.call($(barId).children,function(x){x.classList.toggle("on",x.dataset.v===val)});
 }
-function fillSelect(id,keys,val){
-  var sel=$(id);sel.innerHTML="";
-  keys.forEach(function(k){
-    var o=document.createElement("option");o.value=k;
-    o.textContent=conv(VOICES[k]?VOICES[k].label:k);
-    if(k===val)o.selected=true;
-    sel.appendChild(o);
-  });
-}
-function fillVoices(){
-  fillSelect("v1",Object.keys(VOICES),state.v1);
-  fillSelect("v2",Object.keys(VOICES),state.v2);
-  fillSelect("e1",Object.keys(EMOTIONS),state.e1);
-  fillSelect("e2",Object.keys(EMOTIONS),state.e2);
-}
-fillVoices();
-[["v1","v1"],["e1","e1"],["v2","v2"],["e2","e2"]].forEach(function(pair){
-  $(pair[0]).addEventListener("change",function(){
-    state[pair[1]]=this.value;refreshPrompt();updateMeta();updateDub();
-  });
-});
 $("src").addEventListener("input",refreshPrompt);
 $("focus").addEventListener("input",refreshPrompt);
 
@@ -478,8 +437,8 @@ function buildPrompt(){
   else if(short)lines.push("3. 正文寫成短文：一個人旁白朗讀，分段，不要寫成對話。內容要真實，不要編造原文沒有的價錢、日期和人名；原文沒寫的就不要寫。");
   else lines.push("3. 正文寫成會話：兩個人對話，一行一句。內容要真實，不要編造原文沒有的價錢、日期和人名；原文沒寫的就不要寫。");
   if(focus)lines.push("4. 老師指定要練："+focus+"。把它排進本課目標，圍繞它選生詞和語法點。");
-  if(short)lines.push((focus?"5":"4")+". 配音指示：旁白用 "+VOICES[state.v1].label+"，情感「"+state.e1+"」（"+EMOTIONS[state.e1].desc+"）。只有一個聲音朗讀全文。句子有長有短，停頓只用逗號和句號，絕對不要用「……」「....」「——」這種點點和破折號，情感要聽得出來，不要機關槍。");
-  else lines.push((focus?"5":"4")+". 配音指示：角色1用 "+VOICES[state.v1].label+"，情感「"+state.e1+"」（"+EMOTIONS[state.e1].desc+"）；角色2用 "+VOICES[state.v2].label+"，情感「"+state.e2+"」（"+EMOTIONS[state.e2].desc+"）。寫這兩個人對話，把符合聲線性別年齡的人物對應到角色1、角色2，兩個人的說話方式要不一樣。台詞要像真人說話，不要機關槍：句子有長有短，停頓只用逗號和句號，絕對不要用「……」「....」「——」這種點點和破折號，可以加「嗯」「哎」「真的嗎」這種語氣，情感要聽得出來。");
+  if(short)lines.push((focus?"5":"4")+". 正文只有一個旁白聲音朗讀全文，聲線和情感之後在 Gemini 配音時才選，這裡不要指定。句子有長有短，停頓只用逗號和句號，絕對不要用「……」「....」「——」這種點點和破折號，不要機關槍。");
+  else lines.push((focus?"5":"4")+". 寫兩個人對話，兩個人的說話方式要不一樣；聲線和情感之後在 Gemini 配音時才選，這裡不要指定。台詞要像真人說話，不要機關槍：句子有長有短，停頓只用逗號和句號，絕對不要用「……」「....」「——」這種點點和破折號，可以加「嗯」「哎」「真的嗎」這種語氣。");
   lines.push("");
   lines.push("【六步怎麼做】");
   lines.push("一、看圖聊與生詞："+(state.imgURL?"老師有給圖片，看圖聊正好3題，前2題必須問圖片裡看得到的東西（人、東西、文字、顏色、季節），第3題問學生經驗；不可以寫沒有看圖聊。":"看圖聊正好3題，先問語料或標題看到什麼，再問學生經驗。")+"生詞不孤立教詞義。每個重點詞正好兩句例句，再加一行「提問：」寫一個最經典、最簡單的問題，附預期完整句；提問不可以省略。不要五題、不要搭配表。次重點詞只展示、認讀。");
@@ -1669,7 +1628,7 @@ function loadSample(kind){
   state.v2="Kore";state.e2="溫暖親切";
   state.level="基礎";state.learning="正在學";
   setBar("typebar",state.type);setBar("levelbar","基礎");setBar("learningbar","正在學");
-  fillVoices();updateTypeUI();refreshPrompt();
+  updateTypeUI();refreshPrompt();
   $("back").value=short?SAMPLE_SHORT:SAMPLE;state.raw=$("back").value;state.rawScript="tc";state.script="tc";setBar("scriptbar","tc");applyScriptUI();
   setMsg("msg3","範例排好了（基礎級、正在學）。接著步驟五複製配音稿去 Gemini 生成聲音，再上傳音檔整合。");
   render(parseLesson($("back").value));
@@ -1989,7 +1948,7 @@ function loadFromHash(){
     state.v2=d.v2||state.v2;state.e2=d.e2||state.e2;
     if(d.img){state.imgData=d.img;state.imgURL=d.img;showImgPrev()}
     setBar("levelbar",state.level);setBar("learningbar",state.learning);setBar("typebar",state.type);
-    fillVoices();updateTypeUI();
+    updateTypeUI();
     $("back").value=d.raw;
     setMode(d.mode==="student"?"student":"teacher");
     document.querySelectorAll("section.noprint").forEach(function(x){x.style.display="none"});
