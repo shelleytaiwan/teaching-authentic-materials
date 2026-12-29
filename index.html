@@ -188,12 +188,12 @@ body.student .shadow-now:not(.showq){filter:blur(9px);user-select:none}
   </section>
 
   <section class="noprint">
-    <h2 data-s="步骤四、把生成的一课贴回来">步驟四、把生成的一課貼回來</h2>
-    <p class="step-note" data-s="整段全贴就好，不用自己找段落。按 AI 回答右上角的复制，整段贴上。">整段全貼就好，不用自己找段落。按 AI 回答右上角的複製，整段貼上。</p>
+    <h2 data-s="步骤四、贴回来，可直接改再排版">步驟四、貼回來，可直接改再排版</h2>
+    <p class="step-note" data-s="整段全贴就好，不用自己找段落。课文、会话、生词都能直接在下面改，改完按「改好，排成一课」。">整段全貼就好，不用自己找段落。課文、會話、生詞都能直接在下面改，改完按「改好，排成一課」。</p>
     <div class="box">
-      <textarea id="back" rows="7" placeholder="整段全貼在這裡，不用自己找段落" data-sph="把 Muse／Claude／ChatGPT 回答的整段文字贴在这里"></textarea>
+      <textarea id="back" rows="7" placeholder="整段全貼在這裡。課文、會話、生詞都能直接改，改完按下面按鈕排版" data-sph="整段全贴在这里。课文、会话、生词都能直接改，改完按下面按钮排版"></textarea>
       <div class="bar" style="margin-top:12px">
-        <button type="button" class="big" id="make" data-s="排成一课">排成一課</button>
+        <button type="button" class="big" id="make" data-s="改好，排成一课">改好，排成一課</button>
         <button type="button" id="sample-talk" data-s="先看范例：立冬（会话）">先看範例：立冬（會話）</button>
         <button type="button" id="sample-short" data-s="先看范例：立冬（短文）">先看範例：立冬（短文）</button>
       </div>
@@ -1239,7 +1239,7 @@ $("make").onclick=function(){
   if(!lesson.body){setMsg("msg3","找不到【正文】，請確認貼的是完整回答（要有【標題】【看圖聊】【生詞】【正文】這些標記）。");return}
   state.type=(lesson.cast&&lesson.cast[2])?"會話":"短文";
   setBar("typebar",state.type);updateTypeUI();refreshPrompt();
-  setMsg("msg3","排好了。接著步驟五配音，或往下先看教材。");
+  setMsg("msg3","排好了。要改課文、會話或生詞，直接改上面文字，再按一次「改好，排成一課」。");
   render(lesson);
 };
 
