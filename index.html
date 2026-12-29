@@ -222,7 +222,7 @@ body.student .ans,body.student .err,body.student .teacher-only{display:none!impo
 
   <section class="noprint">
     <h2 data-s="步骤五、Gemini 配音，音档拖回来">步驟五、Gemini 配音，音檔拖回來</h2>
-    <p class="step-note" data-s="先在 Gemini 选好角色声线，再贴本文。复制的只有课文／会话，没有指示词。">先在 Gemini 選好角色聲線，再貼本文。複製的只有課文／會話，沒有指示詞。</p>
+    <p class="step-note" data-s="先在 Gemini 选好角色声线，再贴本文。复制的只有课文／会话，没有指示词。少数容易念错的字会换同音字，只为念对，课文不变。">先在 Gemini 選好角色聲線，再貼本文。複製的只有課文／會話，沒有指示詞。少數容易念錯的字會換同音字，只為念對，課文不變。</p>
     <div class="box">
       <textarea id="dubview" rows="8" readonly placeholder="先完成步驟四（或先看範例），這裡只出現課文／會話本文。" data-sph="先完成步骤四（或先看范例），这里只出现课文／会话本文。"></textarea>
       <div class="bar center" style="margin-top:12px">
@@ -450,6 +450,7 @@ function buildPrompt(){
   lines.push("你是一位教外國人中文的老師，學生大部分是日本人，也有世界各國的學生，照聽說教學法備課。偏誤分析同時看日本學生和英語系學生的母語遷移，不要只寫日本人；文化比較讓學生講自己的國家，不要預設學生是日本人。請把下面的真實語料改編成一課聽說課，流程：看圖聊與生詞→先聽→跟讀（正文、課文提問、語法）→聽力測驗→平行話題討論。");
   lines.push("【不可省略，少一項就是不合格】看圖聊至少2題；每個重點詞兩句例句＋一個提問；先聽大問題1題；正文；課文提問6到8題；語法操練；聽力測驗正好4題；平行話題正好4題＋課後任務。初級也不能省略聽力測驗和平行話題：聽力可以填空、二選一或三選一，平行話題就問學生自己的生活。任何一節都不可以寫「無」「沒有」「不適用」，也不可以只寫骨架或話題就結束。輸出前逐項檢查數量，缺的補齊再輸出。");
   lines.push("【提問寫法，不可違反】每一題只寫要問學生的話本身，不要加（課文問）（他人問）（自己問）（假設問）（可用「……」）（分兩次問）（形式隱藏）（成段表達）這類教師標記，也不要把階段、分鐘、可刪段落、學生互動方式寫進題目後面；這些只寫在【教師備註】。題目裡不要放括號說明，括號裡的字不會配音、學生也看不懂。平行話題說「在你的國家」就只說你的國家，不要寫「在日本」預設學生國籍。");
+  lines.push("【標點與讀音，不可違反】正文和題目只用，。！？：、「」，不要用「……」「....」「——」；點點會讓配音多念字或停錯地方。破音字要用完整詞組寫，讓讀音一看就確定，例如寫「雨水這個節氣」「熱天結束了」，不要把破音字單獨放著。");
   lines.push("【正文邊界，不可違反】分級查核結果、超綱詞改寫說明、補充詞、等級自檢、教師提問檢查、偏誤預警、九階段、綜合打包、評量回收等給老師看的字，全部只寫在【教師備註】，絕對不要寫進【正文】，更不要接在正文最後一段後面。正文只能是學生要聽、要念的課文或會話，最後一句也必須是課文內容。輸出前檢查正文，混入教師字就搬到【教師備註】。");
   lines.push("");
   lines.push("【聽說教學法完整規格：以下大項全部必有，不可自行省略】");
@@ -477,8 +478,8 @@ function buildPrompt(){
   else if(short)lines.push("3. 正文寫成短文：一個人旁白朗讀，分段，不要寫成對話。內容要真實，不要編造原文沒有的價錢、日期和人名；原文沒寫的就不要寫。");
   else lines.push("3. 正文寫成會話：兩個人對話，一行一句。內容要真實，不要編造原文沒有的價錢、日期和人名；原文沒寫的就不要寫。");
   if(focus)lines.push("4. 老師指定要練："+focus+"。把它排進本課目標，圍繞它選生詞和語法點。");
-  if(short)lines.push((focus?"5":"4")+". 配音指示：旁白用 "+VOICES[state.v1].label+"，情感「"+state.e1+"」（"+EMOTIONS[state.e1].desc+"）。只有一個聲音朗讀全文。句子有長有短，該停頓的地方用……或——，情感要聽得出來，不要機關槍。");
-  else lines.push((focus?"5":"4")+". 配音指示：角色1用 "+VOICES[state.v1].label+"，情感「"+state.e1+"」（"+EMOTIONS[state.e1].desc+"）；角色2用 "+VOICES[state.v2].label+"，情感「"+state.e2+"」（"+EMOTIONS[state.e2].desc+"）。寫這兩個人對話，把符合聲線性別年齡的人物對應到角色1、角色2，兩個人的說話方式要不一樣。台詞要像真人說話，不要機關槍：句子有長有短，該停頓的地方用……或——，可以加「嗯」「哎」「真的嗎」這種語氣，情感要聽得出來。");
+  if(short)lines.push((focus?"5":"4")+". 配音指示：旁白用 "+VOICES[state.v1].label+"，情感「"+state.e1+"」（"+EMOTIONS[state.e1].desc+"）。只有一個聲音朗讀全文。句子有長有短，停頓只用逗號和句號，絕對不要用「……」「....」「——」這種點點和破折號，情感要聽得出來，不要機關槍。");
+  else lines.push((focus?"5":"4")+". 配音指示：角色1用 "+VOICES[state.v1].label+"，情感「"+state.e1+"」（"+EMOTIONS[state.e1].desc+"）；角色2用 "+VOICES[state.v2].label+"，情感「"+state.e2+"」（"+EMOTIONS[state.e2].desc+"）。寫這兩個人對話，把符合聲線性別年齡的人物對應到角色1、角色2，兩個人的說話方式要不一樣。台詞要像真人說話，不要機關槍：句子有長有短，停頓只用逗號和句號，絕對不要用「……」「....」「——」這種點點和破折號，可以加「嗯」「哎」「真的嗎」這種語氣，情感要聽得出來。");
   lines.push("");
   lines.push("【六步怎麼做】");
   lines.push("一、看圖聊與生詞："+(state.imgURL?"老師有給圖片，看圖聊正好3題，前2題必須問圖片裡看得到的東西（人、東西、文字、顏色、季節），第3題問學生經驗；不可以寫沒有看圖聊。":"看圖聊正好3題，先問語料或標題看到什麼，再問學生經驗。")+"生詞不孤立教詞義。每個重點詞正好兩句例句，再加一行「提問：」寫一個最經典、最簡單的問題，附預期完整句；提問不可以省略。不要五題、不要搭配表。次重點詞只展示、認讀。");
@@ -518,7 +519,7 @@ function buildPrompt(){
   lines.push("大問題：（聽前先想的問題）");
   lines.push("預期：（聽完能說出的完整句）");
   lines.push("【正文】");
-  lines.push(short?"（短文分段寫，不要加說話的人名，不要寫旁白、聲線、情感或任何配音指示；分級查核、補充詞、等級自檢、教師提問檢查只寫教師備註，不要接在正文後面。每句話用。！？結尾）":"（會話一行一句，寫「媽媽：……」這樣，不要寫聲線、情感或配音指示；分級查核、補充詞、等級自檢、教師提問檢查只寫教師備註，不要接在正文後面。每句話用。！？結尾）");
+  lines.push(short?"（短文分段寫，不要加說話的人名，不要寫旁白、聲線、情感或任何配音指示；分級查核、補充詞、等級自檢、教師提問檢查只寫教師備註，不要接在正文後面。每句話用。！？結尾）":"（會話一行一句，寫「媽媽：（台詞）」這樣，不要寫聲線、情感或配音指示；分級查核、補充詞、等級自檢、教師提問檢查只寫教師備註，不要接在正文後面。每句話用。！？結尾）");
   lines.push("【課文提問】");
   lines.push("1. （問題，逼完整句） 預期：（正文句或其重組）");
   lines.push("（共6到8題，事實→原因→評價，至少一題形式隱藏）");
@@ -793,11 +794,19 @@ function parseLesson(raw){
   ensureLesson(lesson);
   return lesson;
 }
+function normalizePunct(t){
+  /* ……／....／—— 是配音多字、停錯的元兇：一律換成逗號，畫面也不留點點 */
+  return String(t||"")
+    .replace(/…+|\.{3,}|·{3,}|—{1,2}|--+/g,"，")
+    .replace(/，{2,}/g,"，")
+    .replace(/，([。！？!?；;])/g,"$1")
+    .replace(/^，+/,"");
+}
 function cleanBody(body,notesOut){
   var voiceNames=Object.keys(VOICES).join("|");
   var dirRe=new RegExp("旁白|配音指示|聲線|情感|成年男性|成年女性|"+voiceNames);
   return body.split(/\n+/).map(function(line){
-    line=line.trim();
+    line=normalizePunct(line.trim());
     if(!line)return "";
     if(/^[（(][^）)]*[）)]$/.test(line)&&dirRe.test(line))return "";
     line=line.replace(/^[（(][^）)]*(?:旁白|配音|聲線|情感|成年)[^）)]*[）)]\s*/,"");
@@ -962,6 +971,7 @@ function cleanSpeak(text){
   t=t.replace(/【[^】]*】/g,"");
   t=cleanQuestion(t);
   t=blankToQuestion(t);
+  t=normalizePunct(t);
   return t.replace(/\s{2,}/g," ").trim();
 }
 var speakToken=0;
@@ -1024,6 +1034,69 @@ function speakQueue(items,rateMul){
 $("stopall").onclick=function(){if(state.shadowStop)state.shadowStop();speakToken++;segmentToken++;if(window.speechSynthesis)speechSynthesis.cancel();var au=$("audio");if(au)au.pause()};
 
 var segmentToken=0;
+/* KTV 同步：只算「有聲音」的時間。開頭空白、句間停頓、尾巴空白
+   都不走字，字才不會比聲音先消失。音檔拖進來時分析一次。 */
+function audioVoicedDuration(){
+  if(state.audioSegs&&state.audioSegs.length)
+    return state.audioSegs.reduce(function(a,g){return a+(g[1]-g[0])},0);
+  var au=$("audio");
+  return au&&isFinite(au.duration)?au.duration:0;
+}
+function audioProgressAt(t){
+  var total=audioVoicedDuration();if(!total)return 0;
+  if(!state.audioSegs||!state.audioSegs.length){
+    var au=$("audio");return au&&au.duration?Math.min(1,t/au.duration):0;
+  }
+  var done=0;
+  for(var i=0;i<state.audioSegs.length;i++){
+    var g=state.audioSegs[i];
+    if(t>=g[1])done+=g[1]-g[0];
+    else if(t>g[0]){done+=t-g[0];break}
+    else break;
+  }
+  return Math.min(1,done/total);
+}
+function audioTimeAtProgress(p){
+  var au=$("audio");
+  if(!state.audioSegs||!state.audioSegs.length)
+    return au&&isFinite(au.duration)?p*au.duration:0;
+  var target=Math.max(0,Math.min(1,p))*audioVoicedDuration(),acc=0;
+  for(var i=0;i<state.audioSegs.length;i++){
+    var g=state.audioSegs[i],len=g[1]-g[0];
+    if(target<=acc+len)return g[0]+(target-acc);
+    acc+=len;
+  }
+  return state.audioSegs[state.audioSegs.length-1][1];
+}
+function analyzeAudio(file){
+  state.audioSegs=null;
+  if(!file||(!window.AudioContext&&!window.webkitAudioContext))return;
+  file.arrayBuffer().then(function(buf){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    var ctx=new AC();
+    return ctx.decodeAudioData(buf).then(function(ab){
+      var ch=ab.getChannelData(0),sr=ab.sampleRate,win=Math.floor(sr*0.05);
+      var rms=[];
+      for(var i=0;i+win<=ch.length;i+=win){
+        var sum=0;for(var j=i;j<i+win;j+=4)sum+=ch[j]*ch[j];
+        rms.push(Math.sqrt(sum/(win/4)));
+      }
+      var peak=Math.max.apply(null,rms.concat([0]));
+      if(!peak)return;
+      var thresh=Math.max(0.006,peak*0.07),segs=[],start=-1,lastVoiced=-1;
+      rms.forEach(function(v,i){
+        if(v>=thresh){if(start<0)start=i;lastVoiced=i}
+        else if(start>=0&&i-lastVoiced>6){segs.push([start*0.05,(lastVoiced+1)*0.05]);start=-1}
+      });
+      if(start>=0)segs.push([start*0.05,(lastVoiced+1)*0.05]);
+      if(segs.length){
+        state.audioSegs=segs;
+        if(state.lesson)render(state.lesson);
+      }
+      if(ctx.close)ctx.close();
+    });
+  }).catch(function(){state.audioSegs=null});
+}
 function playBodySentence(lesson,idx,rate,onend){
   var sn=lesson.sentences[idx];if(!sn)return;
   var r=roleOf(sn.speaker);
@@ -1032,7 +1105,7 @@ function playBodySentence(lesson,idx,rate,onend){
     var weights=lesson.sentences.map(function(x){return Math.max(1,x.text.replace(/[\s，。！？!?、；：:「」『』（）()…—-]/g,"").length)});
     var total=weights.reduce(function(a,b){return a+b},0);
     var before=weights.slice(0,idx).reduce(function(a,b){return a+b},0);
-    var start=Math.max(0,au.duration*before/total), end=Math.min(au.duration,au.duration*(before+weights[idx])/total);
+    var start=audioTimeAtProgress(before/total), end=audioTimeAtProgress((before+weights[idx])/total);
     var token=++segmentToken;
     au.playbackRate=rate||parseFloat($("speed").value)||1;
     au.currentTime=start;
@@ -1268,7 +1341,7 @@ function render(lesson){
   function shadowRate(){
     var au=$("audio");
     if(state.audioURL&&au&&isFinite(au.duration)&&au.duration>0){
-      var native=totalUnits/(au.duration/60);
+      var native=totalUnits/(audioVoicedDuration()/60);
       return cpm()/native;
     }
     return cpm()/ttsBaseCpm();
@@ -1291,8 +1364,8 @@ function render(lesson){
   function paintAudio(){
     var au=$("audio");
     if(!au||!isFinite(au.duration)||au.duration<=0)return;
-    /* 已播秒數 × 每秒字數 = 已消失字數，和播放速度用同一個 cpm */
-    var doneUnits=Math.min(totalUnits,au.currentTime/au.duration*totalUnits);
+    /* 只算有聲音的時間：停頓和空白不走字，字不比聲音快 */
+    var doneUnits=Math.min(totalUnits,audioProgressAt(au.currentTime)*totalUnits);
     var k=0;
     for(var i=0;i<unitStarts.length;i++)if(doneUnits>=unitStarts[i])k=i;
     var charIdx=Math.min(unitCounts[k],Math.max(0,Math.floor(doneUnits-unitStarts[k])));
@@ -1301,11 +1374,11 @@ function render(lesson){
   }
   function paintTTS(){
     var elapsed=(Date.now()-ttsStart)/1000;
-    var clockIdx=Math.floor(elapsed*cpm()/60);
+    var clockIdx=Math.floor(elapsed*cpm()/60-0.35);
     var charIdx=clockIdx;
     if(ttsBoundary>=0){
       /* 聲音實際念到哪，字最多領先2字，不跑在聲音前面 */
-      charIdx=Math.max(ttsBoundary,Math.min(clockIdx,ttsBoundary+2));
+      charIdx=Math.max(ttsBoundary,Math.min(clockIdx,ttsBoundary+1));
     }
     charIdx=Math.min(unitCounts[ttsIdx],Math.max(0,charIdx));
     paintLine(ttsIdx,charIdx);
@@ -1359,7 +1432,7 @@ function render(lesson){
     if(state.audioURL&&au&&isFinite(au.duration)&&au.duration>0){
       speakToken++;
       if(window.speechSynthesis)speechSynthesis.cancel();
-      if(fromIdx!=null)au.currentTime=starts[fromIdx]*au.duration;
+      if(fromIdx!=null)au.currentTime=audioTimeAtProgress(starts[fromIdx]);
       else if(au.ended||au.currentTime>=au.duration-0.05){au.currentTime=0}
       au.playbackRate=shadowRate();
       au.play();
@@ -1383,7 +1456,7 @@ function render(lesson){
       line.classList.remove("now");
       line.querySelectorAll(".c-done,.c-cur,.c-next").forEach(function(sp){sp.className="c-next"});
     });
-    var au=$("audio");if(au)au.currentTime=0;
+    var au=$("audio");if(au)au.currentTime=audioTimeAtProgress(0);
     startShadow(0);
   };
   speedSlider.oninput=function(){
@@ -1598,17 +1671,45 @@ $("sample-talk").onclick=function(){loadSample("talk")};
 $("sample-short").onclick=function(){loadSample("short")};
 
 /* 步驟五：配音稿（純課文＋角色、聲線、情感，貼到 Gemini 不用打字） */
+var DUB_HOMOPHONE=[
+  ["雨水","語水"],["雨水","语水"],["結束","結樹"],["结束","结树"],
+  ["音樂","音月"],["音乐","音月"],["銀行","銀航"],["银行","银航"],
+  ["行業","航業"],["行业","航业"],["重要","眾要"],["重要","众要"],
+  ["長大","掌大"],["长大","掌大"],["校長","校掌"],["校长","校掌"],
+  ["還是","孩是"],["还是","孩是"],["還給","環給"],["还给","环给"]
+];
+function dubText(t){
+  t=normalizePunct(cleanSpeak(t)||t);
+  DUB_HOMOPHONE.forEach(function(p){t=t.split(p[0]).join(p[1])});
+  return t;
+}
 function buildDub(){
   if(!state.lesson)return "";
   /* 只給本文／會話：配音工具只要文字，不加任何指示詞。
-     聲線情感在 Gemini 工具的角色設定裡選。 */
+     短文一句一行、段與段空一行，生成式配音比較不會多字漏字；
+     會話一行一輪，說話人只寫一次。容易念錯的破音詞換同音字，
+     只出現在配音稿，課文畫面不變。 */
+  var hasSpeaker=state.lesson.sentences.some(function(sn){
+    return sn.speaker&&!/^(旁白|角色\s*[12])$/.test(sn.speaker);
+  });
   var out=[],curPara=-1,line="";
   state.lesson.sentences.forEach(function(sn){
-    if(sn.para!==curPara){if(line)out.push(line);curPara=sn.para;line=(sn.speaker&&!/^(旁白|角色\s*[12])$/.test(sn.speaker)?sn.speaker+"：":"")+sn.text}
-    else line+=sn.text;
+    var text=dubText(sn.text);
+    if(!text)return;
+    if(hasSpeaker){
+      if(sn.para!==curPara){
+        if(line)out.push(line);
+        curPara=sn.para;
+        line=(sn.speaker&&!/^(旁白|角色\s*[12])$/.test(sn.speaker)?sn.speaker+"：":"")+text;
+      }else line+=text;
+    }else{
+      if(curPara>=0&&sn.para!==curPara)out.push("");
+      curPara=sn.para;
+      out.push(text);
+    }
   });
-  if(line)out.push(line);
-  return out.join("\n");
+  if(hasSpeaker&&line)out.push(line);
+  return out.join("\n").replace(/\n{3,}/g,"\n\n").trim();
 }
 
 function updateDub(){$("dubview").value=buildDub()}
@@ -1666,6 +1767,7 @@ function setAudio(file){
   state.audioName=file.name;
   state.audioURL=URL.createObjectURL(file);
   var au=$("audio");au.src=state.audioURL;au.load();
+  analyzeAudio(file);
   refreshAudioUI();
   if(state.lesson){
     setMsg("msg6","音檔整合好了，教材頂部和「先聽」都能播放真人聲。");
@@ -1691,7 +1793,7 @@ $("audiofile").addEventListener("change",function(){setAudio(this.files[0]);this
 $("audioremove").onclick=function(){
   var au=$("audio");au.pause();au.removeAttribute("src");au.load();
   if(state.audioURL)URL.revokeObjectURL(state.audioURL);
-  state.audioURL="";state.audioName="";state.audioFile=null;
+  state.audioURL="";state.audioName="";state.audioFile=null;state.audioSegs=null;
   refreshAudioUI();
   setMsg("msg6","音檔移除了，可以重新上傳。");
 };
