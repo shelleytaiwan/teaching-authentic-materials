@@ -189,9 +189,9 @@ body.student .shadow-now:not(.showq){filter:blur(9px);user-select:none}
 
   <section class="noprint">
     <h2 data-s="步骤四、把生成的一课贴回来">步驟四、把生成的一課貼回來</h2>
-    <p class="step-note" data-s="整段复制贴上，按下去就自动排成六步教材">整段複製貼上，按下去就自動排成六步教材</p>
+    <p class="step-note" data-s="整段全贴就好，不用自己找段落。按 AI 回答右上角的复制，整段贴上。">整段全貼就好，不用自己找段落。按 AI 回答右上角的複製，整段貼上。</p>
     <div class="box">
-      <textarea id="back" rows="7" placeholder="把 Muse／Claude／ChatGPT 回答的整段文字貼在這裡" data-sph="把 Muse／Claude／ChatGPT 回答的整段文字贴在这里"></textarea>
+      <textarea id="back" rows="7" placeholder="整段全貼在這裡，不用自己找段落" data-sph="把 Muse／Claude／ChatGPT 回答的整段文字贴在这里"></textarea>
       <div class="bar" style="margin-top:12px">
         <button type="button" class="big" id="make" data-s="排成一课">排成一課</button>
         <button type="button" id="sample-talk" data-s="先看范例：立冬（会话）">先看範例：立冬（會話）</button>
@@ -471,7 +471,9 @@ function buildPrompt(){
   lines.push("五、平行話題討論：正好4題，不可以省略，也不可以只有骨架和話題。抽出正文的功能骨架（功能＋句型，去掉內容），換上學生自己的國家、家庭、生活，讓學生在新內容上走一次同樣的話輪。討論推進順序：課文人物情境→在你的國家→自己的經驗→社會議題（依等級取捨："+L.talk+"）。每題附預期答句或參考方向，並給句框鷹架。最後給一個課後真實任務或作業（一句話，例如錄一分鐘平行版本、訪問一個人），下次課開頭回收。");
   lines.push("文化：語料跟文化有關時，在教師備註寫一個文化點和文化比較（教師講本地事實，學生講自己的文化）；沒有就寫「本課不補」。");
   lines.push("");
-  lines.push("【輸出格式】只輸出下面這個格式，不要加開場白、不要用表格、不要用 Markdown 標題。每一節的標記照抄：");
+  lines.push("【輸出格式】把整課放進一個可以一鍵複製的 code block 裡，只輸出這一個 code block，不要在 code block 外面寫開場白或說明，不要用表格。code block 第一行寫「===課件開始===」，最後一行寫「===課件結束===」，中間每一節的標記照抄：");
+  lines.push("```");
+  lines.push("===課件開始===");
   lines.push("");
   lines.push("【標題】");
   lines.push("（短標題，十個字以內）");
@@ -545,6 +547,8 @@ function buildPrompt(){
   lines.push("評量回收：（聽力測驗怎麼用、課後任務下次怎麼回收）");
   lines.push("文化：（文化點與文化比較；沒有就寫本課不補）");
   lines.push("等級自檢：（教師語言是否不高於 i、學生答句是否在 i＋本課目標內、補充詞有哪些，一兩句）");
+  lines.push("===課件結束===");
+  lines.push("```");
   lines.push("");
   lines.push("【語料】");
   if(state.imgURL)lines.push("（我另外貼了一張圖片，請看圖寫「看圖聊」，正文也圍繞這張圖和下面的文字）");
@@ -587,11 +591,42 @@ $("go-copy").onclick=function(){go("","")};
 
 var SECTIONS=["標題","來源","配音","看圖聊","生詞","先聽","正文","課文提問","語法","聽力測驗","平行話題","教師備註"];
 var ALIAS={"討論":"平行話題"};
+function extractLessonText(raw){
+  var text=String(raw||"");
+  var m=text.match(/===\s*課件開始\s*===([\s\S]*?)===\s*課件結束\s*===/);
+  if(m)return m[1].trim();
+  var blocks=[],re=/```[^\n]*\n([\s\S]*?)```/g,b;
+  while((b=re.exec(text)))blocks.push(b[1]);
+  var withBody=blocks.filter(function(x){return /【\s*(正文|課文)\s*】/.test(x)});
+  if(withBody.length)return withBody.sort(function(a,b){return b.length-a.length})[0].trim();
+  if(blocks.length&&/【/.test(blocks[0]))return blocks.sort(function(a,b){return b.length-a.length})[0].trim();
+  var start=text.search(/【\s*(標題|标题|看圖聊|看图聊|生詞|生词|正文)\s*】/);
+  if(start>0)text=text.slice(start);
+  return text.trim();
+}
 function parseLesson(raw){
-  var text=raw.replace(/```[a-z]*\n?/g,"").trim();
+  var text=extractLessonText(raw)
+    .replace(/【\s*标题\s*】/g,"【標題】").replace(/【\s*来源\s*】/g,"【來源】")
+    .replace(/【\s*看图聊[^】]*】/g,"【看圖聊】").replace(/【\s*看圖聊[^】]*】/g,"【看圖聊】")
+    .replace(/【\s*生词\s*】/g,"【生詞】").replace(/【\s*先听\s*】/g,"【先聽】")
+    .replace(/【\s*课文提问\s*】/g,"【課文提問】").replace(/【\s*语法[^】]*】/g,"【語法】")
+    .replace(/【\s*听力测验\s*】/g,"【聽力測驗】").replace(/【\s*平行话题\s*】/g,"【平行話題】")
+    .replace(/【\s*教师备注\s*】/g,"【教師備註】").replace(/【\s*课文\s*】/g,"【正文】")
+    .replace(/^(\s*)词\s*[:：]/gm,"$1詞：").replace(/^(\s*)次重点\s*[:：]/gm,"$1次重點：")
+    .replace(/^(\s*)示范\s*[:：]/gm,"$1示範：").replace(/^(\s*)提问\s*[:：]/gm,"$1提問：")
+    .replace(/预期\s*[:：]/g,"預期：").replace(/参考答案\s*[:：]/g,"參考答案：")
+    .replace(/^(\s*)大问题\s*[:：]/gm,"$1大問題：").replace(/^(\s*)语法点\s*[:：]/gm,"$1語法點：")
+    .replace(/^(\s*)结构\s*[:：]/gm,"$1結構：").replace(/^(\s*)导入\s*[:：]/gm,"$1導入：")
+    .replace(/^(\s*)操练\s*[:：]/gm,"$1操練：").replace(/^(\s*)偏误\s*[:：]/gm,"$1偏誤：")
+    .replace(/^(\s*)话题\s*[:：]/gm,"$1話題：").replace(/^(\s*)任务\s*[:：]/gm,"$1任務：")
+    .replace(/\*\*/g,"").trim();
   var parts={},cur=null;
   text.split(/\r?\n/).forEach(function(line){
-    var m=line.match(/^\s*(?:#{1,4}\s*)?【\s*([^】]{1,8})\s*】\s*[:：]?\s*(.*)$/);
+    var m=line.match(/^\s*(?:#{1,4}\s*)?【\s*([^】]{1,12})\s*】\s*[:：]?\s*(.*)$/);
+    if(!m){
+      var hm=line.match(/^\s*(?:#{1,4}\s*)?(?:[一二三四五六]\s*[、.．]\s*)?(看圖聊與生詞情境引出|看圖聊|生詞|先聽|正文|課文提問|語法操練|語法|聽力測驗|平行話題討論|平行話題|教師備註)\s*[:：]?\s*(.*)$/);
+      if(hm)m=[line,hm[1].replace("看圖聊與生詞情境引出","看圖聊").replace("語法操練","語法").replace("平行話題討論","平行話題"),hm[2]||""];
+    }
     var name=m?(ALIAS[m[1].trim()]||m[1].trim()):null;
     if(m&&SECTIONS.indexOf(name)>=0){
       cur=name;parts[cur]=parts[cur]||[];
