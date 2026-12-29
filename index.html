@@ -65,9 +65,23 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%;min-height:42px}
 .opts button.right{background:#E2EDD8;border-color:var(--ok);color:var(--ok);font-weight:700}
 .opts button.wrong{background:#F3DCD6;border-color:var(--no);color:var(--no)}
 .score{font-family:"Noto Serif TC",serif;font-size:20px;text-align:center;margin-top:14px}
-.shadow-now{font-family:"KaiTi","DFKai-SB","BiauKai","Noto Serif TC",serif;font-size:clamp(30px,3.6vw,42px);line-height:1.8;text-align:center;min-height:1.9em;padding:18px 10px;background:#fffdf8;border:1px solid var(--line);margin:10px 0}
-.shadow-speaker{text-align:center;color:var(--muted);font-size:17px;margin:4px 0 0}
-.shadow-help{text-align:center;color:var(--muted);font-size:17px;margin:0 0 6px}
+.shadow-help{text-align:center;color:var(--muted);font-size:17px;margin:0 0 10px}
+.stage{background:#fffdf8;border:1px solid var(--line);padding:clamp(20px,2.7vw,42px);margin:14px 0}
+.stage .line{font-family:"Noto Serif TC","Noto Serif SC",serif;font-weight:500;font-size:clamp(26px,3.3vw,44px);line-height:1.6;margin-bottom:.35em;letter-spacing:.04em;padding-left:.25em;border-left:3px solid transparent;cursor:pointer}
+.stage .line:last-child{margin-bottom:0}
+.stage .line.now{border-left-color:var(--hl)}
+.stage .spk-name{font-family:"Noto Sans TC",sans-serif;font-size:17px;color:var(--muted);letter-spacing:.1em}
+.c-done{color:#B3AA9C}
+.c-cur{color:var(--hl);border-bottom:3px solid var(--hl);font-weight:700}
+.c-next{color:var(--ink)}
+.speedrow{display:flex;align-items:center;gap:16px;margin:6px 0 2px}
+.speedrow label{font-size:19px;color:var(--muted);white-space:nowrap}
+.speedrow input[type=range]{flex:1;accent-color:var(--hl);min-height:42px}
+.cpm{text-align:center;color:var(--muted);font-size:17px;letter-spacing:.1em;margin:0 0 10px}
+.act{width:100%;font-size:clamp(20px,2.2vw,27px);letter-spacing:.2em;padding:14px 20px;border-radius:2px}
+.act.go{background:var(--ink);border:1px solid var(--ink);color:var(--card);font-weight:700}
+.act.go:hover{background:var(--hl);border-color:var(--hl)}
+.act.again{background:transparent;border:1px solid var(--ink);color:var(--ink)}
 .progress{text-align:center;color:var(--muted);font-size:15px}
 select{font:inherit;padding:8px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;min-height:42px}
 .voicegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;margin-top:4px}
@@ -98,7 +112,7 @@ body.student .ans-btn{display:none!important}
 .fillwrap{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fillwrap input{flex:1 1 220px;width:auto}.vocab-q{font-size:18.5px;margin:8px 0}.vocab-q b{color:var(--hl)}
 body.student .ans,body.student .err,body.student .teacher-only{display:none!important}
 .qtext{display:inline}
-@media print{body{background:#fff}.noprint,button,select,.toolbar,.flow{display:none!important}.box{border-color:#bbb;background:#fff;break-inside:avoid}.hidden-text,.shadow-now{filter:none!important}.qtext,.opts,.fillwrap{display:block!important}body.teacher .q .ans{display:block}body.student .ans,body.student .err,body.student .teacher-only{display:none!important}.w{max-width:none;padding:10px}}
+@media print{body{background:#fff}.noprint,button,select,.toolbar,.flow{display:none!important}.box{border-color:#bbb;background:#fff;break-inside:avoid}.hidden-text{filter:none!important}.qtext,.opts,.fillwrap{display:block!important}body.teacher .q .ans{display:block}body.student .ans,body.student .err,body.student .teacher-only{display:none!important}.w{max-width:none;padding:10px}}
 </style>
 </head>
 <body>
@@ -305,7 +319,7 @@ var LEVELS={
   "高階":{tbcl:"TBCL 第5級",prev:"進階（TBCL 第4級）",body:"正文約650字，保留原文味道，可分段",vocab:"重點詞4個、次重點詞6個",grammar:"語法點1個（TBCL 第5級以內）",talk:"討論要有理由和舉例，能表明立場，答句成段約一分鐘"},
   "流利":{tbcl:"TBCL 第6級",prev:"高階（TBCL 第5級）",body:"正文約800字，保留真實語料的語體，可分段",vocab:"主動使用詞4個、需理解詞6個",grammar:"句型1個（可含書面語式，附口語對應）",talk:"定義、原因、舉證、反事實、評價、跨文化比較的梯度討論，成段論述"}
 };
-var CONV=[["看圖聊與生詞情境引出","看图聊与生词情境引出"],["重點詞：情境引出，五題提問","重点词：情境引出，五题提问"],
+var CONV=[["跟著聲音念，念到的字會變紅。點哪一句，就從哪一句開始。","跟着声音念，念到的字会变红。点哪一句，就从哪一句开始。"],["每分鐘約 ","每分钟约 "],["開始","开始"],["停止","停止"],["再一次","再一次"],["慢","慢"],["快","快"],["字","字"],["看圖聊與生詞情境引出","看图聊与生词情境引出"],["重點詞：情境引出，五題提問","重点词：情境引出，五题提问"],
 ["次重點詞（展示、認讀就好）","次重点词（展示、认读就好）"],["先聽（先不要看字）","先听（先不要看字）"],
 ["跟讀","跟读"],["提問","提问"],["填空","填空"],["檢查","检查"],["顯示全文","显示全文"],["蓋起來","盖起来"],["課文提問（用完整句回答）","课文提问（用完整句回答）"],
 ["跟讀","跟读"],["平行話題討論（說自己的事）","平行话题讨论（说自己的事）"],
@@ -982,7 +996,7 @@ function speakQueue(items,rateMul){
   }
   next();
 }
-$("stopall").onclick=function(){speakToken++;segmentToken++;if(window.speechSynthesis)speechSynthesis.cancel();var au=$("audio");if(au)au.pause()};
+$("stopall").onclick=function(){if(state.shadowStop)state.shadowStop();speakToken++;segmentToken++;if(window.speechSynthesis)speechSynthesis.cancel();var au=$("audio");if(au)au.pause()};
 
 var segmentToken=0;
 function playBodySentence(lesson,idx,rate,onend){
@@ -1161,60 +1175,170 @@ function render(lesson){
   };
   body.appendChild(b2);
 
-  /* 三、跟讀：一句一句，聽完跟著念 */
+  /* 三、跟讀：照「來！學華語」課文跟讀版——全文大字、逐字卡拉OK */
   var b4=el("div","box");b4.appendChild(el("h3",null,"三、跟讀"));
-  b4.appendChild(el("p","shadow-help",conv("聽一句，跟著念一句。念完按「下一句」。")));
-  var speakerLab=el("p","shadow-speaker");
-  var now=el("div","shadow-now");
-  var prog=el("p","progress");
-  var prev=el("button",null,"← 上一句");prev.type="button";
-  var playOne=el("button","big","▶ 聽這一句");playOne.type="button";
-  var next=el("button",null,"下一句 →");next.type="button";
-  var auto=el("button",null,"自動下一句：關");auto.type="button";
-  var shadowRate=document.createElement("select");shadowRate.id="shadowrate";shadowRate.setAttribute("aria-label","跟讀速度");
-  shadowRate.innerHTML='<option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option>';
-  var bar4=el("div","bar center");bar4.appendChild(prev);bar4.appendChild(playOne);bar4.appendChild(shadowRate);bar4.appendChild(next);bar4.appendChild(auto);
-  b4.appendChild(speakerLab);b4.appendChild(now);b4.appendChild(prog);b4.appendChild(bar4);
-  var fullBody=bodyBlock(lesson,true);fullBody.style.marginTop="14px";
-  var peekFull=el("button",null,conv("顯示全文"));peekFull.type="button";
-  peekFull.onclick=function(){var h=fullBody.classList.toggle("hidden-text");peekFull.textContent=conv(h?"顯示全文":"蓋起來")};
-  var barFull=el("div","bar center");barFull.appendChild(peekFull);b4.appendChild(barFull);b4.appendChild(fullBody);
+  b4.appendChild(el("p","shadow-help",conv("跟著聲音念，念到的字會變紅。點哪一句，就從哪一句開始。")));
+  var speedRow=el("div","speedrow");
+  speedRow.appendChild(el("label",null,conv("慢")));
+  var speedSlider=document.createElement("input");
+  speedSlider.type="range";speedSlider.min="100";speedSlider.max="260";speedSlider.step="5";speedSlider.value="150";
+  speedSlider.setAttribute("aria-label",conv("跟讀速度"));
+  speedRow.appendChild(speedSlider);
+  speedRow.appendChild(el("label",null,conv("快")));
+  b4.appendChild(speedRow);
+  var cpmLab=el("p","cpm");
+  b4.appendChild(cpmLab);
+  var goBtn=el("button","act go","▶ 開始");goBtn.type="button";goBtn.id="shadowgo";
+  b4.appendChild(goBtn);
+  var stage=el("div","stage");stage.id="shadowstage";
+  var UNIT_RE=/([^A-Za-z0-9\u4e00-\u9fff]*)([A-Za-z]+|[0-9]+(?:\.[0-9]+)?|[\u4e00-\u9fff])([^A-Za-z0-9\u4e00-\u9fff]*)/g;
+  /* 一行＝一輪對話／一段，照標準版 */
+  var lineEls=[],unitCounts=[],sentOffset=[],paraOf=[];
+  var curPara=-1,curLine=null,paraUnits=0;
+  lesson.sentences.forEach(function(sn,idx){
+    if(sn.para!==curPara){
+      curPara=sn.para;paraUnits=0;
+      curLine=el("div","line");
+      if(sn.speaker&&!/^(旁白|角色\s*[12])$/.test(sn.speaker)){
+        curLine.appendChild(el("span","spk-name",sn.speaker+"："));
+      }
+      (function(firstIdx){curLine.onclick=function(){startShadow(firstIdx)}})(idx);
+      curLine.title=conv("點這裡，從這一段開始");
+      stage.appendChild(curLine);lineEls.push(curLine);
+    }
+    paraOf.push(lineEls.length-1);
+    sentOffset.push(paraUnits);
+    var units=[...sn.text.matchAll(UNIT_RE)];
+    if(!units.length)units=[[sn.text,"",sn.text,""]];
+    units.forEach(function(m){
+      curLine.appendChild(el("span","c-next",m[1]+m[2]+m[3]));
+    });
+    unitCounts.push(units.length);
+    paraUnits+=units.length;
+  });
+  b4.appendChild(stage);
+  var againBtn=el("button","act again","↻ 再一次");againBtn.type="button";
+  b4.appendChild(againBtn);
   if(lesson.textQ.length){
     b4.appendChild(el("h3",null,"課文提問（用完整句回答）"));
     b4.appendChild(el("p","hint","先聽問題，想好再按「顯示問題」。回答不要只說一個詞，把正文的句子完整說出來。"));
     b4.appendChild(qaBlock(lesson.textQ,"預期答句"));
   }
+  /* 時間軸：有音檔照音檔長度比例估每句每字；沒音檔照每分鐘字數估 */
+  var weights=unitCounts.map(function(n,i){
+    var pause=5;
+    if(i>0&&lesson.sentences[i-1].speaker!==lesson.sentences[i].speaker)pause+=3;
+    return n+pause;
+  });
+  var totalW=weights.reduce(function(a,b){return a+b},0)||1;
+  var starts=[],acc=0;
+  weights.forEach(function(w){starts.push(acc/totalW);acc+=w});
+  var totalUnits=unitCounts.reduce(function(a,b){return a+b},0)||1;
+  function cpm(){return parseFloat(speedSlider.value)||150}
+  function shadowRate(){
+    var au=$("audio");
+    if(state.audioURL&&au&&isFinite(au.duration)&&au.duration>0){
+      var native=totalUnits/(au.duration/60);
+      return Math.max(0.5,Math.min(1.5,cpm()/native));
+    }
+    return Math.max(0.5,Math.min(1.25,cpm()/170));
+  }
+  function updateCpm(){cpmLab.textContent=conv("每分鐘約 ")+cpm()+conv(" 字")}
+  updateCpm();
+  var shadowTimer=null,shadowPlaying=false,ttsIdx=0,ttsStart=0;
+  function paintLine(k,charIdx){
+    var pk=paraOf[k],global=(sentOffset[k]||0)+charIdx;
+    lineEls.forEach(function(line,i){
+      line.classList.toggle("now",i===pk);
+      var spans=line.querySelectorAll(".c-done,.c-cur,.c-next");
+      spans.forEach(function(sp,j){
+        sp.className=i<pk?"c-done":i>pk?"c-next":j<global?"c-done":j===global?"c-cur":"c-next";
+      });
+    });
+    var now=lineEls[pk];
+    if(now&&shadowPlaying){try{now.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}}
+  }
+  function paintAudio(){
+    var au=$("audio");
+    if(!au||!isFinite(au.duration)||au.duration<=0)return;
+    var frac=au.currentTime/au.duration,k=0;
+    for(var i=0;i<starts.length;i++)if(frac>=starts[i])k=i;
+    var speechFrac=unitCounts[k]/totalW;
+    var within=speechFrac>0?(frac-starts[k])/speechFrac:1;
+    var charIdx=within>=1?unitCounts[k]:Math.max(0,Math.floor(within*unitCounts[k]));
+    state.shadowIdx=k;
+    paintLine(k,charIdx);
+  }
+  function paintTTS(){
+    var est=unitCounts[ttsIdx]/(cpm()/60)*1000;
+    var elapsed=Date.now()-ttsStart;
+    var charIdx=Math.min(unitCounts[ttsIdx],Math.floor(elapsed/est*unitCounts[ttsIdx]));
+    paintLine(ttsIdx,charIdx);
+  }
+  function setGo(){goBtn.textContent=conv(shadowPlaying?"⏸ 停止":"▶ 開始")}
   function stopShadow(){
+    shadowPlaying=false;
+    clearInterval(shadowTimer);shadowTimer=null;
     segmentToken++;speakToken++;
     if(window.speechSynthesis)speechSynthesis.cancel();
     var au=$("audio");if(au&&state.audioURL)au.pause();
+    setGo();
   }
-  function showShadow(){
-    var sn=lesson.sentences[state.shadowIdx];
-    speakerLab.textContent=sn&&sn.speaker&&!/^(旁白|角色\s*[12])$/.test(sn.speaker)?conv(sn.speaker+" 說："):"";
-    now.textContent=sn?sn.text:"";
-    prog.textContent=sn&&lesson.sentences.length?conv("第 ")+(state.shadowIdx+1)+conv(" 句 / 共 ")+lesson.sentences.length+conv(" 句"):"";
-    prev.disabled=state.shadowIdx<=0;
-    next.disabled=state.shadowIdx>=lesson.sentences.length-1;
+  state.shadowStop=stopShadow;
+  function playTTSFrom(idx){
+    if(idx>=lesson.sentences.length){
+      shadowPlaying=false;clearInterval(shadowTimer);shadowTimer=null;
+      paintLine(lesson.sentences.length-1,unitCounts[lesson.sentences.length-1]);
+      setGo();return;
+    }
+    ttsIdx=idx;state.shadowIdx=idx;ttsStart=Date.now();
+    paintLine(idx,0);
+    clearInterval(shadowTimer);shadowTimer=setInterval(paintTTS,50);
+    var sn=lesson.sentences[idx];
+    speak(sn.text,{role:roleOf(sn.speaker),rateMul:shadowRate(),bodyVoice:true,onend:function(){
+      if(!shadowPlaying)return;
+      paintLine(idx,unitCounts[idx]);
+      setTimeout(function(){if(shadowPlaying)playTTSFrom(idx+1)},450);
+    }});
   }
-  function playShadow(){
-    var sn=lesson.sentences[state.shadowIdx];if(!sn)return;
-    playBodySentence(lesson,state.shadowIdx,parseFloat(shadowRate.value)||1,function(){
-      if(state.shadowAuto&&state.shadowIdx<lesson.sentences.length-1){
-        var wait=Math.min(4500,Math.max(1800,sn.text.length*130));
-        setTimeout(function(){state.shadowIdx++;showShadow();playShadow()},wait);
-      }
-    });
+  function startShadow(fromIdx){
+    var au=$("audio");
+    shadowPlaying=true;setGo();
+    if(state.audioURL&&au&&isFinite(au.duration)&&au.duration>0){
+      speakToken++;
+      if(window.speechSynthesis)speechSynthesis.cancel();
+      if(fromIdx!=null)au.currentTime=starts[fromIdx]*au.duration;
+      else if(au.ended||au.currentTime>=au.duration-0.05){au.currentTime=0}
+      au.playbackRate=shadowRate();
+      au.play();
+      clearInterval(shadowTimer);shadowTimer=setInterval(function(){
+        paintAudio();
+        if(au.ended){shadowPlaying=false;clearInterval(shadowTimer);shadowTimer=null;setGo()}
+      },50);
+      paintAudio();
+    }else{
+      playTTSFrom(fromIdx!=null?fromIdx:(state.shadowIdx||0));
+    }
   }
-  prev.onclick=function(){if(state.shadowIdx>0){stopShadow();state.shadowIdx--;showShadow()}};
-  next.onclick=function(){if(state.shadowIdx<lesson.sentences.length-1){stopShadow();state.shadowIdx++;showShadow()}};
-  playOne.onclick=playShadow;
-  auto.onclick=function(){
-    state.shadowAuto=!state.shadowAuto;
-    auto.textContent=conv("自動下一句："+(state.shadowAuto?"開（留時間跟讀）":"關"));
-    auto.classList.toggle("on",state.shadowAuto);
+  goBtn.onclick=function(){
+    if(shadowPlaying)stopShadow();
+    else startShadow(state.audioURL?null:(state.shadowIdx||0));
   };
-  showShadow();
+  againBtn.onclick=function(){
+    stopShadow();
+    state.shadowIdx=0;
+    lineEls.forEach(function(line){
+      line.classList.remove("now");
+      line.querySelectorAll(".c-done,.c-cur,.c-next").forEach(function(sp){sp.className="c-next"});
+    });
+    var au=$("audio");if(au)au.currentTime=0;
+    startShadow(0);
+  };
+  speedSlider.oninput=function(){
+    updateCpm();
+    var au=$("audio");
+    if(state.audioURL&&au)au.playbackRate=shadowRate();
+  };
   var g=lesson.grammar;
   if(g.point||g.questions.length){
     b4.appendChild(el("h3",null,"語法操練"+(g.point?"："+g.point:"")));
