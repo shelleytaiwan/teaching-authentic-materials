@@ -1333,6 +1333,10 @@ function render(lesson){
   unitCounts.forEach(function(n){unitStarts.push(accU);accU+=n});
   var starts=unitStarts.map(function(u){return u/totalUnits});
   function cpm(){return parseFloat(speedSlider.value)||150}
+  /* 速度曲線校準（實測回報：快時消失稍慢、慢時消失太快）：
+     消失速度照 160 字/分為支點拉陡一點，160 時不變，
+     260 時消失約快 6%、100 時消失約慢 5%，跟聲音對齊。 */
+  function effCpm(){return 160*Math.pow(cpm()/160,1.12)}
   function ttsBaseCpm(){
     var key=state.script+"-"+(state.v1||"")+"-"+(state.v2||"");
     if(!state.ttsBase||state.ttsBaseKey!==key){state.ttsBase=150;state.ttsBaseKey=key}
@@ -1364,8 +1368,11 @@ function render(lesson){
   function paintAudio(){
     var au=$("audio");
     if(!au||!isFinite(au.duration)||au.duration<=0)return;
-    /* 只算有聲音的時間：停頓和空白不走字，字不比聲音快 */
-    var doneUnits=Math.min(totalUnits,audioProgressAt(au.currentTime)*totalUnits);
+    /* 只算有聲音的時間：停頓和空白不走字。再加速度曲線：
+       快時字領先一點、慢時字落後一點，開頭結尾自動歸零不跑掉。 */
+    var prog=audioProgressAt(au.currentTime);
+    var adj=prog+(effCpm()/cpm()-1)*prog*(1-prog);
+    var doneUnits=Math.max(0,Math.min(totalUnits,adj*totalUnits));
     var k=0;
     for(var i=0;i<unitStarts.length;i++)if(doneUnits>=unitStarts[i])k=i;
     var charIdx=Math.min(unitCounts[k],Math.max(0,Math.floor(doneUnits-unitStarts[k])));
@@ -1374,7 +1381,7 @@ function render(lesson){
   }
   function paintTTS(){
     var elapsed=(Date.now()-ttsStart)/1000;
-    var clockIdx=Math.floor(elapsed*cpm()/60-0.35);
+    var clockIdx=Math.floor(elapsed*effCpm()/60-0.35);
     var charIdx=clockIdx;
     if(ttsBoundary>=0){
       /* 聲音實際念到哪，字最多領先2字，不跑在聲音前面 */
