@@ -111,6 +111,8 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
 body.student .ans-btn{display:none!important}
 .fillwrap{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fillwrap input{flex:1 1 220px;width:auto}.vocab-q{font-size:18.5px;margin:8px 0}.vocab-q b{color:var(--hl)}
 body.student .ans,body.student .err,body.student .teacher-only{display:none!important}
+.teacher-only{font-size:14.5px;line-height:1.65;color:var(--muted)}
+.teacher-note{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 4px}
 .qtext{display:inline}
 @media print{body{background:#fff}.noprint,button,select,.toolbar,.flow{display:none!important}.box{border-color:#bbb;background:#fff;break-inside:avoid}.hidden-text{filter:none!important}.qtext,.opts,.fillwrap{display:block!important}body.teacher .q .ans{display:block}body.student .ans,body.student .err,body.student .teacher-only{display:none!important}.w{max-width:none;padding:10px}}
 </style>
@@ -319,7 +321,7 @@ var LEVELS={
   "高階":{tbcl:"TBCL 第5級",prev:"進階（TBCL 第4級）",body:"正文約650字，保留原文味道，可分段",vocab:"重點詞4個、次重點詞6個",grammar:"語法點1個（TBCL 第5級以內）",talk:"討論要有理由和舉例，能表明立場，答句成段約一分鐘"},
   "流利":{tbcl:"TBCL 第6級",prev:"高階（TBCL 第5級）",body:"正文約800字，保留真實語料的語體，可分段",vocab:"主動使用詞4個、需理解詞6個",grammar:"句型1個（可含書面語式，附口語對應）",talk:"定義、原因、舉證、反事實、評價、跨文化比較的梯度討論，成段論述"}
 };
-var CONV=[["跟著聲音念，念到的字會變紅。點哪一句，就從哪一句開始。","跟着声音念，念到的字会变红。点哪一句，就从哪一句开始。"],["每分鐘約 ","每分钟约 "],["開始","开始"],["停止","停止"],["再一次","再一次"],["慢","慢"],["快","快"],["字","字"],["看圖聊與生詞情境引出","看图聊与生词情境引出"],["重點詞：情境引出，五題提問","重点词：情境引出，五题提问"],
+var CONV=[["跟著聲音念，念到的字會變紅。點哪一句，就從哪一句開始。","跟着声音念，念到的字会变红。点哪一句，就从哪一句开始。"],["每分鐘 ","每分钟 "],["開始","开始"],["停止","停止"],["再一次","再一次"],["慢","慢"],["快","快"],["字","字"],["看圖聊與生詞情境引出","看图聊与生词情境引出"],["重點詞：情境引出，五題提問","重点词：情境引出，五题提问"],
 ["次重點詞（展示、認讀就好）","次重点词（展示、认读就好）"],["先聽（先不要看字）","先听（先不要看字）"],
 ["跟讀","跟读"],["提問","提问"],["填空","填空"],["檢查","检查"],["顯示全文","显示全文"],["蓋起來","盖起来"],["課文提問（用完整句回答）","课文提问（用完整句回答）"],
 ["跟讀","跟读"],["平行話題討論（說自己的事）","平行话题讨论（说自己的事）"],
@@ -448,6 +450,7 @@ function buildPrompt(){
   lines.push("你是一位教外國人中文的老師，學生大部分是日本人，也有世界各國的學生，照聽說教學法備課。偏誤分析同時看日本學生和英語系學生的母語遷移，不要只寫日本人；文化比較讓學生講自己的國家，不要預設學生是日本人。請把下面的真實語料改編成一課聽說課，流程：看圖聊與生詞→先聽→跟讀（正文、課文提問、語法）→聽力測驗→平行話題討論。");
   lines.push("【不可省略，少一項就是不合格】看圖聊至少2題；每個重點詞兩句例句＋一個提問；先聽大問題1題；正文；課文提問6到8題；語法操練；聽力測驗正好4題；平行話題正好4題＋課後任務。初級也不能省略聽力測驗和平行話題：聽力可以填空、二選一或三選一，平行話題就問學生自己的生活。任何一節都不可以寫「無」「沒有」「不適用」，也不可以只寫骨架或話題就結束。輸出前逐項檢查數量，缺的補齊再輸出。");
   lines.push("【提問寫法，不可違反】每一題只寫要問學生的話本身，不要加（課文問）（他人問）（自己問）（假設問）（可用「……」）（分兩次問）（形式隱藏）（成段表達）這類教師標記，也不要把階段、分鐘、可刪段落、學生互動方式寫進題目後面；這些只寫在【教師備註】。題目裡不要放括號說明，括號裡的字不會配音、學生也看不懂。平行話題說「在你的國家」就只說你的國家，不要寫「在日本」預設學生國籍。");
+  lines.push("【正文邊界，不可違反】分級查核結果、超綱詞改寫說明、補充詞、等級自檢、教師提問檢查、偏誤預警、九階段、綜合打包、評量回收等給老師看的字，全部只寫在【教師備註】，絕對不要寫進【正文】，更不要接在正文最後一段後面。正文只能是學生要聽、要念的課文或會話，最後一句也必須是課文內容。輸出前檢查正文，混入教師字就搬到【教師備註】。");
   lines.push("");
   lines.push("【聽說教學法完整規格：以下大項全部必有，不可自行省略】");
   lines.push("1. 全課流程：本課目標、九階段（引起動機→生詞→語法導入→先聽→跟讀領讀→課文提問→綜合打包→平行話題→評量與課後任務）、至少兩段學生開口互動、動筆不超過兩成、可刪段落只寫教師備註。");
@@ -480,7 +483,7 @@ function buildPrompt(){
   lines.push("【六步怎麼做】");
   lines.push("一、看圖聊與生詞："+(state.imgURL?"老師有給圖片，看圖聊正好3題，前2題必須問圖片裡看得到的東西（人、東西、文字、顏色、季節），第3題問學生經驗；不可以寫沒有看圖聊。":"看圖聊正好3題，先問語料或標題看到什麼，再問學生經驗。")+"生詞不孤立教詞義。每個重點詞正好兩句例句，再加一行「提問：」寫一個最經典、最簡單的問題，附預期完整句；提問不可以省略。不要五題、不要搭配表。次重點詞只展示、認讀。");
   lines.push("二、先聽：學生先不看字聽正文。給一個聽前大問題，讓學生帶著問題聽；答案能在正文裡聽出來。");
-  lines.push("三、跟讀：正文只寫學生要聽、要念的文字。【正文】裡絕對不要寫配音指示、旁白、聲線、情感、Charon、Kore等給AI看的字，也不要在正文前面加括號說明；配音角色只寫在【配音】。課文提問：課文是拿來說的。提問逼學生用完整句重建正文的句子，不接受一個詞的回答：依正文順序，事實→原因→評價；至少一題形式隱藏（題幹不出現目標語法，答句非用不可）。每題附預期答句（正文句或其重組）。");
+  lines.push("三、跟讀：正文只寫學生要聽、要念的文字。【正文】裡絕對不要寫配音指示、旁白、聲線、情感、Charon、Kore等給AI看的字，也不要在正文前面加括號說明；配音角色只寫在【配音】。分級查核、補充詞、等級自檢、教師提問檢查等教師字只寫【教師備註】，不要接在正文後面。課文提問：課文是拿來說的。提問逼學生用完整句重建正文的句子，不接受一個詞的回答：依正文順序，事實→原因→評價；至少一題形式隱藏（題幹不出現目標語法，答句非用不可）。每題附預期答句（正文句或其重組）。");
   lines.push("跟讀裡的語法操練：語法點用情境引出，不先講解——先用已學語言問一到三題，把學生帶到非用這個形式不可的位置。寫功能、結構式、導入問句，操練由機械（替換、轉換，一次只換一項）→有意義（問答）→交際（說自己的事）逐步鬆開。提問單至少八問，依課文問→他人問→自己問→假設問排，前段給形式提示，後段形式隱藏，每問附預期完整句。附至少五條偏誤預警（常見病句、日本學生與英語系學生的母語遷移各至少兩條、容易石化的地方，每條一句，寫錯句和正句，並標明是日本學生還是英語系學生容易犯的）。");
   lines.push("四、聽力測驗：正好4題，不可以省略。答案要能在正文裡聽出來。題目一律寫成完整問句，不要用空格＿＿，例如寫「一年有幾個節氣？答案：二十四個」，不要寫「一年有＿＿個節氣」；學生聽問題、填答案。也可以二選一、三選一。建議2題問答填空＋2題選擇，每題都要有答案。");
   lines.push("五、平行話題討論：正好4題，不可以省略，也不可以只有骨架和話題。抽出正文的功能骨架（功能＋句型，去掉內容），換上學生自己的國家、家庭、生活，讓學生在新內容上走一次同樣的話輪。討論推進順序：課文人物情境→在你的國家（只說你的國家，不要寫在日本）→自己的經驗→社會議題（依等級取捨："+L.talk+"）。每題附預期答句或參考方向，並給句框鷹架。最後給一個課後真實任務或作業（一句話，例如錄一分鐘平行版本、訪問一個人），下次課開頭回收。");
@@ -515,7 +518,7 @@ function buildPrompt(){
   lines.push("大問題：（聽前先想的問題）");
   lines.push("預期：（聽完能說出的完整句）");
   lines.push("【正文】");
-  lines.push(short?"（短文分段寫，不要加說話的人名，不要寫旁白、聲線、情感或任何配音指示。每句話用。！？結尾）":"（會話一行一句，寫「媽媽：……」這樣，不要寫聲線、情感或配音指示。每句話用。！？結尾）");
+  lines.push(short?"（短文分段寫，不要加說話的人名，不要寫旁白、聲線、情感或任何配音指示；分級查核、補充詞、等級自檢、教師提問檢查只寫教師備註，不要接在正文後面。每句話用。！？結尾）":"（會話一行一句，寫「媽媽：……」這樣，不要寫聲線、情感或配音指示；分級查核、補充詞、等級自檢、教師提問檢查只寫教師備註，不要接在正文後面。每句話用。！？結尾）");
   lines.push("【課文提問】");
   lines.push("1. （問題，逼完整句） 預期：（正文句或其重組）");
   lines.push("（共6到8題，事實→原因→評價，至少一題形式隱藏）");
@@ -561,7 +564,7 @@ function buildPrompt(){
   lines.push("綜合打包：（本課詞＋語法＋課文句的分級練習，由易到難）");
   lines.push("評量回收：（聽力測驗怎麼用、課後任務下次怎麼回收）");
   lines.push("文化：（文化點與文化比較；沒有就寫本課不補）");
-  lines.push("等級自檢：（教師語言是否不高於 i、學生答句是否在 i＋本課目標內、補充詞有哪些，一兩句）");
+  lines.push("等級自檢：（分級查核結果、超綱詞怎麼改寫、補充詞有哪些、教師提問檢查、教師語言是否不高於 i、學生答句是否在 i＋本課目標內，一兩句；這些只寫這裡，不要寫進正文）");
   lines.push("===課件結束===");
   lines.push("```");
   lines.push("");
@@ -642,6 +645,14 @@ function isMetaLine(l){
   if(META_LINE_RE.test(l))return true;
   if(/^[一二三四五六七八九十]+\s*[、.．]\s*(引起動機|生詞|語法|先聽|跟讀|課文提問|綜合|平行話題|評量)/.test(l))return true;
   return false;
+}
+/* 正文混入的教師字：分級查核、補充詞、等級自檢、教師提問檢查等。
+   這些只給老師看，解析時搬到教師備註，正文、跟讀、配音稿、朗讀都不出現。 */
+var BODY_META_RE=/(分級工具|分级工具|用分級|用分级|分級查核|分级查核|等級查核|等级查核|等級自檢|等级自检|超綱|超纲|補充詞|补充词|只要求聽懂|只要求听懂|不要求產出|不要求产出|教師提問|教师提问|人工檢查|人工检查|依班上|本課目標|本课目标|九階段|九阶段|綜合打包|综合打包|評量回收|评量回收|偏誤預警|偏误预警|教師備註|教师备注|老師備註|老师备注|給老師看|给老师看|給教師看|给教师看|學生正在學的範圍|学生正在学的范围|正在學的範圍|正在学的范围|屬\s*TBCL|属\s*TBCL|TBCL\s*第|TOCFL[^。！？!?]{0,12}(級|级|範圍|范围)|超出[^。！？!?]{0,16}(詞|词|範圍|范围)|改寫[^。！？!?]{0,16}(詞|词|範圍|范围)|改写[^。！？!?]{0,16}(词|范围))/;
+var BODY_META_LABEL_RE=/^(補充詞|补充词|超綱詞|超纲词|等級自檢|等级自检|分級查核|分级查核|教師備註|教师备注|老師備註|老师备注|教師注意|教师注意|老師注意|老师注意|備註|备注|文化點|文化点|偏誤|偏误|本課目標|本课目标|九階段|九阶段|綜合打包|综合打包|評量回收|评量回收|課後任務|课后任务|查核結果|查核结果|自檢|自检)\s*[（(:：]/;
+function isBodyMetaSentence(t){
+  var x=String(t||"").trim().replace(/^[^：:]{1,8}[：:]\s*/,"");
+  return BODY_META_LABEL_RE.test(x)||BODY_META_RE.test(x)||isMetaLine(x);
 }
 function parseLesson(raw){
   var text=extractLessonText(raw)
@@ -762,7 +773,8 @@ function parseLesson(raw){
       if(name&&name!=="無")cast[m[1]]=name;
     }
   });
-  var body=cleanBody((parts["正文"]||[]).join("\n").trim());
+  var bodyNotes=[];
+  var body=cleanBody((parts["正文"]||[]).join("\n").trim(),bodyNotes);
   var lesson={
     title:(lines("標題")[0]||"這一課").replace(/^《|》$/g,""),
     source:lines("來源").join(" "),
@@ -776,12 +788,12 @@ function parseLesson(raw){
     grammar:grammar,
     quiz:quiz,
     parallel:parallel,
-    notes:lines("教師備註")
+    notes:bodyNotes.concat(lines("教師備註").filter(function(n){return bodyNotes.indexOf(n)<0}))
   };
   ensureLesson(lesson);
   return lesson;
 }
-function cleanBody(body){
+function cleanBody(body,notesOut){
   var voiceNames=Object.keys(VOICES).join("|");
   var dirRe=new RegExp("旁白|配音指示|聲線|情感|成年男性|成年女性|"+voiceNames);
   return body.split(/\n+/).map(function(line){
@@ -791,7 +803,16 @@ function cleanBody(body){
     line=line.replace(/^[（(][^）)]*(?:旁白|配音|聲線|情感|成年)[^）)]*[）)]\s*/,"");
     if(/^(旁白|配音指示|聲線|情感)\s*[:：]/.test(line)&&dirRe.test(line))return "";
     line=line.replace(/^(旁白|角色\s*[12])\s*[:：]\s*/,"");
-    return line;
+    /* 逐句檢查：教師字搬到教師備註（小字、學生版不顯示），不留在正文朗讀 */
+    var sents=line.match(/[^。！？!?]+[。！？!?]+[」』]?|[^。！？!?]+$/g)||[line];
+    var kept=[];
+    sents.forEach(function(sent){
+      var t=sent.trim();
+      if(!t)return;
+      if(isBodyMetaSentence(t)){if(notesOut&&notesOut.indexOf(t)<0)notesOut.push(t)}
+      else kept.push(t);
+    });
+    return kept.join("");
   }).filter(Boolean).join("\n");
 }
 function ensureLesson(L){
@@ -878,6 +899,7 @@ function splitSentences(body){
       t=t.trim();
       if(!t||/^[…—-]+$/.test(t))return;
       if(/^[（(].*(旁白|配音|聲線|情感|Charon|Kore|Fenrir|Orus|Zephyr|Leda|Aoede|Callirrhoe|Puck).*[）)]$/.test(t))return;
+      if(isBodyMetaSentence(t))return;
       /* 太短的碎片併回上一句，不要「你聽過二十四節」就斷 */
       if(out.length&&t.replace(/[，。！？!?、；：:「」『』（）()…—\s]/g,"").length<=3&&out[out.length-1].speaker===speaker){
         out[out.length-1].text+=t;return;
@@ -934,6 +956,7 @@ function blankToQuestion(t){
 }
 function cleanSpeak(text){
   var t=String(text||"");
+  if(isBodyMetaSentence(t))return "";
   t=t.split(/\s*(?:預期答句|預期|參考答案|參考方向)\s*[:：]/)[0];
   t=t.replace(/[（(][^）)]*[）)]/g,"");
   t=t.replace(/【[^】]*】/g,"");
@@ -962,7 +985,7 @@ function makeUtterance(text,role,rateMul,bodyVoice){
   return u;
 }
 function speak(text,opts){
-  if(!window.speechSynthesis)return;
+  if(!window.speechSynthesis||!cleanSpeak(text)){if(opts&&opts.onend)opts.onend();return}
   opts=opts||{};
   var token=++speakToken;
   speechSynthesis.cancel();
@@ -970,6 +993,7 @@ function speak(text,opts){
   var done=false;
   function finish(){if(!done&&token===speakToken){done=true;if(opts.onend)opts.onend()}}
   u.onend=finish;u.onerror=finish;
+  if(opts.onboundary)u.onboundary=opts.onboundary;
   speechSynthesis.speak(u);
 }
 function speakQueue(items,rateMul){
@@ -980,6 +1004,7 @@ function speakQueue(items,rateMul){
   function next(){
     if(token!==speakToken||i>=items.length)return;
     var item=typeof items[i]==="string"?{text:items[i],role:1}:items[i];
+    if(!cleanSpeak(item.text)){i++;next();return}
     var u=makeUtterance(item.text,item.role||1,rateMul,item.bodyVoice);
     var advanced=false;
     function advance(){
@@ -1004,10 +1029,10 @@ function playBodySentence(lesson,idx,rate,onend){
   var r=roleOf(sn.speaker);
   var au=$("audio");
   if(state.audioURL&&au&&isFinite(au.duration)&&au.duration>0){
-    var weights=lesson.sentences.map(function(x,i){var n=x.text.replace(/[\s，。！？!?、；：:「」『』（）()…—-]/g,"").length;var pause=5;if(i>0&&lesson.sentences[i-1].speaker!==x.speaker)pause+=3;return Math.max(4,n)+pause});
+    var weights=lesson.sentences.map(function(x){return Math.max(1,x.text.replace(/[\s，。！？!?、；：:「」『』（）()…—-]/g,"").length)});
     var total=weights.reduce(function(a,b){return a+b},0);
     var before=weights.slice(0,idx).reduce(function(a,b){return a+b},0);
-    var start=Math.max(0,au.duration*before/total-0.05), end=Math.min(au.duration,au.duration*(before+weights[idx])/total+0.35);
+    var start=Math.max(0,au.duration*before/total), end=Math.min(au.duration,au.duration*(before+weights[idx])/total);
     var token=++segmentToken;
     au.playbackRate=rate||parseFloat($("speed").value)||1;
     au.currentTime=start;
@@ -1224,28 +1249,33 @@ function render(lesson){
     b4.appendChild(el("p","hint","先聽問題，想好再按「顯示問題」。回答不要只說一個詞，把正文的句子完整說出來。"));
     b4.appendChild(qaBlock(lesson.textQ,"預期答句"));
   }
-  /* 時間軸：有音檔照音檔長度比例估每句每字；沒音檔照每分鐘字數估 */
-  var weights=unitCounts.map(function(n,i){
-    var pause=5;
-    if(i>0&&lesson.sentences[i-1].speaker!==lesson.sentences[i].speaker)pause+=3;
-    return n+pause;
-  });
-  var totalW=weights.reduce(function(a,b){return a+b},0)||1;
-  var starts=[],acc=0;
-  weights.forEach(function(w){starts.push(acc/totalW);acc+=w});
+  /* 卡拉OK同一時鐘，嚴格一分鐘幾字：
+     不加假停頓權重（以前每句多算5字停頓，字被壓縮、消失太快）。
+     有音檔：播放速度 = 目標字數／音檔原速字數；第N字在音檔的
+     N／總字數處消失，朗讀與消失同速，改滑桿即時同速。
+     沒音檔：朗讀速度照校準過的聲線原速換算，消失照同一字數時鐘，
+     並用 boundary 事件和每句實際時長即時校準，不讓字跑在聲音前面。 */
   var totalUnits=unitCounts.reduce(function(a,b){return a+b},0)||1;
+  var unitStarts=[],accU=0;
+  unitCounts.forEach(function(n){unitStarts.push(accU);accU+=n});
+  var starts=unitStarts.map(function(u){return u/totalUnits});
   function cpm(){return parseFloat(speedSlider.value)||150}
+  function ttsBaseCpm(){
+    var key=state.script+"-"+(state.v1||"")+"-"+(state.v2||"");
+    if(!state.ttsBase||state.ttsBaseKey!==key){state.ttsBase=150;state.ttsBaseKey=key}
+    return state.ttsBase;
+  }
   function shadowRate(){
     var au=$("audio");
     if(state.audioURL&&au&&isFinite(au.duration)&&au.duration>0){
       var native=totalUnits/(au.duration/60);
-      return Math.max(0.5,Math.min(1.5,cpm()/native));
+      return cpm()/native;
     }
-    return Math.max(0.5,Math.min(1.25,cpm()/170));
+    return cpm()/ttsBaseCpm();
   }
-  function updateCpm(){cpmLab.textContent=conv("每分鐘約 ")+cpm()+conv(" 字")}
+  function updateCpm(){cpmLab.textContent=conv("每分鐘 ")+cpm()+conv(" 字")}
   updateCpm();
-  var shadowTimer=null,shadowPlaying=false,ttsIdx=0,ttsStart=0;
+  var shadowTimer=null,shadowPlaying=false,ttsIdx=0,ttsStart=0,ttsBoundary=-1,ttsRateUsed=1;
   function paintLine(k,charIdx){
     var pk=paraOf[k],global=(sentOffset[k]||0)+charIdx;
     lineEls.forEach(function(line,i){
@@ -1261,18 +1291,23 @@ function render(lesson){
   function paintAudio(){
     var au=$("audio");
     if(!au||!isFinite(au.duration)||au.duration<=0)return;
-    var frac=au.currentTime/au.duration,k=0;
-    for(var i=0;i<starts.length;i++)if(frac>=starts[i])k=i;
-    var speechFrac=unitCounts[k]/totalW;
-    var within=speechFrac>0?(frac-starts[k])/speechFrac:1;
-    var charIdx=within>=1?unitCounts[k]:Math.max(0,Math.floor(within*unitCounts[k]));
+    /* 已播秒數 × 每秒字數 = 已消失字數，和播放速度用同一個 cpm */
+    var doneUnits=Math.min(totalUnits,au.currentTime/au.duration*totalUnits);
+    var k=0;
+    for(var i=0;i<unitStarts.length;i++)if(doneUnits>=unitStarts[i])k=i;
+    var charIdx=Math.min(unitCounts[k],Math.max(0,Math.floor(doneUnits-unitStarts[k])));
     state.shadowIdx=k;
     paintLine(k,charIdx);
   }
   function paintTTS(){
-    var est=unitCounts[ttsIdx]/(cpm()/60)*1000;
-    var elapsed=Date.now()-ttsStart;
-    var charIdx=Math.min(unitCounts[ttsIdx],Math.floor(elapsed/est*unitCounts[ttsIdx]));
+    var elapsed=(Date.now()-ttsStart)/1000;
+    var clockIdx=Math.floor(elapsed*cpm()/60);
+    var charIdx=clockIdx;
+    if(ttsBoundary>=0){
+      /* 聲音實際念到哪，字最多領先2字，不跑在聲音前面 */
+      charIdx=Math.max(ttsBoundary,Math.min(clockIdx,ttsBoundary+2));
+    }
+    charIdx=Math.min(unitCounts[ttsIdx],Math.max(0,charIdx));
     paintLine(ttsIdx,charIdx);
   }
   function setGo(){goBtn.textContent=conv(shadowPlaying?"⏸ 停止":"▶ 開始")}
@@ -1291,15 +1326,32 @@ function render(lesson){
       paintLine(lesson.sentences.length-1,unitCounts[lesson.sentences.length-1]);
       setGo();return;
     }
-    ttsIdx=idx;state.shadowIdx=idx;ttsStart=Date.now();
+    ttsIdx=idx;state.shadowIdx=idx;ttsStart=Date.now();ttsBoundary=-1;
+    ttsRateUsed=shadowRate();
     paintLine(idx,0);
     clearInterval(shadowTimer);shadowTimer=setInterval(paintTTS,50);
     var sn=lesson.sentences[idx];
-    speak(sn.text,{role:roleOf(sn.speaker),rateMul:shadowRate(),bodyVoice:true,onend:function(){
-      if(!shadowPlaying)return;
-      paintLine(idx,unitCounts[idx]);
-      setTimeout(function(){if(shadowPlaying)playTTSFrom(idx+1)},450);
-    }});
+    var spoken=cleanSpeak(sn.text);
+    speak(sn.text,{role:roleOf(sn.speaker),rateMul:ttsRateUsed,bodyVoice:true,
+      onboundary:function(e){
+        if(e&&typeof e.charIndex==="number"){
+          var before=spoken.slice(0,e.charIndex);
+          ttsBoundary=[...before.matchAll(UNIT_RE)].length;
+        }
+      },
+      onend:function(){
+        if(!shadowPlaying)return;
+        /* 用這句實際時長校準聲線原速，下一句朗讀速度更準確執行 cpm */
+        var dur=(Date.now()-ttsStart)/1000;
+        if(dur>0.8&&unitCounts[idx]>=4){
+          var measuredBase=(unitCounts[idx]/(dur/60))/ttsRateUsed;
+          if(measuredBase>60&&measuredBase<400){
+            state.ttsBase=ttsBaseCpm()*0.4+measuredBase*0.6;
+          }
+        }
+        paintLine(idx,unitCounts[idx]);
+        setTimeout(function(){if(shadowPlaying)playTTSFrom(idx+1)},120);
+      }});
   }
   function startShadow(fromIdx){
     var au=$("audio");
@@ -1337,7 +1389,13 @@ function render(lesson){
   speedSlider.oninput=function(){
     updateCpm();
     var au=$("audio");
-    if(state.audioURL&&au)au.playbackRate=shadowRate();
+    if(state.audioURL&&au&&isFinite(au.duration)&&au.duration>0){
+      au.playbackRate=shadowRate();
+      if(shadowPlaying)paintAudio();
+    }else if(shadowPlaying){
+      /* 沒音檔時朗讀速度不能中途改：重念這一句，朗讀與消失立刻同速 */
+      playTTSFrom(ttsIdx);
+    }
   };
   var g=lesson.grammar;
   if(g.point||g.questions.length){
@@ -1420,7 +1478,7 @@ function render(lesson){
 
   if(lesson.notes.length){
     var b7=el("div","box teacher-only");b7.appendChild(el("h3",null,"教師備註（上課前看）"));
-    lesson.notes.forEach(function(n){b7.appendChild(el("p","meta",n))});
+    lesson.notes.forEach(function(n){b7.appendChild(el("p","meta teacher-note",n))});
     body.appendChild(b7);
   }
 
