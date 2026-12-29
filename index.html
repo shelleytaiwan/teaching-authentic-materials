@@ -164,7 +164,7 @@ body.student .shadow-now:not(.showq){filter:blur(9px);user-select:none}
           <label for="e2" data-s="情感">情感</label><select id="e2"></select>
         </div>
       </div>
-      <p class="hint" data-s="正文真人声走步骤五 Gemini；下面统一成人女声，繁体美佳、简体婷婷。">正文真人聲走步驟五 Gemini；下面統一成人女聲，繁體美佳、簡體婷婷。</p>
+      <p class="hint" data-s="正文配音用 Gemini；问答生词繁体美佳、简体婷婷。">正文配音用 Gemini；問答生詞繁體美佳、簡體婷婷。</p>
     </div>
   </section>
 
@@ -208,8 +208,6 @@ body.student .shadow-now:not(.showq){filter:blur(9px);user-select:none}
       <textarea id="dubview" rows="8" readonly placeholder="先完成步驟四（或先看範例），這裡會自動出現配音稿。" data-sph="先完成步骤四（或先看范例），这里会自动出现配音稿。"></textarea>
       <div class="bar center" style="margin-top:12px">
         <button type="button" class="big" id="dub-gemini" data-s="正文配音（Gemini）">正文配音（Gemini）</button>
-        <button type="button" id="dub-copy" data-s="只复制正文稿">只複製正文稿</button>
-        <button type="button" id="dub-qa" data-s="问答生词配音（Gemini）">問答生詞配音（Gemini）</button>
       </div>
       <p class="msg" id="msg5" aria-live="polite"></p>
     </div>
@@ -1402,15 +1400,7 @@ function buildQADub(){
     conv("聲音："+v.label+"，情感「"+e+"」——"+v.desc+"；"+EMOTIONS[e].desc+"。"),""]
     .concat(items.map(function(t,i){return (i+1)+". "+t})).join("\n");
 }
-$("dub-qa").onclick=function(){
-  if(!state.lesson){setMsg("msg5","先完成步驟四，配音稿才會出現。");return}
-  window.open("https://gemini.google.com/share/073745eff47a","_blank");
-  copyText(buildQADub()).then(function(){
-    setMsg("msg5","問答生詞配音稿複製好了，貼到 Gemini 生成。逐題按鈕先用美佳／婷婷。");
-  },function(){setMsg("msg5","複製沒成功，請再按一次。")});
-};
 
-$("dub-copy").onclick=function(){dubGo(false)};
 
 /* 步驟六：上傳音檔，整合進教材播放 */
 function fmtTime(t){
