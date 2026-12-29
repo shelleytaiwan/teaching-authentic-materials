@@ -850,7 +850,14 @@ function voiceParams(role){
   var e=EMOTIONS[role===2?state.e2:state.e1];
   return{voice:v,emotion:e,rate:v.rate*e.rate,pitch:v.pitch*e.pitch,pause:e.pause};
 }
-function roleOf(speaker){return (speaker&&state.speakerRole[speaker])||1}
+function roleOf(speaker){
+  if(speaker&&state.speakerRole[speaker])return state.speakerRole[speaker];
+  if(!speaker||/^(旁白|角色\s*[12])$/.test(speaker)){
+    if(VOICES[state.v1]&&VOICES[state.v1].gender==="m")return 1;
+    if(VOICES[state.v2]&&VOICES[state.v2].gender==="m")return 2;
+  }
+  return 1;
+}
 var speakToken=0;
 function pickBodyVoice(role){
   var sel=VOICES[role===2?state.v2:state.v1];
