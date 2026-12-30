@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>真實語料轉課件</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#EFE9DF;--card:#F8F4EC;--ink:#2B1D1A;--muted:#8C7B70;--line:#D6CCBD;--hl:#9A3F22;--ok:#3E6B35;--no:#A33327}
 *{box-sizing:border-box}
@@ -46,7 +46,7 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%;min-height:42px}
 .q .ans{display:none;color:var(--muted);font-size:16px;border-left:3px solid var(--line);padding-left:12px;margin:6px 0 0}
 .q.show .ans{display:block}
 .spk{padding:2px 10px;min-height:36px;font-size:15px;margin-left:8px;vertical-align:middle}
-.text{font-family:"KaiTi","DFKai-SB","BiauKai","Noto Serif TC",serif;font-size:clamp(24px,2.6vw,32px);line-height:2}
+.text{font-family:"DFKai-SB","BiauKai","KaiTi","Noto Serif TC",serif;font-size:clamp(24px,2.6vw,32px);line-height:2}
 .text p{margin:0 0 .7em}
 .sent{cursor:pointer;border-bottom:1px dotted var(--line)}
 .sent:hover{background:#F0E2C8}
@@ -114,7 +114,35 @@ body.student .ans,body.student .err,body.student .teacher-only{display:none!impo
 .teacher-only{font-size:14.5px;line-height:1.65;color:var(--muted)}
 .teacher-note{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 4px}
 .qtext{display:inline}
-@media print{body{background:#fff}.noprint,button,select,.toolbar,.flow{display:none!important}.box{border-color:#bbb;background:#fff;break-inside:avoid}.hidden-text{filter:none!important}.qtext,.opts,.fillwrap{display:block!important}body.teacher .q .ans{display:block}body.student .ans,body.student .err,body.student .teacher-only{display:none!important}.w{max-width:none;padding:10px}}
+/* 簡體全頁統一用簡體字體，不讓繁體／楷體缺字亂跳（節、熱等字） */
+html[lang="zh-Hans"] body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+html[lang="zh-Hans"] h1,html[lang="zh-Hans"] h2,html[lang="zh-Hans"] h3,html[lang="zh-Hans"] .box h4,html[lang="zh-Hans"] .score,html[lang="zh-Hans"] .typebar b{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+html[lang="zh-Hans"] .text,html[lang="zh-Hans"] .stage .line{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+html[lang="zh-Hans"] .stage .spk-name{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+/* 學生 PDF：專用乾淨教科書版，螢幕上不顯示 */
+#printbook{display:none}
+@page{size:A4;margin:14mm 15mm}
+@media print{
+  body{background:#fff;padding:0}
+  body>*:not(#printbook){display:none!important}
+  #printbook{display:block!important;color:#111;font-size:11.5pt;line-height:1.6}
+  #printbook h1{font-size:20pt;letter-spacing:.08em;margin:0 0 4mm;text-align:center}
+  #printbook h2{font-size:13pt;text-align:left;letter-spacing:.04em;margin:6mm 0 2mm;padding-bottom:1mm;border-bottom:1px solid #999;break-after:avoid}
+  #printbook p{margin:0 0 1.6mm}
+  #printbook .pb-src{font-size:9.5pt;color:#555;text-align:center;word-break:break-all;margin-bottom:4mm}
+  #printbook .pb-img{display:block;max-width:100%;max-height:62mm;object-fit:contain;margin:0 auto 3mm}
+  #printbook .pb-body{font-family:"DFKai-SB","BiauKai","KaiTi","Noto Serif TC",serif;font-size:13pt;line-height:1.75}
+  html[lang="zh-Hans"] #printbook .pb-body{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+  #printbook .pb-body p{margin:0 0 2.4mm;text-indent:2em}
+  #printbook .pb-body p.pb-talk{text-indent:0}
+  #printbook .pb-vocab{margin:0 0 3mm;break-inside:avoid}
+  #printbook .pb-vocab .w{font-weight:700;font-size:12.5pt}
+  #printbook .pb-vocab .rest{color:#444}
+  #printbook .pb-ex{margin-left:6mm}
+  #printbook .pb-q{margin:0 0 2mm}
+  #printbook .pb-opts{margin:0 0 2.4mm 6mm}
+  #printbook .pb-minor{margin-top:2mm}
+}
 </style>
 </head>
 <body>
@@ -244,7 +272,22 @@ body.student .ans,body.student .err,body.student .teacher-only{display:none!impo
       <button type="button" id="script-toggle">切簡體</button>
       <button type="button" id="share-student">複製學生連結</button>
       <button type="button" id="share-teacher">複製教師連結</button>
-      <button type="button" id="pdf">下載 PDF</button>
+      <button type="button" id="pdf">下載學生 PDF</button>
+    </div>
+    <div class="toolbar noprint teacher-only" id="archivebar">
+      <button type="button" id="save-html">保存 HTML</button>
+      <button type="button" id="save-json">教師歸檔 JSON</button>
+      <button type="button" id="load-json">匯入歸檔</button>
+      <input type="file" id="jsonfile" accept="application/json,.json" hidden>
+      <label><span id="level-lab">換等級</span>
+        <select id="level-change" aria-label="換等級">
+          <option value="入門">入門級</option>
+          <option value="基礎">基礎級</option>
+          <option value="進階">進階級</option>
+          <option value="高階">高階級</option>
+          <option value="流利">流利級</option>
+        </select>
+      </label>
     </div>
     <p class="msg noprint" id="msgshare" aria-live="polite" style="text-align:center"></p>
     <div class="box noprint" id="playerbox" hidden>
@@ -265,17 +308,14 @@ body.student .ans,body.student .err,body.student .teacher-only{display:none!impo
       <audio id="audio" preload="metadata"></audio>
     </div>
     <div id="lbody"></div>
-    <div class="bar center noprint" style="margin-top:26px">
-      <button type="button" id="dl" data-s="下载这一课（HTML，有音档会一起包进去）">下載這一課（HTML，有音檔會一起包進去）</button>
-      <button type="button" id="stopall" data-s="停止朗读">停止朗讀</button>
-    </div>
-    <p class="msg" id="msg4" aria-live="polite" style="text-align:center"></p>
   </section>
 </main>
 <footer>Shelleytaiwan 製作 · 2027 · 請勿商用</footer>
+<section id="printbook" aria-hidden="true"></section>
 
 <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -313,7 +353,7 @@ var CONV=[["跟著聲音念，念到的字會變紅。點哪一句，就從哪�
 ["教師備註（上課前看）","教师备注（上课前看）"],["備用機器朗讀","备用机器朗读"],["男生聲不佳","男生声不佳"],
 ["建議用 Gemini 真人聲","建议用 Gemini 真人声"],["播放音檔（遮字聽）","播放音档（遮字听）"],["暫停音檔","暂停音档"],
 ["聽力測驗","听力测验"],["語法操練","语法操练"],["預期答句","预期答句"],["參考答案","参考答案"],["偏誤預警","偏误预警"],
-["教師看","教师看"],["課後任務","课后任务"],["平行話題","平行话题"],["大問題","大问题"],["聽問題","听问题"],["顯示問題","显示问题"],["收起問題","收起问题"],["顯示選項","显示选项"],["教師模式","教师模式"],["學生模式","学生模式"],["切簡體","切简体"],["切繁體","切繁体"],["複製學生連結","复制学生链接"],["複製教師連結","复制教师链接"],["下載 PDF","下载 PDF"],["顯示句子","显示句子"],["收起句子","收起句子"],["兩句例句，一個提問","两句例句，一个提问"],["答案","答案"],
+["教師看","教师看"],["課後任務","课后任务"],["平行話題","平行话题"],["大問題","大问题"],["聽問題","听问题"],["顯示問題","显示问题"],["收起問題","收起问题"],["顯示選項","显示选项"],["教師模式","教师模式"],["學生模式","学生模式"],["切簡體","切简体"],["切繁體","切繁体"],["複製學生連結","复制学生链接"],["複製教師連結","复制教师链接"],["下載學生 PDF","下载学生 PDF"],["下載 PDF","下载 PDF"],["原文鏈接","原文链接"],["保存 HTML","保存 HTML"],["教師歸檔 JSON","教师归档 JSON"],["教師歸檔 JSON（有更新未保存）","教师归档 JSON（有更新未保存）"],["匯入歸檔","导入归档"],["換等級","换等级"],["入門級","入门级"],["基礎級","基础级"],["進階級","进阶级"],["高階級","高阶级"],["流利級","流利级"],["看圖聊","看图聊"],["生詞","生词"],["課文","课文"],["語法練習","语法练习"],["討論","讨论"],["作業","作业"],["次重點詞","次重点词"],["例句","例句"],["已整合音檔","已整合音档"],["分享連結會帶原音檔","分享链接会带原音档"],["正在把原音檔壓小包進分享連結","正在把原音档压小包进分享链接"],["顯示句子","显示句子"],["收起句子","收起句子"],["兩句例句，一個提問","两句例句，一个提问"],["答案","答案"],
 ["聽正文","听正文"],["偷看一下","偷看一下"],["蓋起來","盖起来"],["慢一點","慢一点"],["快一點","快一点"],
 ["上一句","上一句"],["下一句","下一句"],["自動下一句","自动下一句"],["留時間跟讀","留时间跟读"],
 ["這一課沒有","这一课没有"],["看圖聊問題","看图聊问题"],["討論問題","讨论问题"],["聽這一句","听这一句"],
@@ -331,7 +371,7 @@ function conv(t){if(state.script!=="sc"||typeof t!=="string")return t;CONV.forEa
 function setMsg(id,t){$(id).textContent=conv(t)}
 var state={script:"tc",level:"進階",learning:"正在學",type:"",imgURL:"",lesson:null,shadowIdx:0,shadowAuto:false,
   v1:"Kore",e1:"溫暖親切",v2:"Charon",e2:"溫暖親切",speakerRole:{},roleName:{},
-  audioURL:"",audioName:"",audioFile:null,mode:"teacher",raw:"",rawScript:"tc",imgData:""};
+  audioURL:"",audioName:"",audioFile:null,audioData:"",audioToken:0,audioPromise:null,archiveDirty:false,mode:"teacher",raw:"",rawScript:"tc",imgData:""};
 
 function pick(barId,key){
   $(barId).addEventListener("click",function(e){
@@ -588,16 +628,16 @@ function extractLessonText(raw){
 
 /* 教師標記（課文問／他人問／可用…／分兩次問／形式隱藏等）只給老師看：
    顯示時拿掉，朗讀時更不能念。括號裡的字一律不配音。 */
-var TEACHER_LABEL_RE=/^(課文問|他人問|自己問|假設問|成段表達|取捨|社會議題|自己的經驗|在你的國家|課文人物情境|形式隱藏|分兩次問|可用.*|句框.*)$/;
+var TEACHER_LABEL_RE=/^(課文問|课文问|他人問|他人问|自己問|自己问|假設問|假设问|成段表達|成段表达|取捨|取舍|社會議題|社会议题|自己的經驗|自己的经验|在你的國家|在你的国家|課文人物情境|课文人物情境|形式隱藏|形式隐藏|分兩次問|分两次问|可用.*|句框.*)([、,，].*)?$/;
 function cleanQuestion(q){
   q=String(q||"").trim();
   var yourCountry=/你的國家|你的国家/.test(q);
   q=q.replace(/^[（(]([^）)]{1,40})[）)]\s*/g,function(m,inner){
     inner=inner.trim();
-    return (TEACHER_LABEL_RE.test(inner)||/^(課文問|他人問|自己問|假設問|成段表達|取捨|自己的經驗|在你的國家|課文人物情境)/.test(inner))?"":m;
+    return TEACHER_LABEL_RE.test(inner)?"":m;
   });
-  q=q.replace(/[（(](?:分兩次問|形式隱藏|可用[^）)]*|句框[^）)]*)[）)]/g,"");
-  q=q.replace(/^(?:課文問|他人問|自己問|假設問)\s*[:：]\s*/,"");
+  q=q.replace(/[（(](?:分兩次問|分两次问|形式隱藏|形式隐藏|可用[^）)]*|句框[^）)]*)[）)]/g,"");
+  q=q.replace(/^(?:課文問|课文问|他人問|他人问|自己問|自己问|假設問|假设问)\s*[:：]\s*/,"");
   /* 「在你的國家」就不要預設在日本 */
   if(yourCountry)q=q.replace(/在日本[，,]?\s*/g,"");
   return q.replace(/\s{2,}/g," ").trim();
@@ -993,7 +1033,6 @@ function speakQueue(items,rateMul){
   }
   next();
 }
-$("stopall").onclick=function(){if(state.shadowStop)state.shadowStop();speakToken++;segmentToken++;if(window.speechSynthesis)speechSynthesis.cancel();var au=$("audio");if(au)au.pause()};
 
 var segmentToken=0;
 /* KTV 同步：只算「有聲音」的時間。開頭空白、句間停頓、尾巴空白
@@ -1519,7 +1558,7 @@ function render(lesson){
 
   body.querySelectorAll("h3,.hint").forEach(function(e){e.textContent=conv(e.textContent)});
   body.querySelectorAll("button").forEach(function(b){if(!b.children.length)b.textContent=conv(b.textContent)});
-  refreshAudioUI();updateDub();
+  refreshAudioUI();updateDub();saveLocalArchive();
 }
 
 $("make").onclick=function(){
@@ -1604,7 +1643,9 @@ function refreshAudioUI(){
   var au=$("audio");
   $("playerbox").hidden=!state.audioURL;
   $("fname").textContent=state.audioName||"";
-  $("audioinfo").textContent=state.audioURL?conv("已整合音檔：")+state.audioName:"";
+  $("audioinfo").textContent=state.audioURL
+    ?conv("已整合音檔：")+state.audioName+conv(state.audioData?"（分享連結會帶原音檔）":"（正在把原音檔壓小包進分享連結…）")
+    :"";
   $("audioremove").hidden=!state.audioURL;
   $("playbtn").textContent=conv(au&&!au.paused&&!au.ended?"⏸ 暫停":"▶ 播放");
   var lp=$("listenplay"),bh=$("backuphint");
@@ -1626,10 +1667,12 @@ function setAudio(file){
   if(!/^audio\//.test(file.type)&&!/\.(mp3|wav|m4a|ogg|aac)$/i.test(file.name)){
     setMsg("msg6","這不是音檔，請選 mp3／wav／m4a。");return;
   }
-  if(state.audioURL)URL.revokeObjectURL(state.audioURL);
+  if(state.audioURL&&state.audioURL.indexOf("blob:")===0)URL.revokeObjectURL(state.audioURL);
   state.audioFile=file;
   state.audioName=file.name;
+  state.audioData="";
   state.audioURL=URL.createObjectURL(file);
+  compressAudioForShare(file,++state.audioToken).catch(function(){});
   var au=$("audio");au.src=state.audioURL;au.load();
   analyzeAudio(file);
   refreshAudioUI();
@@ -1656,8 +1699,9 @@ drop.addEventListener("drop",function(e){
 $("audiofile").addEventListener("change",function(){setAudio(this.files[0]);this.value=""});
 $("audioremove").onclick=function(){
   var au=$("audio");au.pause();au.removeAttribute("src");au.load();
-  if(state.audioURL)URL.revokeObjectURL(state.audioURL);
-  state.audioURL="";state.audioName="";state.audioFile=null;state.audioSegs=null;
+  if(state.audioURL&&state.audioURL.indexOf("blob:")===0)URL.revokeObjectURL(state.audioURL);
+  state.audioToken++;
+  state.audioURL="";state.audioName="";state.audioFile=null;state.audioData="";state.audioPromise=null;state.audioSegs=null;
   refreshAudioUI();
   setMsg("msg6","音檔移除了，可以重新上傳。");
 };
@@ -1675,92 +1719,276 @@ $("speed").addEventListener("change",function(){$("audio").playbackRate=parseFlo
   $("audio").addEventListener(ev,refreshAudioUI);
 });
 
-/* 下載這一課：課文＋（有音檔、圖片就一起包進去） */
-function fileToDataURL(file){
-  return new Promise(function(res){
-    if(!file){res("");return}
+/* 分享連結帶原音檔：WAV 太大，先在瀏覽器壓成 16kHz 單聲道 24kbps MP3，
+   再包進連結。學生打開連結，課文還是老師選的那個聲音（男生就還是男生），
+   不會變回機器女聲。音檔沒包好之前不複製連結，不默默給沒聲音的連結。 */
+function blobToDataURL(blob){
+  return new Promise(function(res,rej){
     var r=new FileReader();
     r.onload=function(){res(r.result)};
-    r.onerror=function(){res("")};
-    r.readAsDataURL(file);
+    r.onerror=rej;
+    r.readAsDataURL(blob);
   });
 }
-$("dl").onclick=function(){
-  if(!state.lesson)return;
-  var L=state.lesson;
-  var imgP=state.imgURL
-    ?fetch(state.imgURL).then(function(r){return r.blob()}).then(fileToDataURL).catch(function(){return ""})
-    :Promise.resolve("");
-  Promise.all([fileToDataURL(state.audioFile),imgP]).then(function(res){
-    var audioData=res[0],imgData=res[1];
-    function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-    var short=state.type==="短文"||state.type==="長文"||!state.roleName[2];
-    var h="<!DOCTYPE html><html lang=\""+(state.script==="sc"?"zh-Hans":"zh-Hant")+"\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"+esc(L.title)+"<\/title>"
-      +"<style>body{background:#EFE9DF;color:#2B1D1A;font-family:'Noto Sans TC','PingFang TC',sans-serif;line-height:1.9;width:min(92vw,1200px);margin:0 auto;padding:36px 20px;font-size:19px}"
-      +"h1,h2{font-family:'Noto Serif TC',serif;text-align:center}h3{font-family:'Noto Serif TC',serif}.box{background:#F8F4EC;border:1px solid #D6CCBD;padding:18px 22px;margin:14px 0}"
-      +".text{font-family:KaiTi,'DFKai-SB',serif;font-size:28px;line-height:2}.meta,small{color:#8C7B70}.err{color:#A33327;font-size:15px}"
-      +"img{max-width:100%;display:block;margin:0 auto 14px}audio{width:100%}footer{text-align:center;color:#8C7B70;font-size:12px}<\/style><\/head><body>"
-      +"<h1>"+esc(L.title)+"<\/h1>"
-      +"<p style=\"text-align:center;color:#8C7B70\">TOCFL "+esc(state.level)+"級（"+esc(LEVELS[state.level].tbcl)+"，"+esc(state.learning)+"） · "+esc(state.type||"")+"<\/p>";
-    if(L.source)h+="<p style=\"text-align:center;color:#8C7B70\">來源："+esc(L.source)+"<\/p>";
-    if(audioData)h+="<div class=\"box\"><h2>聽課文（Gemini 真人聲）<\/h2><audio controls src=\""+audioData+"\"><\/audio><\/div>";
-    function qa(title,items){
-      if(!items.length)return "";
-      return "<div class=\"box\"><h2>"+title+"<\/h2>"+items.map(function(it,i){
-        return "<p>"+(i+1)+". "+esc(it.q)+(it.a?"<br><small>預期答句："+esc(it.a)+"<\/small>":"")+"<\/p>"}).join("")+"<\/div>";
+function compressAudioForShare(file,token){
+  var job=(async function(){
+    if(!file)return "";
+    if(file.size<300000&&/mp3|mpeg/i.test(file.type+" "+file.name)){
+      return await blobToDataURL(file);
     }
-    if(L.warm.length||imgData){
-      h+="<div class=\"box\"><h2>一、看圖聊與生詞情境引出<\/h2>";
-      if(imgData)h+="<img src=\""+imgData+"\" alt=\"這一課的圖片\">";
-      h+=L.warm.map(function(it,i){
-        return "<p>"+(i+1)+". "+esc(it.q)+(it.a?"<br><small>參考答案："+esc(it.a)+"<\/small>":"")+"<\/p>"}).join("");
-      h+="<\/div>";
+    if(!window.lamejs||!window.AudioContext&&!window.webkitAudioContext)throw new Error("no encoder");
+    var AC=window.AudioContext||window.webkitAudioContext;
+    var ctx=new AC();
+    var ab=await ctx.decodeAudioData(await file.arrayBuffer());
+    if(ctx.close)ctx.close();
+    var rate=16000;
+    var off=new OfflineAudioContext(1,Math.max(1,Math.ceil(ab.duration*rate)),rate);
+    var src=off.createBufferSource();src.buffer=ab;src.connect(off.destination);src.start();
+    var rendered=await off.startRendering();
+    var ch=rendered.getChannelData(0);
+    var samples=new Int16Array(ch.length);
+    for(var i=0;i<ch.length;i++){
+      var v=Math.max(-1,Math.min(1,ch[i]));
+      samples[i]=v<0?v*32768:v*32767;
     }
-    if(L.focus.length||L.minor.length){
-      h+="<div class=\"box\"><h2>生詞：兩句例句，一個提問<\/h2>";
-      L.focus.forEach(function(v){
-        h+="<h3>"+esc(v.w)+"<\/h3><p class=\"meta\">"+esc(v.rest)+"<\/p>";
-        if(v.demo)v.demo.split(/[／/]/).slice(0,2).forEach(function(sent){h+="<p>"+esc(sent)+"<\/p>"});
-        h+=v.questions.slice(0,1).map(function(it,i){return "<p>"+(i+1)+". "+esc(it.q)+(it.a?"<br><small>預期答句："+esc(it.a)+"<\/small>":"")+"<\/p>"}).join("");
-        if(v.err)h+="<p class=\"err\">偏誤預警："+esc(v.err)+"<\/p>";
-      });
-      if(L.minor.length)h+="<p>次重點詞："+L.minor.map(function(v){return esc(v.w)+"（"+esc(v.rest)+"）"}).join("　")+"<\/p>";
-      h+="<\/div>";
+    var enc=new lamejs.Mp3Encoder(1,rate,24);
+    var parts=[];
+    for(var j=0;j<samples.length;j+=1152){
+      var buf=enc.encodeBuffer(samples.subarray(j,j+1152));
+      if(buf.length)parts.push(new Uint8Array(buf));
     }
-    if(L.listen.q)h+="<div class=\"box\"><h2>二、先聽（先不要看字）<\/h2><p>大問題："+esc(L.listen.q)+(L.listen.a?"<br><small>預期答句："+esc(L.listen.a)+"<\/small>":"")+"<\/p><\/div>";
-    h+="<div class=\"box\"><h2>三、跟讀<\/h2><div class=\"text\">"+L.body.split(/\n+/).map(function(p){return "<p>"+esc(p)+"<\/p>"}).join("")+"<\/div><\/div>";
-    h+=qa("課文提問（用完整句回答）",L.textQ);
-    var g=L.grammar;
-    if(g.point||g.questions.length){
-      h+="<div class=\"box\"><h2>語法操練："+esc(g.point)+"<\/h2>";
-      if(g.func)h+="<p>功能："+esc(g.func)+"<\/p>";
-      if(g.structure)h+="<p>結構："+esc(g.structure)+"<\/p>";
-      if(g.intro)h+="<p>導入："+esc(g.intro)+"<\/p>";
-      if(g.drill)h+="<p>操練："+esc(g.drill)+"<\/p>";
-      h+=g.questions.map(function(it,i){return "<p>"+(i+1)+". "+esc(it.q)+(it.a?"<br><small>預期答句："+esc(it.a)+"<\/small>":"")+"<\/p>"}).join("");
-      if(g.err)h+="<p class=\"err\">偏誤預警："+esc(g.err)+"<\/p>";
-      h+="<\/div>";
-    }
-    if(L.quiz.length)h+="<div class=\"box\"><h2>四、聽力測驗<\/h2>"+L.quiz.map(function(q,i){
-      return "<p>"+(i+1)+". "+esc(q.q)+"<br>"+q.opts.map(function(o){return o.k+". "+esc(o.t)}).join("<br>")+"<br><small>答案："+q.answer+"<\/small><\/p>"}).join("")+"<\/div>";
-    var par=L.parallel;
-    if(par.questions.length||par.frame){
-      h+="<div class=\"box\"><h2>五、平行話題討論（說自己的事）<\/h2>";
-      if(par.frame)h+="<p>骨架："+esc(par.frame)+"<\/p>";
-      if(par.topic)h+="<p>平行話題："+esc(par.topic)+"<\/p>";
-      h+=par.questions.map(function(it,i){return "<p>"+(i+1)+". "+esc(it.q)+(it.a?"<br><small>預期答句："+esc(it.a)+"<\/small>":"")+"<\/p>"}).join("");
-      if(par.task)h+="<p>課後任務："+esc(par.task)+"<\/p>";
-      h+="<\/div>";
-    }
-    if(L.notes.length)h+="<div class=\"box\"><h2>教師備註（上課前看）<\/h2>"+L.notes.map(function(n){return "<p class=\"meta\">"+esc(n)+"<\/p>"}).join("")+"<\/div>";
-    h+="<footer>Shelleytaiwan 製作 · 2027 · 請勿商用<\/footer><\/body><\/html>";
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(new Blob([h],{type:"text/html"}));
-    a.download=L.title+".html";a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-    setMsg("msg4",audioData?"下載好了，音檔已包進這一課的 HTML。":"下載好了（這一課還沒有音檔，音檔拖回來後再下載就會包進去）。");
+    var tail=enc.flush();
+    if(tail.length)parts.push(new Uint8Array(tail));
+    return await blobToDataURL(new Blob(parts,{type:"audio/mpeg"}));
+  })();
+  state.audioPromise=job.then(function(data){
+    if(token===state.audioToken){state.audioData=data;refreshAudioUI();saveLocalArchive()}
+    return data;
+  },function(err){
+    if(token===state.audioToken){state.audioData="";refreshAudioUI()}
+    throw err;
   });
+  return state.audioPromise;
+}
+
+
+/* 學生 PDF（教科書版）：只印原文鏈接、圖、課文、生詞、各種問答、作業。
+   教師指示、骨架、預期答句、答案、教師備註、先聽、跟讀、怎麼做課件，全部不印。
+   問答裡的括號指示（課文人物情境、在你的國家、分兩次問…）一律拿掉。 */
+function pbClean(t){
+  return String(t||"")
+    .replace(/[（(][^）)]*[）)]/g,"")
+    .replace(/【[^】]*】/g,"")
+    .replace(/\s{2,}/g," ")
+    .replace(/\s+([，。！？；：、])/g,"$1")
+    .trim();
+}
+function pbRest(t){
+  return String(t||"").split(/[\s　]+/).filter(function(x){
+    return x&&!/TBCL|TOCFL|未分級|未分级/.test(x);
+  }).join("　");
+}
+function buildPrintBook(){
+  var L=state.lesson;if(!L)return;
+  var root=$("printbook");root.innerHTML="";
+  var nums=["一","二","三","四","五","六","七","八","九"];
+  var sec=0;
+  function heading(name){
+    sec++;
+    root.appendChild(el("h2",null,conv(nums[sec-1]+"、"+name)));
+  }
+  function questions(items){
+    items.forEach(function(it,i){
+      var q=pbClean(it.q);
+      if(q)root.appendChild(el("p","pb-q",(i+1)+". "+q));
+    });
+  }
+  root.appendChild(el("h1",null,L.title));
+  var src=L.source||"";
+  var um=src.match(/https?:\/\/\S+/);
+  if(um)root.appendChild(el("p","pb-src",conv("原文鏈接：")+um[0]));
+  else if(src)root.appendChild(el("p","pb-src",pbClean(src)));
+
+  if(state.imgURL||L.warm.length){
+    heading("看圖聊");
+    if(state.imgURL){
+      var im=el("img","pb-img");im.src=state.imgURL;im.alt="";root.appendChild(im);
+    }
+    questions(L.warm);
+  }
+  if(L.focus.length||L.minor.length){
+    heading("生詞");
+    L.focus.forEach(function(v){
+      var d=el("div","pb-vocab");
+      var head=el("p");
+      head.appendChild(el("span","w",v.w));
+      if(pbRest(v.rest))head.appendChild(el("span","rest","　"+pbRest(v.rest)));
+      d.appendChild(head);
+      v.demo.split(/[／/]/).filter(Boolean).slice(0,2).forEach(function(sent,i){
+        d.appendChild(el("p","pb-ex",conv("例句")+(i+1)+"："+sent.trim()));
+      });
+      v.questions.slice(0,1).forEach(function(q){
+        var t=pbClean(q.q);
+        if(t)d.appendChild(el("p","pb-ex",conv("提問：")+t));
+      });
+      root.appendChild(d);
+    });
+    if(L.minor.length){
+      root.appendChild(el("p","pb-minor",conv("次重點詞：")+L.minor.map(function(v){
+        return v.w+(pbRest(v.rest)?"（"+pbRest(v.rest)+"）":"");
+      }).join("　")));
+    }
+  }
+  heading("課文");
+  var body=el("div","pb-body");
+  var curPara=-1,para=null;
+  L.sentences.forEach(function(sn,idx){
+    if(sn.para!==curPara){
+      curPara=sn.para;
+      para=el("p",sn.speaker&&!/^(旁白|角色\s*[12])$/.test(sn.speaker)?"pb-talk":null);
+      if(sn.speaker&&!/^(旁白|角色\s*[12])$/.test(sn.speaker))
+        para.appendChild(el("b",null,sn.speaker+"："));
+      body.appendChild(para);
+    }
+    para.appendChild(document.createTextNode(sn.text));
+  });
+  root.appendChild(body);
+
+  if(L.textQ.length){heading("課文提問");questions(L.textQ)}
+  if(L.grammar&&(L.grammar.point||L.grammar.questions.length)){
+    heading("語法練習"+(L.grammar.point?"："+pbClean(L.grammar.point):""));
+    questions(L.grammar.questions);
+  }
+  if(L.quiz.length){
+    heading("聽力測驗");
+    L.quiz.forEach(function(q,i){
+      var t=pbClean(q.q);
+      root.appendChild(el("p","pb-q",(i+1)+". "+t));
+      if(q.opts.length>=2){
+        root.appendChild(el("p","pb-opts",q.opts.map(function(o){return o.k+". "+o.t}).join("　　")));
+      }else if(!/_{2,}|＿＿/.test(t)){
+        root.appendChild(el("p","pb-opts","＿＿＿＿＿＿＿＿"));
+      }
+    });
+  }
+  if(L.parallel&&L.parallel.questions.length){
+    heading("討論");
+    questions(L.parallel.questions);
+  }
+  if(L.parallel&&L.parallel.task){
+    heading("作業");
+    root.appendChild(el("p",null,pbClean(L.parallel.task)));
+  }
+}
+
+
+/* 保存／教師歸檔：HTML 是可互動的整課（含原音檔），
+   JSON 是老師自己的歸檔，之後匯入可原樣還原再改、再分享、再換等級。 */
+function downloadBlob(blob,name){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+async function ensureAudioPacked(){
+  if(state.audioFile&&!state.audioData){
+    setMsg("msgshare","正在把原音檔壓小包進去，等一下…");
+    await (state.audioPromise||compressAudioForShare(state.audioFile,++state.audioToken));
+  }
+}
+function archiveData(){
+  return {
+    kind:"shelleytaiwan-lesson-archive",version:1,archiveVersion:2,
+    tool:"teaching-authentic-materials",
+    savedAt:new Date().toISOString(),
+    title:state.lesson?state.lesson.title:"",
+    raw:state.raw,rawScript:state.rawScript,script:state.script,
+    level:state.level,learning:state.learning,type:state.type,
+    v1:state.v1,e1:state.e1,v2:state.v2,e2:state.e2,
+    imgData:state.imgData||"",audioData:state.audioData||"",audioName:state.audioName||""
+  };
+}
+var LOCAL_ARCHIVE_KEY="shelleytaiwan-last-lesson-archive";
+function saveLocalArchive(){
+  if(!state.raw||!state.lesson)return;
+  try{localStorage.setItem(LOCAL_ARCHIVE_KEY,JSON.stringify(archiveData()))}catch(e){}
+}
+function restoreArchive(d){
+  if(d&&!d.raw&&(d.lesson&&d.lesson.raw))d=d.lesson;
+  if(d&&!d.raw&&(d.data&&d.data.raw))d=d.data;
+  if(!d||!d.raw)throw new Error("bad archive");
+  state.raw=d.raw;state.rawScript=d.rawScript||"tc";
+  state.level=d.level||state.level;state.learning=d.learning||state.learning;
+  state.type=d.type||"";state.v1=d.v1||state.v1;state.e1=d.e1||state.e1;
+  state.v2=d.v2||state.v2;state.e2=d.e2||state.e2;
+  state.imgData=d.imgData||"";state.imgURL=state.imgData;showImgPrev();
+  state.audioData=d.audioData||"";state.audioName=d.audioName||"";
+  state.audioFile=null;state.audioPromise=null;state.audioToken++;
+  state.audioURL=state.audioData;
+  var au=$("audio");
+  if(state.audioURL){au.src=state.audioURL;au.load();
+    fetch(state.audioData).then(function(r){return r.blob()}).then(function(b){analyzeAudio(b)}).catch(function(){});
+  }else{au.removeAttribute("src");au.load()}
+  setBar("levelbar",state.level);setBar("learningbar",state.learning);setBar("typebar",state.type);
+  $("back").value=d.raw;
+  document.querySelectorAll("section.noprint").forEach(function(x){x.style.display=""});
+  var flow=document.querySelector(".flow");if(flow)flow.style.display="";
+  setMode("teacher");
+  applyLessonScript(d.script||d.rawScript||"tc");
+  state.archiveDirty=false;
+  refreshPrompt();refreshAudioUI();updateToolbar();
+}
+$("save-json").onclick=async function(){
+  if(!state.lesson||!state.raw){setMsg("msgshare","先排成一課，再歸檔。");return}
+  try{await ensureAudioPacked()}catch(e){}
+  var name=(state.lesson.title||"課件")+"-教師歸檔.json";
+  downloadBlob(new Blob([JSON.stringify(archiveData(),null,2)],{type:"application/json"}),name);
+  state.archiveDirty=false;updateToolbar();
+  setMsg("msgshare","教師歸檔 JSON 下載好了。未來更新都用這份歸檔：匯入就能原樣還原，換等級也以歸檔裡的等級為準。");
 };
+$("save-html").onclick=async function(){
+  if(!state.lesson||!state.raw){setMsg("msgshare","先排成一課，再保存 HTML。");return}
+  try{await ensureAudioPacked()}catch(e){
+    setMsg("msgshare","原音檔包不進去，先不保存，免得保存下來的課變機器聲。");
+    return;
+  }
+  var hash=shareURL(state.mode).split("#")[1]||"";
+  var clone=document.documentElement.cloneNode(true);
+  ["lbody","printbook"].forEach(function(id){
+    var n=clone.querySelector("#"+id);if(n)n.innerHTML="";
+  });
+  var au=clone.querySelector("#audio");if(au)au.removeAttribute("src");
+  var ip=clone.querySelector("#imgprev");if(ip)ip.innerHTML="";
+  clone.querySelectorAll("textarea").forEach(function(t){t.textContent=""});
+  var boot=document.createElement("script");
+  boot.textContent="if(!location.hash)location.hash="+JSON.stringify("#"+hash)+";";
+  var firstScript=clone.querySelector("body script");
+  if(firstScript)firstScript.parentNode.insertBefore(boot,firstScript);
+  else clone.querySelector("body").appendChild(boot);
+  var html="<!DOCTYPE html>\n"+clone.outerHTML;
+  downloadBlob(new Blob([html],{type:"text/html"}),(state.lesson.title||"課件")+".html");
+  setMsg("msgshare","HTML 保存好了，打開就是這一課，播放、跟讀、問答都能用，課文還是原來的聲音。");
+};
+$("load-json").onclick=function(){$("jsonfile").click()};
+$("jsonfile").addEventListener("change",function(){
+  var file=this.files[0];this.value="";
+  if(!file)return;
+  file.text().then(function(text){
+    restoreArchive(JSON.parse(text));
+    saveLocalArchive();
+    setMsg("msgshare","歸檔匯入好了，這一課已還原，等級是"+state.level+"級。");
+    $("lesson").scrollIntoView({behavior:"smooth"});
+  }).catch(function(){
+    setMsg("msgshare","這個檔案不是教師歸檔 JSON，匯入不了。");
+  });
+});
+$("level-change").addEventListener("change",function(){
+  state.level=this.value;
+  state.archiveDirty=true;
+  setBar("levelbar",state.level);
+  refreshPrompt();updateMeta();updateToolbar();saveLocalArchive();
+  setMsg("msgshare","已換成"+state.level+"級，提示詞已照新等級改好，重新寫課才會是新等級的課文。再按一次「教師歸檔 JSON」保存，未來更新都用新歸檔。");
+});
 
 /* 分享連結／教師學生模式／簡繁切換／PDF */
 function updateToolbar(){
@@ -1772,7 +2000,15 @@ function updateToolbar(){
   sc.textContent=state.script==="tc"?"切簡體":"切繁體";
   $("share-student").textContent=conv("複製學生連結");
   $("share-teacher").textContent=conv("複製教師連結");
-  $("pdf").textContent=conv("下載 PDF");
+  $("pdf").textContent=conv("下載學生 PDF");
+  if($("save-html"))$("save-html").textContent=conv("保存 HTML");
+  if($("save-json"))$("save-json").textContent=conv(state.archiveDirty?"教師歸檔 JSON（有更新未保存）":"教師歸檔 JSON");
+  if($("load-json"))$("load-json").textContent=conv("匯入歸檔");
+  if($("level-lab"))$("level-lab").textContent=conv("換等級");
+  if($("level-change")){
+    $("level-change").value=state.level;
+    Array.prototype.forEach.call($("level-change").options,function(o){o.textContent=conv(o.value+"級")});
+  }
 }
 function setMode(m){
   state.mode=m;
@@ -1811,27 +2047,48 @@ $("script-toggle").onclick=function(){
   setMsg("msgshare",state.script==="sc"?"已切簡體，問題生詞用婷婷。":"已切繁體，問題生詞用美佳。");
 };
 function shareURL(mode){
-  var data={v:1,raw:state.raw,rawScript:state.rawScript,script:state.script,mode:mode,
+  var data={v:2,raw:state.raw,rawScript:state.rawScript,script:state.script,mode:mode,
     level:state.level,learning:state.learning,type:state.type,
-    v1:state.v1,e1:state.e1,v2:state.v2,e2:state.e2,
+    v1:state.v1,e1:state.e1,v2:state.v2,e2:state.e2,audioName:state.audioName||"",
     img:(state.imgData&&state.imgData.length<600000)?state.imgData:""};
   var packed=window.LZString?LZString.compressToEncodedURIComponent(JSON.stringify(data))
     :encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(data)))));
-  return location.origin+location.pathname+"#L="+packed;
+  var base=(location.protocol==="file:"||!location.origin||location.origin==="null")
+    ?"https://shelleytaiwan.github.io/teaching-authentic-materials/"
+    :location.origin+location.pathname;
+  var url=base+"#L="+packed;
+  if(state.audioData){
+    var b64=state.audioData.split(",")[1]||"";
+    url+="&A="+b64.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  return url;
 }
-function copyShare(mode){
+async function copyShare(mode){
   if(!state.raw){setMsg("msgshare","先排成一課，再複製連結。");return}
+  if(state.audioFile&&!state.audioData){
+    setMsg("msgshare","正在把原音檔壓小包進連結，等一下…");
+    try{await (state.audioPromise||compressAudioForShare(state.audioFile,++state.audioToken))}
+    catch(e){
+      setMsg("msgshare","原音檔包不進連結，先不複製，免得學生聽到機器聲。換一個 mp3 音檔再試。");
+      return;
+    }
+  }
   var url=shareURL(mode);
   copyText(url).then(function(){
-    setMsg("msgshare",(mode==="student"?"學生":"教師")+"連結複製好了"+(state.audioFile?"（音檔太大不進連結，學生頁問題生詞用美佳／婷婷；真人聲請用下載 HTML）":"")+(state.imgData&&state.imgData.length>=600000?"（圖片太大，連結不含圖片）":"")+"。");
-  },function(){setMsg("msgshare","複製沒成功，連結在網址列：");location.hash="L="+url.split("#L=")[1];});
+    setMsg("msgshare",(mode==="student"?"學生":"教師")+"連結複製好了"
+      +(state.audioData?"，原音檔已包進連結，課文還是原來的聲音。連結很長，貼上時整條不要截斷。":"。")
+      +(state.imgData&&state.imgData.length>=600000?"（圖片太大，連結不含圖片）":""));
+  },function(){setMsg("msgshare","複製沒成功，連結在網址列：");location.hash=url.split("#")[1];});
 }
 $("share-student").onclick=function(){copyShare("student")};
 $("share-teacher").onclick=function(){copyShare("teacher")};
 $("pdf").onclick=function(){
-  setMsg("msgshare","列印視窗選「另存為 PDF」。"+(state.mode==="student"?"學生版不印答案。":"教師版印答案。"));
+  if(!state.lesson){setMsg("msgshare","先排成一課，再下載學生 PDF。");return}
+  buildPrintBook();
+  setMsg("msgshare","列印視窗選「另存為 PDF」。這是學生版：只有原文鏈接、圖、課文、生詞、問答和作業。");
   setTimeout(function(){window.print()},350);
 };
+window.addEventListener("beforeprint",function(){if(state.lesson)buildPrintBook()});
 function loadFromHash(){
   var m=location.hash.match(/#L=([^&]+)/);
   if(!m)return false;
@@ -1845,6 +2102,16 @@ function loadFromHash(){
     state.type=d.type||"";state.v1=d.v1||state.v1;state.e1=d.e1||state.e1;
     state.v2=d.v2||state.v2;state.e2=d.e2||state.e2;
     if(d.img){state.imgData=d.img;state.imgURL=d.img;showImgPrev()}
+    var am=location.hash.match(/&A=([A-Za-z0-9_-]+)/);
+    if(am){
+      var b64=am[1].replace(/-/g,"+").replace(/_/g,"/");
+      while(b64.length%4)b64+="=";
+      state.audioData="data:audio/mpeg;base64,"+b64;
+      state.audioURL=state.audioData;
+      state.audioName=d.audioName||"";
+      var au=$("audio");au.src=state.audioURL;au.load();
+      fetch(state.audioData).then(function(r){return r.blob()}).then(function(b){analyzeAudio(b)}).catch(function(){});
+    }
     setBar("levelbar",state.level);setBar("learningbar",state.learning);setBar("typebar",state.type);
     updateTypeUI();
     $("back").value=d.raw;
@@ -1857,7 +2124,15 @@ function loadFromHash(){
 }
 updateDub();
 refreshAudioUI();
-loadFromHash();
+if(!loadFromHash()){
+  try{
+    var saved=localStorage.getItem(LOCAL_ARCHIVE_KEY);
+    if(saved){
+      restoreArchive(JSON.parse(saved));
+      setMsg("msgshare","已自動還原上一課（"+state.level+"級）。要做新課，直接從步驟一開始就好。");
+    }
+  }catch(e){}
+}
 </script>
 </body>
 </html>
